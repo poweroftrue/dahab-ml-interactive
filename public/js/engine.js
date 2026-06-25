@@ -1,0 +1,396 @@
+/* engine.js — app shell: state, gamification, routing, lesson framework, i18n (en/ar). */
+window.App = (function () {
+  // ---------- tiny DOM helper ----------
+  function h(tag, props, ...kids) {
+    const e = document.createElement(tag);
+    if (props) for (const k in props) {
+      if (k === 'class') e.className = props[k];
+      else if (k === 'html') e.innerHTML = props[k];
+      else if (k === 'style' && typeof props[k] === 'object') Object.assign(e.style, props[k]);
+      else if (k.startsWith('on') && typeof props[k] === 'function') e.addEventListener(k.slice(2).toLowerCase(), props[k]);
+      else if (props[k] != null && props[k] !== false) e.setAttribute(k, props[k]);
+    }
+    for (const kid of kids.flat()) { if (kid == null || kid === false) continue; e.appendChild(kid instanceof Node ? kid : document.createTextNode(String(kid))); }
+    return e;
+  }
+
+  // ---------- i18n ----------
+  // A localizable value is either a plain string (same in both languages) or
+  // an object { en, ar }. t() resolves it for the active language.
+  const L = (en, ar) => ({ en, ar });
+  function t(v) {
+    if (v && typeof v === 'object' && !(v instanceof Node) && ('en' in v || 'ar' in v)) {
+      return v[state.lang] != null ? v[state.lang] : (v.en != null ? v.en : v.ar);
+    }
+    return v;
+  }
+
+  // ---------- persistent state ----------
+  const KEY = 'hwml.v2';
+  const state = { xp: 0, streak: 0, best: 0, completed: [], lang: 'ar', langSet: false };
+  function load() {
+    try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+    if (!Array.isArray(state.completed)) state.completed = [];
+    if (!state.langSet) state.lang = 'ar';                         // Arabic is the default
+    if (state.lang !== 'en' && state.lang !== 'ar') state.lang = 'ar';
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  let LESSONS = [];
+  function registerLessons(arr) { LESSONS = LESSONS.concat(arr || []); }   // additive: each course file registers its own
+  // Courses group lessons. A course unlocks once the previous course is fully completed.
+  let COURSES = [];
+  function registerCourses(arr) { COURSES = COURSES.concat(arr || []); }
+  function courseDone(cid) { const ls = LESSONS.filter(l => l.course === cid); return ls.length > 0 && ls.every(l => state.completed.includes(l.id)); }
+  function courseUnlocked(ci) { return ci === 0 || (COURSES[ci - 1] && courseDone(COURSES[ci - 1].id)); }
+  function courseGroups() { return COURSES.length ? COURSES.map(c => ({ course: c, lessons: LESSONS.filter(l => l.course === c.id) })) : [{ course: null, lessons: LESSONS }]; }
+
+  // remember how to re-render the current screen (for language switch)
+  let rerender = renderHome;
+
+  function applyLang() {
+    const doc = document.documentElement;
+    doc.lang = state.lang;
+    doc.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+    document.title = state.lang === 'ar'
+      ? 'أهلًا بعالم تعلّم الآلة، تعلّم بالتجربة'
+      : 'The Hello World of ML — Learn by Doing';
+    const tgl = document.getElementById('lang-toggle');
+    if (tgl) { tgl.textContent = state.lang === 'ar' ? 'EN' : 'عربي'; tgl.setAttribute('aria-label', state.lang === 'ar' ? 'Switch to English' : 'التبديل إلى العربية'); }
+  }
+  function setLang(lang) {
+    if (lang === state.lang) return;
+    state.lang = lang; state.langSet = true; save();   // explicit choice sticks
+    applyLang();
+    Effects.sound.pop();
+    rerender();
+  }
+
+  // ---------- gamification UI ----------
+  const elXP = () => document.getElementById('xp-val');
+  const elStreak = () => document.getElementById('streak-val');
+  function animateCount(el, from, to, ms) {
+    const t0 = performance.now();
+    function step(t) {
+      const k = Math.min(1, (t - t0) / ms);
+      const e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(from + (to - from) * e);
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  function addXP(n) {
+    const from = state.xp; state.xp += n; if (state.xp > state.best) state.best = state.xp; save();
+    animateCount(elXP(), from, state.xp, 700);
+    const pill = document.getElementById('stat-xp'); pill.classList.remove('bump'); void pill.offsetWidth; pill.classList.add('bump');
+    toast(`+${n} XP`, 'xp'); Effects.sound.pop();
+  }
+  function setStreak(v, silent) {
+    const prev = state.streak; state.streak = v; save();
+    elStreak().textContent = v;
+    const pill = document.getElementById('stat-streak'); pill.classList.remove('bump'); void pill.offsetWidth; pill.classList.add('bump');
+    if (!silent && v > prev && v >= 2) toast(state.lang === 'ar' ? `${v} ورا بعض! 🔥` : `${v} in a row!`, 'streak');
+  }
+  function refreshStats() { elXP().textContent = state.xp; elStreak().textContent = state.streak; updateCourseBar(); }
+  function updateCourseBar() {
+    const pct = LESSONS.length ? (state.completed.length / LESSONS.length) * 100 : 0;
+    document.getElementById('course-progress-fill').style.width = pct + '%';
+  }
+  function toast(text, cls) {
+    const layer = document.getElementById('toast-layer');
+    const el = h('div', { class: 'toast ' + (cls || '') }, text);
+    layer.appendChild(el); setTimeout(() => el.remove(), 2000);
+  }
+
+  // ---------- view transitions ----------
+  let homeDemoTimer = null;
+  function clearHomeTimer() { if (homeDemoTimer) { clearInterval(homeDemoTimer); homeDemoTimer = null; } }
+  const view = () => document.getElementById('view');
+  function mount(node) {
+    const v = view();
+    v.classList.add('hidden');
+    v.innerHTML = ''; v.appendChild(node);
+    void v.offsetWidth; v.classList.remove('hidden');
+    v.scrollTop = 0; window.scrollTo(0, 0);
+  }
+
+  // ============================================================
+  //  HOME / PATH
+  // ============================================================
+  function drawVec(cv, vec) {
+    const ctx = cv.getContext('2d');
+    const img = ctx.createImageData(28, 28);
+    for (let i = 0; i < 784; i++) { const g = Math.round(vec[i] * 255); img.data[i*4]=g; img.data[i*4+1]=g; img.data[i*4+2]=g; img.data[i*4+3]=255; }
+    ctx.putImageData(img, 0, 0);
+  }
+
+  function buildDemo() {
+    const cv = h('canvas', { width: 28, height: 28, class: 'demo-digit' });
+    const big = h('div', { class: 'demo-pred' }, '7');
+    const sure = h('div', { class: 'demo-sure' }, '');
+    const stage = h('div', { class: 'demo-stage' },
+      h('div', { class: 'demo-box' }, cv),
+      h('div', { class: 'demo-arrow' }, state.lang === 'ar' ? '←' : '→'),
+      h('div', { class: 'demo-out' }, h('span', { class: 'demo-bot' }, '🤖'), big, sure));
+    const wrap = h('div', { class: 'hero-demo' }, stage);
+
+    const samples = window.MNIST_SAMPLES || [];
+    if (window.NN && NN.ready && samples.length) {
+      const order = [3, 7, 2, 8, 5, 0, 9, 4, 1, 6];
+      let k = 0;
+      const tick = () => {
+        const s = samples[order[k % order.length] % samples.length];
+        const vec = NN.decodeSample(s.b64);
+        drawVec(cv, vec);
+        const res = NN.forward(vec);
+        const pct = Math.round(res.probs[res.pred] * 100);
+        big.textContent = res.pred;
+        sure.textContent = state.lang === 'ar' ? `متأكد ٪${pct}` : `${pct}% sure`;
+        stage.classList.remove('flash'); void stage.offsetWidth; stage.classList.add('flash');
+        k++;
+      };
+      tick();
+      homeDemoTimer = setInterval(tick, 2300);
+    }
+    return wrap;
+  }
+
+  function buildJourneyRow(lessons, locked) {
+    const row = h('div', { class: 'journey-row' });
+    lessons.forEach((les, j) => {
+      const gi = LESSONS.indexOf(les);
+      const isDone = state.completed.includes(les.id);
+      const prevDone = gi === 0 || state.completed.includes(LESSONS[gi - 1].id);
+      const unlocked = !locked && (isDone || prevDone);
+      const isCurrent = unlocked && !isDone;
+      const chip = h('button', { class: 'jchip ' + (isDone ? 'done ' : '') + (unlocked ? 'unlocked ' : 'locked ') + (isCurrent ? 'current' : ''), title: t(les.title) }, les.icon);
+      if (isDone) chip.appendChild(h('span', { class: 'jcheck' }, '✓'));
+      if (unlocked) chip.addEventListener('click', () => openLesson(gi));
+      row.appendChild(chip);
+      if (j < lessons.length - 1) row.appendChild(h('span', { class: 'jline' }));
+    });
+    return row;
+  }
+
+  // Render each course as its own section. With a single course, no header shows (unchanged landing).
+  function buildCourses() {
+    const groups = courseGroups();
+    const multi = groups.length > 1;
+    const wrap = h('div', { class: 'courses' });
+    groups.forEach((g, ci) => {
+      const locked = g.course ? !courseUnlocked(ci) : false;
+      const block = h('div', { class: 'course-block' + (locked ? ' locked' : '') });
+      if (g.course && multi) {
+        block.appendChild(h('div', { class: 'course-head' },
+          h('span', { class: 'course-n' }, t(L('Course ', 'المسار ')) + (g.course.n || (ci + 1))),
+          h('h3', { class: 'course-title' }, t(g.course.title)),
+          h('p', { class: 'course-sub' }, locked
+            ? t(L('🔒 Finish the previous course to unlock', '🔒 خلّص المسار السابق عشان يفتح'))
+            : t(g.course.sub || L('', '')))));
+      }
+      block.appendChild(h('div', { class: 'journey' }, buildJourneyRow(g.lessons, locked),
+        h('div', { class: 'journey-cap' }, h('b', { dir: 'ltr' }, g.lessons.length), t(L(' tiny steps · about 10 minutes', ' خطوات صغيرة · حوالي 10 دقائق')))));
+      wrap.appendChild(block);
+    });
+    return wrap;
+  }
+
+  function renderHome() {
+    rerender = renderHome;
+    clearHomeTimer();
+    const done = state.completed.length;
+    const startIdx = LESSONS.findIndex(l => !state.completed.includes(l.id));
+    const target = startIdx < 0 ? 0 : startIdx;
+    // a clean landing hides the empty 0/0 stats on a first visit
+    const fresh = state.xp === 0 && done === 0;
+    ['stat-streak', 'stat-xp'].forEach(id => { const e = document.getElementById(id); if (e) e.style.display = fresh ? 'none' : ''; });
+
+    const root = h('div', { class: 'fade-in landing' });
+    const hero = h('div', { class: 'hero' },
+      h('h1', { class: 'hero-title', html: t(L('Build real AI.<br><span class="g">Just by playing.</span>', 'اصنع ذكاءً اصطناعيًا حقيقيًا.<br><span class="g">باللعب بس.</span>')) }),
+      h('p', { class: 'hero-sub' }, t(L('Teach a machine to read handwriting — no code, no math, no jargon. Just you, a few taps, and ten fun minutes.',
+        'علِّم آلة تقرأ خطّ اليد — بدون برمجة ولا رياضيات ولا مصطلحات. أنت فقط، وكم نقرة، وعشر دقائق ممتعة.'))),
+    );
+    hero.appendChild(buildDemo());
+    const ctaLabel = done === 0 ? L('Start — it’s free →', 'ابدأ — مجانًا ←')
+      : (done >= LESSONS.length ? L('Play again →', 'العب من جديد ←') : L('Continue →', 'تابع ←'));
+    hero.appendChild(h('div', { class: 'hero-cta' },
+      h('button', { class: 'btn btn-primary btn-large cta-big', onclick: () => openLesson(target) }, t(ctaLabel))));
+    hero.appendChild(h('div', { class: 'hero-ease' }, t(L('Free · works on your phone · no sign-up', 'مجانًا · يشتغل على جوالك · بدون تسجيل'))));
+    root.appendChild(hero);
+    root.appendChild(buildCourses());
+    root.appendChild(h('div', { class: 'credit' }, h('span', {}, t(L('Made by ', 'من صُنع ')), h('b', {}, 'Dahab'))));
+    mount(root);
+    updateCourseBar();
+  }
+
+  // ============================================================
+  //  LESSON RUNNER
+  // ============================================================
+  function openLesson(idx, startStep) {
+    const les = LESSONS[idx];
+    if (!les) return renderHome();
+    clearHomeTimer();
+    ['stat-streak', 'stat-xp'].forEach(id => { const e = document.getElementById(id); if (e) e.style.display = ''; });
+    const steps = les.steps;
+    let cur = startStep || 0;
+
+    const seg = h('div', { class: 'seg' }, steps.map(() => h('span')));
+    const head = h('div', { class: 'lesson-head' },
+      h('button', { class: 'lesson-back', title: t(L('Back to path', 'العودة إلى المسار')), onclick: () => { save(); renderHome(); } }, state.lang === 'ar' ? '→' : '←'),
+      seg,
+    );
+    const card = h('div', { class: 'card' });
+    const wrap = h('div', { class: 'fade-in' }, head, card);
+    mount(wrap);
+
+    function renderStep() {
+      rerender = () => openLesson(idx, cur);
+      seg.querySelectorAll('span').forEach((sp, i) => { sp.classList.toggle('done', i < cur); sp.classList.toggle('active', i === cur); });
+      card.classList.remove('slide-in'); void card.offsetWidth; card.classList.add('slide-in');
+      card.innerHTML = '';
+
+      const host = h('div');
+      const foot = h('div', { class: 'card-foot' });
+      card.appendChild(host); card.appendChild(foot);
+
+      let canContinue = true;
+      let onNext = null;
+      const continueBtn = h('button', { class: 'btn btn-primary', onclick: () => doNext() },
+        t(cur === steps.length - 1 ? L('Finish ✓', 'أنهِ ✓') : L('Continue →', 'تابع ←')));
+      const hint = h('div', { class: 'foot-hint' });
+      foot.appendChild(hint); foot.appendChild(continueBtn);
+
+      function setContinue(on) { canContinue = on; continueBtn.disabled = !on; }
+      function doNext() {
+        if (!canContinue) return;
+        if (onNext) onNext();
+        cur++;
+        if (cur >= steps.length) return finishLesson(les);
+        renderStep();
+      }
+
+      const api = {
+        h, host, NN, Effects, t, L, samples: window.MNIST_SAMPLES || [],
+        get lang() { return state.lang; },
+        kicker: (x) => host.appendChild(h('div', { class: 'step-kicker' }, t(x))),
+        title: (x) => host.appendChild(h('h2', { html: t(x) })),
+        lede: (x) => host.appendChild(h('p', { class: 'lede', html: t(x) })),
+        // Short follow-up paragraph + bullet list — keep lesson text skimmable (see AGENTS.md).
+        p: (x) => host.appendChild(h('p', { class: 'step-p', html: t(x) })),
+        list: (items, ordered) => { const el = h(ordered ? 'ol' : 'ul', { class: 'step-list' }); (items || []).forEach((it) => el.appendChild(h('li', { html: t(it) }))); host.appendChild(el); return el; },
+        note: (x) => host.appendChild(h('div', { class: 'note', html: t(x) })),
+        add: (el) => { host.appendChild(el); return el; },
+        widget: (el) => { const w = h('div', { class: 'widget' }, el); host.appendChild(w); return el; },
+        gate: (on) => setContinue(on),
+        setHint: (x) => { hint.textContent = t(x) || ''; },
+        setContinueLabel: (x) => { continueBtn.textContent = t(x); },
+        hideContinue: () => { continueBtn.style.display = 'none'; },
+        showContinue: () => { continueBtn.style.display = ''; },
+        onContinue: (fn) => { onNext = fn; },
+        next: doNext,
+        award: addXP,
+        quiz: (cfg) => buildQuiz(api, cfg, setContinue),
+        stepIndex: cur, stepCount: steps.length, lessonIndex: idx,
+      };
+
+      setContinue(true);
+      les.steps[cur](api);
+    }
+
+    renderStep();
+  }
+
+  // ---------- quiz widget ----------
+  function buildQuiz(api, cfg, setContinue) {
+    setContinue(false);
+    api.setHint(L('Pick an answer to continue', 'اختر إجابة عشان تكمّل'));
+    const wrap = h('div', { class: 'widget' });
+    if (cfg.question) wrap.appendChild(h('div', { class: 'lede', style: { marginBottom: '4px', color: 'var(--txt)', fontWeight: '600' }, html: t(cfg.question) }));
+    const opts = h('div', { class: 'quiz-opts' });
+    const fb = h('div', { class: 'feedback' });
+    let answered = false;
+    const keys = 'ABCD';
+    // Shuffle option order so the correct answer isn't always first/second — applies to every quiz in both courses.
+    const ordered = cfg.options.slice();
+    for (let i = ordered.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const sw = ordered[i]; ordered[i] = ordered[j]; ordered[j] = sw; }
+    ordered.forEach((o, i) => {
+      const btn = h('button', { class: 'opt' }, h('span', { class: 'opt-key' }, keys[i]), h('span', { html: t(o.t) }));
+      btn.addEventListener('click', () => {
+        if (answered && o.ok) return;
+        if (o.ok) {
+          answered = true;
+          btn.classList.add('correct');
+          opts.querySelectorAll('.opt').forEach(b => { b.classList.add('locked'); if (b !== btn) b.classList.add('dim'); });
+          fb.className = 'feedback ok show'; fb.innerHTML = '<b>' + t(L('Correct.', 'صحيح.')) + '</b> ' + (t(o.why) || t(cfg.why) || '');
+          setContinue(true); api.setHint('');
+          bumpStreakCorrect();
+          addXP(cfg.xp || 10);
+          Effects.sound.correct();
+        } else {
+          btn.classList.add('wrong'); btn.classList.add('locked');
+          fb.className = 'feedback no show'; fb.innerHTML = '<b>' + t(L('Not quite.', 'مو بالضبط.')) + '</b> ' + (t(o.why) || t(L('Try another option.', 'جرّب خيار ثاني.')));
+          breakStreak();
+          Effects.sound.wrong();
+          setTimeout(() => { btn.classList.remove('wrong'); }, 500);
+        }
+      });
+      opts.appendChild(btn);
+    });
+    wrap.appendChild(opts); wrap.appendChild(fb);
+    api.host.appendChild(wrap);
+    return wrap;
+  }
+
+  function bumpStreakCorrect() { setStreak(state.streak + 1); }
+  function breakStreak() { if (state.streak > 0) setStreak(0, true); }
+
+  // ---------- lesson completion ----------
+  function finishLesson(les, quiet) {
+    const firstTime = !state.completed.includes(les.id);
+    if (firstTime) { state.completed.push(les.id); }
+    const bonus = firstTime ? 25 : 5;
+    save();
+
+    const idx = LESSONS.findIndex(l => l.id === les.id);
+    const isLast = idx === LESSONS.length - 1;
+    const allDone = state.completed.length >= LESSONS.length;
+    rerender = () => finishLesson(les, true);
+
+    if (!quiet) { Effects.confetti(isLast && allDone ? 220 : 140); Effects.sound.win(); }
+
+    const root = h('div', { class: 'complete fade-in' });
+    root.appendChild(h('div', { class: 'medal' }, allDone && isLast ? '🏆' : '⭐'));
+    root.appendChild(h('h1', {}, t(allDone && isLast ? L('Course complete!', 'خلّصت المسار!') : L('Lesson complete!', 'خلّصت الدرس!'))));
+    root.appendChild(h('p', {}, t(allDone && isLast
+      ? L("You just walked the entire path of supervised learning — from raw pixels to a network that reads handwriting. That's the whole core loop of deep learning.",
+          'أنت كذا خلّصت المسار الكامل للتعلّم المُوجَّه، من البكسلات الخام إلى شبكة تقرأ خطّ اليد. هذه هي الحلقة الأساسية كاملةً للتعلّم العميق.')
+      : (les.done && t(les.done)) || L('Nice work. Another piece of the machine, understood.', 'أحسنت! فهمت جزء جديد من الآلة.'))));
+    if (firstTime) root.appendChild(h('div', { class: 'reward' }, t(L('✦ +' + bonus + ' XP bonus', '✦ +' + bonus + ' نقطة إضافية'))));
+
+    const row = h('div', { class: 'btn-row', style: { justifyContent: 'center', marginTop: '8px' } });
+    if (!isLast) row.appendChild(h('button', { class: 'btn btn-primary btn-large', onclick: () => openLesson(idx + 1) }, t(L('Next lesson →', 'الدرس التالي ←'))));
+    row.appendChild(h('button', { class: 'btn' + (isLast ? ' btn-large' : ''), onclick: () => renderHome() }, t(L('Back to path', 'العودة إلى المسار'))));
+    root.appendChild(row);
+    if (allDone && isLast) root.appendChild(h('div', { class: 'credit' }, h('span', {}, t(L('A learning experience by ', 'تجربة تعليمية بقلم ')), h('b', {}, 'Dahab'))));
+    mount(root);
+
+    if (firstTime && !quiet) { addXP(bonus); }
+    updateCourseBar();
+  }
+
+  // ---------- boot ----------
+  function start() {
+    load();
+    if (window.NN) NN.load();
+    Effects.bgNet();
+    applyLang();
+    refreshStats();
+    document.getElementById('brand').addEventListener('click', () => { save(); renderHome(); });
+    const tgl = document.getElementById('lang-toggle');
+    if (tgl) tgl.addEventListener('click', () => setLang(state.lang === 'ar' ? 'en' : 'ar'));
+    renderHome();
+  }
+
+  return { start, registerLessons, registerCourses, openLesson, h, t, L, setLang, addXP, setStreak, bumpStreakCorrect, breakStreak, toast, renderHome, state, get lang() { return state.lang; }, get LESSONS() { return LESSONS; } };
+})();

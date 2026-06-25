@@ -1,0 +1,16 @@
+# dependencies (only needed for optional headless tests)
+node_modules/
+package-lock.json
+
+# MNIST data — regenerate with `npm run data`
+data/
+
+# test screenshots
+shots/
+
+# third-party design-reference screenshots (Brilliant.org) — do NOT publish
+brilliant/
+
+# OS / editor
+.DS_Store
+*.log

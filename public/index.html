@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-color-mode="dark" data-light-theme="light" data-dark-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0d1117" />
+  <meta name="author" content="Dahab" />
+  <!-- Arabic is the default; honor an explicit English choice. Runs before paint to avoid a flash. -->
+  <script>(function(){try{var s=JSON.parse(localStorage.getItem('hwml.v2')||'{}');var l=(s.langSet&&(s.lang==='en'||s.lang==='ar'))?s.lang:'ar';document.documentElement.lang=l;document.documentElement.dir=(l==='ar')?'rtl':'ltr';}catch(e){document.documentElement.lang='ar';document.documentElement.dir='rtl';}})();</script>
+  <title>The Hello World of ML — Learn by Doing</title>
+  <meta name="description" content="Build real AI by playing — teach a neural network to read handwriting, with no code and no math. Ten fun, interactive minutes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <!-- GitHub Primer design system: tokens (dark theme) + components.
+       NOTE: bump ?v= on every asset change so Cloudflare/browsers fetch fresh (the HTML itself is always served fresh). -->
+  <link rel="stylesheet" href="vendor/primer/primer-tokens.css?v=260625a" />
+  <link rel="stylesheet" href="vendor/primer/primer-components.css?v=260625a" />
+  <link rel="stylesheet" href="css/styles.css?v=260625a" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%236366f1'/%3E%3Ccircle cx='50' cy='50' r='16' fill='%2322d3ee'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <!-- ambient animated background -->
+  <div class="bg-aurora" aria-hidden="true"></div>
+  <canvas id="bg-net" class="bg-net" aria-hidden="true"></canvas>
+
+  <!-- top bar: brand + gamification -->
+  <header class="topbar" id="topbar">
+    <button class="brand" id="brand" aria-label="Home">
+      <span class="brand-mark"><span class="brand-core"></span></span>
+      <span class="brand-text">hello<span class="brand-dim">world</span><span class="brand-of">.ml</span></span>
+      <span class="brand-by">by <b>Dahab</b></span>
+    </button>
+    <div class="stats">
+      <button class="lang-toggle" id="lang-toggle" aria-label="Switch language">EN</button>
+      <div class="stat streak" id="stat-streak" title="Answer streak">
+        <span class="stat-ico">🔥</span><span class="stat-val" id="streak-val">0</span>
+      </div>
+      <div class="stat xp" id="stat-xp" title="Experience points">
+        <span class="stat-ico">✦</span><span class="stat-val" id="xp-val">0</span><span class="stat-unit">XP</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- global course progress -->
+  <div class="course-progress" id="course-progress" aria-hidden="true">
+    <div class="course-progress-fill" id="course-progress-fill"></div>
+  </div>
+
+  <!-- main view -->
+  <main id="view" class="view"></main>
+
+  <!-- floating XP / feedback toasts -->
+  <div class="toast-layer" id="toast-layer" aria-live="polite"></div>
+
+  <!-- celebration overlay -->
+  <canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
+
+  <!-- data + logic (?v= busts CDN/browser cache on each update) -->
+  <script src="assets/model.js?v=260625a"></script>
+  <script src="assets/samples.js?v=260625a"></script>
+  <script src="assets/lm.js?v=260625a"></script>
+  <script src="assets/embed.js?v=260625a"></script>
+  <script src="js/nn.js?v=260625a"></script>
+  <script src="js/lm.js?v=260625a"></script>
+  <script src="js/rag.js?v=260625a"></script>
+  <script src="js/effects.js?v=260625a"></script>
+  <script src="js/engine.js?v=260625a"></script>
+  <script src="js/lessons.js?v=260625a"></script>
+  <script src="js/lessons2.js?v=260625a"></script>
+  <script src="js/lessons3.js?v=260625a"></script>
+  <script>window.App && window.App.start();</script>
+</body>
+</html>

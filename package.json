@@ -1,0 +1,21 @@
+{
+  "name": "the-hello-world-of-ml-interactive",
+  "version": "1.0.0",
+  "description": "A Brilliant.org-style, learn-by-doing course for the_hello_world_of_ml — a real MLP (784-256-128-10) trained on MNIST and running live in the browser.",
+  "scripts": {
+    "start": "node server.js",
+    "train": "node scripts/train.js",
+    "data": "node scripts/fetch-mnist.js",
+    "test:browser": "node scripts/walkthrough.js"
+  },
+  "comment": "The app (server.js + public/) has ZERO runtime dependencies — only Node. devDependencies are for the optional headless browser tests.",
+  "devDependencies": {
+    "jsdom": "^29.1.1",
+    "playwright": "^1.0.0"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@primer/css": "^22.3.0",
+    "@primer/primitives": "^11.9.0"
+  }
+}

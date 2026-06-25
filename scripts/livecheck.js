@@ -1,0 +1,15 @@
+const { chromium } = require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:980,height:880},deviceScaleFactor:1});
+  const errs=[];p.on('pageerror',e=>errs.push(e.message));
+  await p.goto('https://ml.dahab.io/',{waitUntil:'networkidle',timeout:45000});
+  await p.waitForTimeout(1500);
+  const hero=await p.$eval('.hero-title',e=>e.textContent).catch(()=>'(none)');
+  const demo=await p.$eval('.demo-pred',e=>e.textContent).catch(()=>'(none)');
+  const repo=(await p.content()).includes('the_hello_world_of_ml');
+  console.log('live hero:', JSON.stringify(hero));
+  console.log('live demo prediction:', demo);
+  console.log('repo reference on page:', repo);
+  console.log('errors:', errs.length);
+  await p.screenshot({path:'shots/live-ml-dahab.png'});
+  await b.close();
+})().catch(e=>{console.error('LIVE CHECK FAILED:', e.message);process.exit(1)});
