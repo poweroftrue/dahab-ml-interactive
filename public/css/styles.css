@@ -94,9 +94,8 @@ body::before {
   font-weight: 600; font-size: 13px; font-variant-numeric: tabular-nums; color: var(--app-text);
 }
 .stat-ico { font-size: 12px; }
-.stat-unit { color: var(--app-muted); font-size: 11px; }
-.stat.xp { color: var(--app-attention); }
-.stat.streak { color: var(--app-success); }
+.stat.words { color: var(--app-attention); cursor: pointer; transition: border-color .16s, background .16s; }
+.stat.words:hover { border-color: color-mix(in srgb, var(--app-attention) 55%, var(--app-border)); background: var(--bgColor-neutral-muted); }
 .stat.bump { animation: bump .4s cubic-bezier(.2,1.5,.4,1); }
 @keyframes bump { 30% { transform: scale(1.16); } }
 
@@ -350,7 +349,6 @@ input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border: none; b
 .toast { padding: 9px 16px; border-radius: var(--borderRadius-full); font-weight: 600; font-size: 13.5px;
   background: var(--app-surface); border: 1px solid var(--app-border); box-shadow: var(--shadow-floating-small);
   animation: toastIn .35s cubic-bezier(.2,1.4,.4,1), toastOut .35s ease 1.5s forwards; }
-.toast.xp { color: var(--app-attention); } .toast.streak { color: var(--app-success); }
 @keyframes toastIn { from { opacity: 0; transform: translateY(14px) scale(.94);} }
 @keyframes toastOut { to { opacity: 0; transform: translateY(-10px) scale(.97);} }
 
@@ -363,8 +361,6 @@ input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border: none; b
 @keyframes medalIn { from { transform: scale(0) rotate(-30deg); opacity: 0; } }
 .complete h1 { font-weight: 600; font-size: clamp(26px,5vw,38px); letter-spacing: -0.02em; color: var(--app-text); }
 .complete p { color: var(--app-muted); max-width: 440px; margin: var(--base-size-12) auto; line-height: 1.55; }
-.complete .reward { display: inline-flex; align-items: center; gap: var(--base-size-8); margin: var(--base-size-16) 0; padding: 9px 18px; border-radius: var(--borderRadius-full);
-  background: var(--app-surface); border: 1px solid var(--app-border); color: var(--app-attention); font-weight: 600; font-size: 16px; }
 
 /* ============ CREDIT ============ */
 .credit { text-align: center; margin-top: var(--base-size-48, 48px); padding-top: var(--base-size-24); border-top: 1px solid var(--app-border); color: var(--app-muted); font-size: 12.5px; }
@@ -530,5 +526,50 @@ input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border: none; b
 
 /* numeric sliders stay left-to-right in both languages */
 input[type="range"] { direction: ltr; }
+
+/* ============ COLLECTIBLE "AI WORDS" ============ */
+/* The reward card: shown the moment a concept clicks, AFTER the learner gets it. */
+.wordcard {
+  margin-top: var(--base-size-16); padding: var(--base-size-16) var(--base-size-20);
+  border-radius: var(--borderRadius-large, 12px);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--app-attention) 16%, var(--app-surface)), var(--app-surface));
+  border: 1px solid color-mix(in srgb, var(--app-attention) 55%, var(--app-border));
+  box-shadow: 0 8px 26px color-mix(in srgb, var(--app-attention) 14%, transparent);
+}
+.wordcard.is-new { animation: wordPop .5s cubic-bezier(.2,1.5,.35,1) both; }
+@keyframes wordPop { from { transform: scale(.85) translateY(8px); opacity: 0; } 60% { transform: scale(1.03); } }
+.wordcard.is-dup { opacity: .9; box-shadow: none; }
+.wc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.wc-kicker { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--app-attention); }
+[dir="rtl"] .wc-kicker { letter-spacing: normal; text-transform: none; font-size: 12px; }
+.wc-badge { font-size: 20px; filter: drop-shadow(0 2px 4px color-mix(in srgb, var(--app-attention) 40%, transparent)); }
+.wc-term { font-size: clamp(22px, 5vw, 28px); font-weight: 700; letter-spacing: -.01em; color: var(--app-text); margin-top: 4px; }
+[dir="rtl"] .wc-term { letter-spacing: normal; }
+.wc-def { font-size: 14.5px; line-height: 1.55; color: var(--app-text); margin-top: 6px; opacity: .92; }
+.wc-def b { color: var(--app-attention); font-weight: 700; }
+.wc-foot { margin-top: 10px; font-family: var(--font-mono); font-size: 11.5px; color: var(--app-muted); }
+[dir="rtl"] .wc-foot { font-family: inherit; }
+
+/* Home "trophy shelf": the growing collection of words the learner now owns. */
+.word-shelf { margin-top: var(--base-size-28, 28px); padding: var(--base-size-20);
+  border-radius: var(--borderRadius-large, 12px); background: var(--app-surface); border: 1px solid var(--app-border); }
+.ws-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: var(--base-size-12); }
+.ws-title { font-weight: 600; font-size: 15px; color: var(--app-text); }
+.ws-count { display: inline-grid; place-items: center; min-width: 30px; height: 26px; padding: 0 9px; border-radius: var(--borderRadius-full);
+  background: color-mix(in srgb, var(--app-attention) 18%, transparent); border: 1px solid color-mix(in srgb, var(--app-attention) 45%, var(--app-border));
+  color: var(--app-attention); font-weight: 700; font-size: 14px; font-family: var(--font-mono); }
+.ws-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.ws-chip { padding: 6px 13px; border-radius: var(--borderRadius-full);
+  background: color-mix(in srgb, var(--app-attention) 10%, var(--app-inset)); border: 1px solid color-mix(in srgb, var(--app-attention) 35%, var(--app-border));
+  color: var(--app-text); font-size: 13.5px; font-weight: 500; transition: border-color .16s, background .16s; }
+.ws-chip:hover { border-color: var(--app-attention); }
+.ws-chip.on { background: color-mix(in srgb, var(--app-attention) 22%, transparent); border-color: var(--app-attention); }
+.ws-def { margin-top: 12px; font-size: 14px; line-height: 1.55; color: var(--app-muted); min-height: 0; max-height: 0; overflow: hidden; transition: max-height .25s ease, margin .25s ease; }
+.ws-def.show { max-height: 200px; }
+.ws-def b { color: var(--app-text); font-weight: 600; }
+
+/* lesson-complete tally + the unlock toast */
+.word-tally { margin-top: 10px; font-size: 14px; font-weight: 600; color: var(--app-attention); }
+.toast.word { color: var(--app-attention); }
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition-duration: .01ms !important; } }

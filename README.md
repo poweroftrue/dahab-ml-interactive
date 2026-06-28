@@ -40,9 +40,10 @@ analogy before any formula.
 | 5 | Draw a digit | `predict.py` | **Draw 0–9 and the real model reads it** with softmax confidence |
 | 6 | You built it | the whole arc | Recap the pipeline with the actual repo code |
 
-Plus the gamification that makes Brilliant addictive: **XP**, **answer streaks**,
-a **progress path**, instant feedback, sound, and confetti. Progress is saved in
-`localStorage`.
+No points. Instead, every concept you grasp hands you a collectible **AI word** —
+they stack into a growing "🎖️ AI words you now know" shelf (jargon as a reward,
+never in the question). Plus a **progress path**, instant feedback, sound, and
+confetti. Progress is saved in `localStorage`.
 
 ![draw a digit](shots/dyn-draw-3.png)
 
@@ -61,7 +62,7 @@ robust, accessible, mobile-friendly base — and a clean foundation to extend.
 Fully bilingual with a one-tap toggle in the header. Switching is instant (no
 reload): it flips `dir` to `rtl`, swaps to **IBM Plex Sans Arabic**, mirrors the
 whole layout (path, cards, progress, probability bars), and re-renders the
-current screen in place — your progress, XP, and even the lesson step are kept.
+current screen in place — your progress, collected words, and even the lesson step are kept.
 The choice persists in `localStorage` and is applied before first paint to avoid
 any flash. Content lives as `{ en, ar }` pairs resolved by a tiny `t()` helper;
 code, formulas, and the network diagram stay LTR by design.
@@ -102,7 +103,7 @@ npm run test:browser      # walks the whole course, asserts zero console errors
 │   ├── css/styles.css        # app layer built entirely on Primer tokens
 │   ├── js/
 │   │   ├── nn.js             # real forward pass + MNIST-style preprocessing
-│   │   ├── engine.js         # state, gamification, routing, lesson framework
+│   │   ├── engine.js         # state, progress, routing, lesson framework
 │   │   ├── lessons.js        # the 6 interactive lessons
 │   │   └── effects.js        # confetti, ambient network, sound
 │   └── assets/

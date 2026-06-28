@@ -1,4 +1,4 @@
-/* engine.js — app shell: state, gamification, routing, lesson framework, i18n (en/ar). */
+/* engine.js — app shell: state, progress, routing, lesson framework, i18n (en/ar). */
 window.App = (function () {
   // ---------- tiny DOM helper ----------
   function h(tag, props, ...kids) {
@@ -27,10 +27,11 @@ window.App = (function () {
 
   // ---------- persistent state ----------
   const KEY = 'hwml.v2';
-  const state = { xp: 0, streak: 0, best: 0, completed: [], lang: 'ar', langSet: false };
+  const state = { completed: [], words: [], lang: 'ar', langSet: false };
   function load() {
     try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
     if (!Array.isArray(state.completed)) state.completed = [];
+    if (!Array.isArray(state.words)) state.words = [];
     if (!state.langSet) state.lang = 'ar';                         // Arabic is the default
     if (state.lang !== 'en' && state.lang !== 'ar') state.lang = 'ar';
   }
@@ -66,32 +67,21 @@ window.App = (function () {
     rerender();
   }
 
-  // ---------- gamification UI ----------
-  const elXP = () => document.getElementById('xp-val');
-  const elStreak = () => document.getElementById('streak-val');
-  function animateCount(el, from, to, ms) {
-    const t0 = performance.now();
-    function step(t) {
-      const k = Math.min(1, (t - t0) / ms);
-      const e = 1 - Math.pow(1 - k, 3);
-      el.textContent = Math.round(from + (to - from) * e);
-      if (k < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
+  // ---------- progress UI ----------
+  // No points. The collectible "AI words" are the only reward — the top-bar pill
+  // mirrors the collection and links to the shelf on the home screen.
+  function refreshStats() {
+    const pill = document.getElementById('stat-words');
+    const val = document.getElementById('words-val');
+    if (val) val.textContent = state.words.length;
+    if (pill) pill.style.display = state.words.length ? '' : 'none';
+    updateCourseBar();
   }
-  function addXP(n) {
-    const from = state.xp; state.xp += n; if (state.xp > state.best) state.best = state.xp; save();
-    animateCount(elXP(), from, state.xp, 700);
-    const pill = document.getElementById('stat-xp'); pill.classList.remove('bump'); void pill.offsetWidth; pill.classList.add('bump');
-    toast(`+${n} XP`, 'xp'); Effects.sound.pop();
+  function bumpWords() {
+    const pill = document.getElementById('stat-words');
+    if (!pill) return;
+    pill.classList.remove('bump'); void pill.offsetWidth; pill.classList.add('bump');
   }
-  function setStreak(v, silent) {
-    const prev = state.streak; state.streak = v; save();
-    elStreak().textContent = v;
-    const pill = document.getElementById('stat-streak'); pill.classList.remove('bump'); void pill.offsetWidth; pill.classList.add('bump');
-    if (!silent && v > prev && v >= 2) toast(state.lang === 'ar' ? `${v} ورا بعض! 🔥` : `${v} in a row!`, 'streak');
-  }
-  function refreshStats() { elXP().textContent = state.xp; elStreak().textContent = state.streak; updateCourseBar(); }
   function updateCourseBar() {
     const pct = LESSONS.length ? (state.completed.length / LESSONS.length) * 100 : 0;
     document.getElementById('course-progress-fill').style.width = pct + '%';
@@ -100,6 +90,57 @@ window.App = (function () {
     const layer = document.getElementById('toast-layer');
     const el = h('div', { class: 'toast ' + (cls || '') }, text);
     layer.appendChild(el); setTimeout(() => el.remove(), 2000);
+  }
+
+  // ---------- collectible "AI words" ----------
+  // The learner plays with an idea first; only AFTER they get it do we reveal the
+  // real name — handed over as a little prize that stacks into a growing collection.
+  function wordKey(term) { return String(typeof term === 'object' ? (term.en || term.ar) : term).toLowerCase().trim(); }
+  function hasWord(term) { return state.words.some(w => w.k === wordKey(term)); }
+  function registerWord(term, def) {
+    const k = wordKey(term);
+    if (state.words.some(w => w.k === k)) return false;
+    state.words.push({ k, term, def: def || null }); save(); refreshStats(); return true;
+  }
+  // The reward card shown inline the moment a concept clicks.
+  function wordCard(term, def, isNew) {
+    return h('div', { class: 'wordcard' + (isNew ? ' is-new' : ' is-dup') },
+      h('div', { class: 'wc-top' },
+        h('span', { class: 'wc-kicker' }, isNew ? t(L('＋ new word unlocked', '＋ كلمة جديدة فتحتها')) : t(L('✓ already collected', '✓ جمعتها من قبل'))),
+        h('span', { class: 'wc-badge' }, '🎖️')),
+      h('div', { class: 'wc-term', dir: 'auto' }, t(term)),
+      def ? h('div', { class: 'wc-def', dir: 'auto', html: t(def) }) : null,
+      h('div', { class: 'wc-foot' }, t(L('in your AI words', 'في كلماتك')) + ' · ' + state.words.length));
+  }
+  // Register + celebrate + append the card. Used by play steps and (via cfg.unlock) by quizzes.
+  function unlockWord(host, term, def) {
+    const isNew = registerWord(term, def);
+    const card = wordCard(term, def, isNew);
+    if (host) host.appendChild(card);
+    if (isNew) { Effects.sound.unlock && Effects.sound.unlock(); toast('＋ ' + t(term), 'word'); bumpWords(); }
+    return card;
+  }
+
+  // Home "trophy shelf": every word the learner has unlocked, tap to recall its meaning.
+  function buildWordShelf() {
+    const wrap = h('div', { class: 'word-shelf' });
+    wrap.appendChild(h('div', { class: 'ws-head' },
+      h('span', { class: 'ws-title' }, t(L('🎖️ AI words you now know', '🎖️ كلمات ذكاء اصطناعي تعرفها الحين'))),
+      h('span', { class: 'ws-count', dir: 'ltr' }, state.words.length)));
+    const def = h('div', { class: 'ws-def', dir: 'auto' });
+    const chips = h('div', { class: 'ws-chips' });
+    state.words.forEach((w) => {
+      const chip = h('button', { class: 'ws-chip', dir: 'auto' }, t(w.term));
+      chip.addEventListener('click', () => {
+        chips.querySelectorAll('.ws-chip').forEach(c => c.classList.remove('on'));
+        chip.classList.add('on');
+        def.innerHTML = '<b>' + t(w.term) + '</b>' + (w.def ? ' — ' + t(w.def) : '');
+        def.classList.add('show'); Effects.sound.pop();
+      });
+      chips.appendChild(chip);
+    });
+    wrap.appendChild(chips); wrap.appendChild(def);
+    return wrap;
   }
 
   // ---------- view transitions ----------
@@ -202,8 +243,7 @@ window.App = (function () {
     const startIdx = LESSONS.findIndex(l => !state.completed.includes(l.id));
     const target = startIdx < 0 ? 0 : startIdx;
     // a clean landing hides the empty 0/0 stats on a first visit
-    const fresh = state.xp === 0 && done === 0;
-    ['stat-streak', 'stat-xp'].forEach(id => { const e = document.getElementById(id); if (e) e.style.display = fresh ? 'none' : ''; });
+    refreshStats();   // sync the top-bar AI-words pill (shown only once you've collected one)
 
     const root = h('div', { class: 'fade-in landing' });
     const hero = h('div', { class: 'hero' },
@@ -219,6 +259,7 @@ window.App = (function () {
     hero.appendChild(h('div', { class: 'hero-ease' }, t(L('Free · works on your phone · no sign-up', 'مجانًا · يشتغل على جوالك · بدون تسجيل'))));
     root.appendChild(hero);
     root.appendChild(buildCourses());
+    if (state.words.length) root.appendChild(buildWordShelf());
     root.appendChild(h('div', { class: 'credit' }, h('span', {}, t(L('Made by ', 'من صُنع ')), h('b', {}, 'Dahab'))));
     mount(root);
     updateCourseBar();
@@ -231,7 +272,7 @@ window.App = (function () {
     const les = LESSONS[idx];
     if (!les) return renderHome();
     clearHomeTimer();
-    ['stat-streak', 'stat-xp'].forEach(id => { const e = document.getElementById(id); if (e) e.style.display = ''; });
+    refreshStats();   // keep the AI-words pill in sync while in a lesson
     const steps = les.steps;
     let cur = startStep || 0;
 
@@ -289,7 +330,9 @@ window.App = (function () {
         showContinue: () => { continueBtn.style.display = ''; },
         onContinue: (fn) => { onNext = fn; },
         next: doNext,
-        award: addXP,
+        // hand the learner a collectible word once a play-step idea lands (quizzes use cfg.unlock instead)
+        unlock: (term, def) => unlockWord(host, term, def),
+        hasWord,
         quiz: (cfg) => buildQuiz(api, cfg, setContinue),
         stepIndex: cur, stepCount: steps.length, lessonIndex: idx,
       };
@@ -324,13 +367,12 @@ window.App = (function () {
           opts.querySelectorAll('.opt').forEach(b => { b.classList.add('locked'); if (b !== btn) b.classList.add('dim'); });
           fb.className = 'feedback ok show'; fb.innerHTML = '<b>' + t(L('Correct.', 'صحيح.')) + '</b> ' + (t(o.why) || t(cfg.why) || '');
           setContinue(true); api.setHint('');
-          bumpStreakCorrect();
-          addXP(cfg.xp || 10);
           Effects.sound.correct();
+          // the dopamine reveal: now that the idea clicked, hand over its real name as a prize
+          if (cfg.unlock) setTimeout(() => unlockWord(wrap, cfg.unlock.term, cfg.unlock.def), 300);
         } else {
           btn.classList.add('wrong'); btn.classList.add('locked');
           fb.className = 'feedback no show'; fb.innerHTML = '<b>' + t(L('Not quite.', 'مو بالضبط.')) + '</b> ' + (t(o.why) || t(L('Try another option.', 'جرّب خيار ثاني.')));
-          breakStreak();
           Effects.sound.wrong();
           setTimeout(() => { btn.classList.remove('wrong'); }, 500);
         }
@@ -342,14 +384,10 @@ window.App = (function () {
     return wrap;
   }
 
-  function bumpStreakCorrect() { setStreak(state.streak + 1); }
-  function breakStreak() { if (state.streak > 0) setStreak(0, true); }
-
   // ---------- lesson completion ----------
   function finishLesson(les, quiet) {
     const firstTime = !state.completed.includes(les.id);
     if (firstTime) { state.completed.push(les.id); }
-    const bonus = firstTime ? 25 : 5;
     save();
 
     const idx = LESSONS.findIndex(l => l.id === les.id);
@@ -366,7 +404,8 @@ window.App = (function () {
       ? L("You just walked the entire path of supervised learning — from raw pixels to a network that reads handwriting. That's the whole core loop of deep learning.",
           'أنت كذا خلّصت المسار الكامل للتعلّم المُوجَّه، من البكسلات الخام إلى شبكة تقرأ خطّ اليد. هذه هي الحلقة الأساسية كاملةً للتعلّم العميق.')
       : (les.done && t(les.done)) || L('Nice work. Another piece of the machine, understood.', 'أحسنت! فهمت جزء جديد من الآلة.'))));
-    if (firstTime) root.appendChild(h('div', { class: 'reward' }, t(L('✦ +' + bonus + ' XP bonus', '✦ +' + bonus + ' نقطة إضافية'))));
+    if (state.words.length) root.appendChild(h('div', { class: 'word-tally' },
+      '🎖️ ' + (state.lang === 'ar' ? state.words.length + ' كلمة ذكاء اصطناعي في جيبك' : state.words.length + ' AI words in your pocket')));
 
     const row = h('div', { class: 'btn-row', style: { justifyContent: 'center', marginTop: '8px' } });
     if (!isLast) row.appendChild(h('button', { class: 'btn btn-primary btn-large', onclick: () => openLesson(idx + 1) }, t(L('Next lesson →', 'الدرس التالي ←'))));
@@ -375,7 +414,6 @@ window.App = (function () {
     if (allDone && isLast) root.appendChild(h('div', { class: 'credit' }, h('span', {}, t(L('A learning experience by ', 'تجربة تعليمية بقلم ')), h('b', {}, 'Dahab'))));
     mount(root);
 
-    if (firstTime && !quiet) { addXP(bonus); }
     updateCourseBar();
   }
 
@@ -389,8 +427,10 @@ window.App = (function () {
     document.getElementById('brand').addEventListener('click', () => { save(); renderHome(); });
     const tgl = document.getElementById('lang-toggle');
     if (tgl) tgl.addEventListener('click', () => setLang(state.lang === 'ar' ? 'en' : 'ar'));
+    const wpill = document.getElementById('stat-words');
+    if (wpill) wpill.addEventListener('click', () => { save(); renderHome(); setTimeout(() => { const sh = document.querySelector('.word-shelf'); if (sh) sh.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 80); });
     renderHome();
   }
 
-  return { start, registerLessons, registerCourses, openLesson, h, t, L, setLang, addXP, setStreak, bumpStreakCorrect, breakStreak, toast, renderHome, state, get lang() { return state.lang; }, get LESSONS() { return LESSONS; } };
+  return { start, registerLessons, registerCourses, openLesson, h, t, L, setLang, toast, renderHome, state, get lang() { return state.lang; }, get LESSONS() { return LESSONS; } };
 })();

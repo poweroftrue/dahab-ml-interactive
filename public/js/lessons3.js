@@ -108,7 +108,7 @@
   const rIntro = {
     id: 'r-intro', icon: '📁',
     title: L('Answering from notes', 'الإجابة من الملاحظات'),
-    done: L('You saw the fix for making things up: don’t recall — retrieve, then answer from real notes.', 'شفت حل مشكلة الاختلاق: لا تعتمد على الذاكرة، بل دوّر على الملاحظات أول، وبعدين جاوب منها.'),
+    done: L('You saw the fix for making things up: don’t rely on memory — look it up first, then answer from real notes.', 'شفت حل مشكلة الاختلاق: لا تعتمد على الذاكرة، دوّر أول، وبعدين جاوب من ملاحظات حقيقية.'),
     steps: [
       (s) => {
         s.kicker(L('Course 3 · Answering from notes', 'المسار 3 · الإجابة من الملاحظات'));
@@ -122,8 +122,8 @@
           L('It fetches the few that fit your question', 'يجلب القليل المناسب لسؤالك'),
           L('It answers from those — with sources', 'يجيب منها، مع ذكر المصادر'),
         ]);
-        s.note(L('This is <b>RAG</b> — retrieval-augmented generation. It’s how chatbots read your files, and the honest fix for <b>confidence ≠ truth</b>.',
-          'هذا اسمه <b>RAG</b> — التوليد المعزّز بالاسترجاع. كذا روبوتات الدردشة تقرا ملفّاتك، وهذا الحل الصادق لمشكلة <b>الثقة ≠ الحقيقة</b>.'));
+        s.note(L('This little trick is how chatbots read your files — the honest fix for <b>sounding sure ≠ being right</b>. It has a famous name, and you’ll earn it by the end.',
+          'الحيلة الصغيرة هذي هي كيف روبوتات الدردشة تقرا ملفّاتك، الحل الصادق لمشكلة <b>الثقة ≠ الصح</b>. ولها اسم مشهور، بتكسبه بالنهاية.'));
       },
       (s) => {
         s.kicker(L('The plan', 'الخطة'));
@@ -132,9 +132,8 @@
           'عشان يلاقي الملاحظات المناسبة، الكمبيوتر محتاج يقيس <b>المعنى</b>. هذا المسار كله، ويبدأ بسبب فشل البحث بالكلمات.'));
         s.quiz({
           question: L('What’s the honest fix for a chatbot that confidently makes things up?', 'وش الحل الصادق لروبوت دردشة يختلق كلام بثقة؟'),
-          xp: 12,
           options: [
-            { t: L('Let it answer only from real notes you gave it', 'إنه يجاوب بس من ملاحظات حقيقية إنت أعطيته إياها'), ok: true, why: L('Yes — ground the answer in retrieved facts. No notes on the topic, no confident answer.', 'بالضبط — اربط الإجابة بحقائق من الملاحظات نفسها. ما فيه ملاحظات عن الموضوع، يصير ما فيه إجابة واثقة.') },
+            { t: L('Let it answer only from real notes you gave it', 'إنه يجاوب بس من ملاحظات حقيقية إنت أعطيته إياها'), ok: true, why: L('Yes — tie the answer to real notes. No notes on the topic, no confident answer.', 'بالضبط — اربط الإجابة بملاحظات حقيقية. ما فيه ملاحظات عن الموضوع، يصير ما فيه إجابة واثقة.') },
             { t: L('Tell it firmly to never be wrong', 'إنك تأمره بحزم إنه ما يغلط أبدًا'), why: L('It can’t obey that — it predicts likely words, it doesn’t know facts.', 'ما يقدر ينفّذها — هو يتوقّع الكلمات المرجّحة، وما يعرف الحقائق.') },
             { t: L('Raise the temperature', 'إنك ترفع درجة الحرارة'), why: L('That makes it wilder, not more truthful.', 'هذا يخلّيه أكثر جموحًا، مو أصدق.') },
           ],
@@ -148,7 +147,7 @@
   // =========================================================================
   const rKeyword = {
     id: 'r-keyword', icon: '🔎',
-    title: L('The keyword trap', 'فخّ الكلمات'),
+    title: L('The exact-word trap', 'فخّ الكلمة الحرفية'),
     done: L('You saw plain word-search match letters, not meaning — and return nonsense.', 'شفت البحث بالكلمات يطابق الحروف مو المعنى، فيرجّع كلام ما له علاقة.'),
     steps: [
       (s) => {
@@ -160,7 +159,7 @@
         const kw = RAG.keywordRank(txt(q), lang(), 2);
         s.p(L('Search your notes for: <b>“What should I feed my cat?”</b>', 'دوّر في ملاحظاتك عن: <b>«وش أطعّم قطتي؟»</b>'));
         const out = h('div', { class: 'kw-box' },
-          h('div', { class: 'lm-cap' }, t(L('🔎 plain keyword search returns:', '🔎 البحث بالكلمات يرجّع:'))),
+          h('div', { class: 'lm-cap' }, t(L('🔎 plain word-matching returns:', '🔎 مطابقة الكلمات ترجّع:'))),
           ...kw.map((r) => h('div', { class: 'note-row weak' }, h('div', { class: 'note-txt', dir: 'auto' }, txt(r.card)))));
         s.widget(out);
         s.note(L('None of these are about cats! It matched a tiny shared word like “what”. <b>Letters matched; meaning didn’t.</b>',
@@ -172,11 +171,11 @@
         s.lede(L('We do what Courses 1 and 2 always did: <b>turn it into numbers</b> — but numbers that capture meaning.',
           'نسوّي اللي سوّاه المساران 1 و2 على طول: <b>نحوّله لأرقام</b>، بس أرقام تلتقط المعنى.'));
         s.quiz({
-          question: L('Why did keyword search fail to find the cat note?', 'ليش البحث بالكلمات فشل يلاقي ملاحظة القطط؟'),
-          xp: 12,
+          question: L('Why did plain word-matching miss the cat note?', 'ليش مطابقة الكلمات فاتها ملاحظة القطط؟'),
+          unlock: { term: L('keyword search', 'البحث بالكلمات'), def: L('the old way: match the <b>exact words</b>. Miss the word, miss the note — even when the meaning is identical.', 'الطريقة القديمة: طابِق <b>الكلمات الحرفية</b>. تفوتك الكلمة، تفوتك الملاحظة، حتى لو المعنى واحد.') },
           options: [
-            { t: L('It matches shared words, not the meaning behind them', 'يطابق الكلمات المشتركة، مو المعنى اللي وراها'), ok: true, why: L('Exactly — “feed my cat” and “cats need meat” barely share words, yet mean the same thing.', 'بالضبط — «أطعّم قطتي» و«القطط محتاجة لحم» تقريبًا ما فيه بينهم كلمة مشتركة، ومعناهم واحد.') },
-            { t: L('The note was deleted', 'الملاحظة انمسحت'), why: L('It’s right there — search just couldn’t see its meaning.', 'هي موجودة قدامك، بس البحث ما شاف معناها.') },
+            { t: L('It matches shared words, not the meaning behind them', 'يطابق الكلمات المشتركة، مو المعنى اللي وراها'), ok: true, why: L('Exactly — “feed my cat” and “cats need meat” barely share words, yet mean the same thing.', 'بالضبط، «أطعّم قطتي» و«القطط محتاجة لحم» تقريبًا ما فيه بينهم كلمة مشتركة، ومعناهم واحد.') },
+            { t: L('The note was deleted', 'الملاحظة انمسحت'), why: L('It’s right there — the search just couldn’t see its meaning.', 'هي موجودة قدامك، بس البحث ما شاف معناها.') },
             { t: L('Cats aren’t in the dictionary', 'القطط مو في القاموس'), why: L('Not a dictionary problem — a meaning problem.', 'مو مشكلة قاموس، هذي مشكلة معنى.') },
           ],
         });
@@ -205,8 +204,8 @@
         const row = chips(picks, (c) => show(c), picks[0]);
         show(picks[0]);
         s.widget(h('div', {}, row, host));
-        s.note(L('Pixels → numbers, words → tokens, and now <b>meaning → a list of concept-scores</b>. Same trick, third time.',
-          'البكسلات ← أرقام، الكلمات ← رموز، والحين <b>المعنى ← قائمة بدرجات المفاهيم</b>. نفس الحيلة، للمرة الثالثة.'));
+        s.note(L('Pictures → numbers, words → numbers, and now <b>meaning → numbers</b> too. Same trick, third time.',
+          'الصور ← أرقام، الكلمات ← أرقام، والحين <b>المعنى ← أرقام</b> بعد. نفس الحيلة، للمرة الثالثة.'));
       },
       (s) => {
         s.kicker(L('The key trick', 'الحيلة الأساسية'));
@@ -233,12 +232,12 @@
         s.p(L('But who picks the concepts? <b>No one.</b> The AI learns them by reading mountains of text: words kept in the same company (cat, kitten, meow) get similar scores — the very <b>prediction game</b> from Course 2.',
           'بس مين اللي يختار المفاهيم؟ <b>محّد.</b> الذكاء الاصطناعي يتعلّمها وهو يقرا جبال من النصوص: الكلمات اللي تجي مع بعض دايمًا (قطة، هرّة، مواء) تاخذ درجات متقاربة، وهي <b>لعبة التوقّع</b> نفسها من المسار الثاني.'));
         s.quiz({
-          question: L('Two sentences share no words, yet the model places them close. How?', 'جملتين ما فيه بينهم كلمة مشتركة، ومع ذلك النموذج يحطّهم جنب بعض. كيف؟'),
-          xp: 14,
+          question: L('Two sentences share no words, yet it places them close. How?', 'جملتين ما فيه بينهم كلمة مشتركة، ومع ذلك تحطّهم جنب بعض. كيف؟'),
+          unlock: { term: L('embedding', 'التضمين'), def: L('meaning turned into a list of numbers — a <b>spot on a map of meaning</b>. Similar meanings land close together.', 'المعنى متحوّل لقائمة أرقام، يعني <b>نقطة على خريطة المعنى</b>. والمعاني المتشابهة تقع جنب بعض.') },
           options: [
-            { t: L('They score the same on the underlying concepts', 'ياخذون نفس الدرجات على المفاهيم الكامنة'), ok: true, why: L('Exactly — meaning is the concept-scores, not the words. Matching fingerprints → close points. And the AI <em>learns</em> those concepts from context, the Course 2 way.', 'بالضبط — المعنى هو درجات المفاهيم، مو الكلمات. بصمتين متطابقتين ← نقطتين متقاربتين. والذكاء الاصطناعي <em>يتعلّم</em> المفاهيم هذي من السياق، بطريقة المسار الثاني.') },
+            { t: L('They score the same on the underlying concepts', 'ياخذون نفس الدرجات على المفاهيم الكامنة'), ok: true, why: L('Exactly — meaning is the concept-scores, not the words. Matching fingerprints → close points. And it <em>learns</em> those concepts the Course 2 way.', 'بالضبط، المعنى هو درجات المفاهيم، مو الكلمات. بصمتين متطابقتين ← نقطتين متقاربتين. وهي <em>تتعلّم</em> المفاهيم بطريقة المسار الثاني.') },
             { t: L('They must secretly share a hidden word', 'لازم يكون بينهم كلمة خفية مشتركة في السر'), why: L('No shared word needed — only shared concepts.', 'ما نحتاج كلمة مشتركة، بس مفاهيم مشتركة.') },
-            { t: L('The computer rewrites them to be identical', 'الكمبيوتر يعيد كتابتهم عشان يخلّيهم متطابقين'), why: L('No rewriting — it just compares concept-scores.', 'ما فيه إعادة كتابة، هو بس يقارن درجات المفاهيم.') },
+            { t: L('The computer rewrites them to be identical', 'الكمبيوتر يعيد كتابتهم عشان يخلّيهم متطابقين'), why: L('No rewriting — it just compares concept-scores.', 'ما فيه إعادة كتابة، بس يقارن درجات المفاهيم.') },
           ],
         });
       },
@@ -254,7 +253,7 @@
     done: L('Your question became a point too — and the nearest notes were the right ones.', 'سؤالك صار نقطة هو بعد، وأقرب الملاحظات طلعت هي الصح.'),
     steps: [
       (s) => {
-        s.kicker(L('Retrieval', 'الاسترجاع'));
+        s.kicker(L('Looking it up', 'ندوّر عليها'));
         s.title(L('Drop your question on the map', 'حطّ سؤالك على الخريطة'));
         s.lede(L('Your question gets a point too. The answer is just its <b>nearest neighbors</b>.',
           'سؤالك ياخذ نقطة هو بعد. والإجابة هي ببساطة <b>أقرب جيرانه</b>.'));
@@ -269,8 +268,8 @@
           s.gate(true);
         });
         s.widget(h('div', {}, row, map.wrap, list));
-        s.note(L('That’s <b>semantic search</b>: turn the question into a point, grab the closest notes. The match is by <b>meaning</b>, not spelling.',
-          'هذا اسمه <b>البحث الدلالي</b>: حوّل السؤال لنقطة، والتقط أقرب الملاحظات. التطابق ب<b>المعنى</b>، مو بالإملا.'));
+        s.note(L('Turn the question into a point, grab the closest notes — matched by <b>meaning</b>, not spelling. (This has a name; it’s coming.)',
+          'حوّل السؤال لنقطة، والتقط أقرب الملاحظات، متطابقة بـ<b>المعنى</b> مو بالإملا. (وله اسم، جاي.)'));
       },
       (s) => {
         s.kicker(L('No words in common', 'من غير كلمات مشتركة'));
@@ -278,12 +277,12 @@
         s.lede(L('“Why does my plant look sick?” finds “yellow leaves mean too much water” — zero shared words.',
           '«ليش نبتتي شكلها تعبان؟» يلاقي «الورق الأصفر معناه ماء زيادة عن اللزوم»، من غير ولا كلمة مشتركة.'));
         s.quiz({
-          question: L('How does the model find the right note with no matching words?', 'كيف النموذج يلاقي الملاحظة الصح من غير كلمات متطابقة؟'),
-          xp: 12,
+          question: L('How does it find the right note with no matching words?', 'كيف تلاقي الملاحظة الصح من غير كلمات متطابقة؟'),
+          unlock: { term: L('semantic search', 'البحث الدلالي'), def: L('searching by <b>meaning</b> instead of exact words. Ask however you like — it finds notes that mean the same thing.', 'البحث بـ<b>المعنى</b> بدل الكلمات الحرفية. اسأل بأي صياغة، تلقى ملاحظات تعني نفس الشي.') },
           options: [
-            { t: L('It compares meaning-points and picks the closest', 'يقارن نقاط المعنى ويختار الأقرب'), ok: true, why: L('Yes — both turn into points that land near each other, so closeness finds them.', 'إي — كل وحدة تصير نقطة تقع جنب الثانية، فالتقارب يلاقيهم.') },
-            { t: L('It guesses randomly', 'يخمّن عشوائي'), why: L('Not random — distance between meaning-points is exact.', 'مو عشوائي — المسافة بين نقاط المعنى دقيقة.') },
-            { t: L('It reads your mind', 'يقرا أفكارك'), why: L('No magic — just points and distances.', 'ما فيه سحر، مجرد نقاط ومسافات.') },
+            { t: L('It compares meaning-points and picks the closest', 'تقارن نقاط المعنى وتختار الأقرب'), ok: true, why: L('Yes — both turn into points that land near each other, so closeness finds them.', 'إي، كل وحدة تصير نقطة تقع جنب الثانية، فالتقارب يلاقيهم.') },
+            { t: L('It guesses randomly', 'تخمّن عشوائي'), why: L('Not random — distance between meaning-points is exact.', 'مو عشوائي، المسافة بين نقاط المعنى دقيقة.') },
+            { t: L('It reads your mind', 'تقرا أفكارك'), why: L('No magic — just points and distances.', 'ما فيه سحر، مجرد نقاط ومسافات.') },
           ],
         });
       },
@@ -296,7 +295,7 @@
   const rAnswer = {
     id: 'r-answer', icon: '💡',
     title: L('Answer, with sources', 'جاوب، مع المصادر'),
-    done: L('Retrieve first, then answer only from what you found — grounded, with a source.', 'دوّر أول، وبعدين جاوب من اللي لقيته بس — إجابة موثَّقة بمصدر.'),
+    done: L('Look it up first, then answer only from what you found — tied to a source you can check.', 'دوّر أول، وبعدين جاوب من اللي لقيته بس، مربوط بمصدر تقدر تتأكّد منه.'),
     steps: [
       (s) => {
         s.kicker(L('Putting it together', 'نجمّعها مع بعض'));
@@ -319,17 +318,17 @@
           'الإجابة مبنيّة <b>بس</b> على ملاحظة حقيقية، عشان كذا تقدر تورّي مصدر وما تقدر تختلق. وهذا علاج الاختلاق.'));
       },
       (s) => {
-        s.kicker(L('Grounded', 'موثَّقة'));
+        s.kicker(L('With a source', 'مع مصدر'));
         s.title(L('Why a source changes everything', 'ليش المصدر يغيّر كل شي'));
         s.lede(L('A fluent answer you can’t check is just a guess. An answer with a source you can verify.',
           'الإجابة الفصيحة اللي ما تقدر تتأكد منها مجرد تخمين. لكن الإجابة اللي لها مصدر تقدر تتحقق منها.'));
         s.quiz({
-          question: L('In RAG, where do the facts in the answer come from?', 'في RAG، الحقائق اللي في الإجابة تجي منين؟'),
-          xp: 12,
+          question: L('Where do the facts in the answer come from?', 'الحقائق اللي في الإجابة تجي منين؟'),
+          unlock: { term: L('grounding', 'الإسناد'), def: L('tying every answer to a <b>real source</b> you can check. No source, no answer — that’s how you stop the made-up stuff.', 'ربط كل إجابة بـ<b>مصدر حقيقي</b> تقدر تتأكّد منه. ما فيه مصدر، ما فيه إجابة، وكذا توقّف الاختلاق.') },
           options: [
-            { t: L('From the notes it retrieved for your question', 'من الملاحظات اللي استرجعها لسؤالك'), ok: true, why: L('Right — retrieve first, answer only from those. That’s why it can cite a source.', 'صح — دوّر أول، وجاوب منها بس. عشان كذا يقدر يذكر مصدر.') },
-            { t: L('From the model’s imagination', 'من خيال النموذج'), why: L('That’s exactly what RAG avoids — no notes, no answer.', 'هذا بالضبط اللي RAG يتجنّبه — ما فيه ملاحظات، يصير ما فيه إجابة.') },
-            { t: L('From a live web search every time', 'من بحث مباشر على الويب في كل مرة'), why: L('Here it’s your own notes — retrieval, not the open web.', 'هنا ملاحظاتك إنت — استرجاع، مو الويب المفتوح.') },
+            { t: L('From the notes it found for your question', 'من الملاحظات اللي لقاها لسؤالك'), ok: true, why: L('Right — look it up first, answer only from those. That’s why it can show a source.', 'صح، دوّر أول، وجاوب منها بس. عشان كذا يقدر يورّي مصدر.') },
+            { t: L('From the machine’s imagination', 'من خيال الآلة'), why: L('That’s exactly what this avoids — no notes, no answer.', 'هذا بالضبط اللي نتجنّبه، ما فيه ملاحظات، يصير ما فيه إجابة.') },
+            { t: L('From a live web search every time', 'من بحث مباشر على الويب في كل مرة'), why: L('Here it’s your own notes — not the open web.', 'هنا ملاحظاتك إنت، مو الويب المفتوح.') },
           ],
         });
       },
@@ -347,8 +346,8 @@
       (s) => {
         s.kicker(L('The limit', 'الحدّ'));
         s.title(L('Ask what isn’t in the notes', 'اسأل عن شي مو في الملاحظات'));
-        s.lede(L('Retrieval only finds what’s there. Ask about something your notes never mention, and the nearest point is still <b>far</b>.',
-          'الاسترجاع يلاقي اللي موجود بس. اسأل عن شي ملاحظاتك ما تذكره، فيظل أقرب نقطة <b>بعيدة</b>.'));
+        s.lede(L('The search only finds what’s there. Ask about something your notes never mention, and the nearest point is still <b>far</b>.',
+          'البحث يلاقي اللي موجود بس. اسأل عن شي ملاحظاتك ما تذكره، فيظل أقرب نقطة <b>بعيدة</b>.'));
         const map = buildMap();
         const list = h('div');
         const oos = RAG.queries.find((q) => q.oos);
@@ -357,7 +356,7 @@
           const res = map.show(oos, 3);
           list.innerHTML = '';
           list.appendChild(noteList(res, 3));
-          list.appendChild(h('div', { class: 'rag-answer warn' }, h('div', { class: 'rag-a-txt' }, t(L('⚠️ Nothing in your notes is close. A grounded model should say “I don’t know” — not invent one.', '⚠️ ما فيه شي في ملاحظاتك قريب. النموذج الموثَّق المفروض يقول «ما أدري»، مو يختلق.')))));
+          list.appendChild(h('div', { class: 'rag-answer warn' }, h('div', { class: 'rag-a-txt' }, t(L('⚠️ Nothing in your notes is close. An honest model should say “I don’t know” — not invent one.', '⚠️ ما فيه شي في ملاحظاتك قريب. النموذج الصادق المفروض يقول «ما أدري»، مو يختلق.')))));
           s.gate(true);
         });
         s.widget(h('div', {}, h('div', { class: 'lm-controls' }, go), map.wrap, list));
@@ -370,12 +369,11 @@
         s.lede(L('Better notes → better answers. Missing or wrong notes → confident nonsense.',
           'ملاحظات أحسن ← إجابات أحسن. وملاحظات ناقصة أو غلط ← هراء بثقة.'));
         s.quiz({
-          question: L('You ask something your notes don’t cover. The grounded model should…', 'تسأل عن شي ملاحظاتك ما تغطّيه. النموذج الموثَّق المفروض…'),
-          xp: 12,
+          question: L('You ask something your notes don’t cover. An honest model should…', 'تسأل عن شي ملاحظاتك ما تغطّيه. النموذج الصادق المفروض…'),
           options: [
-            { t: L('admit it has no relevant note', 'يعترف إنه ما عنده ملاحظة لها علاقة'), ok: true, why: L('Right — a far nearest match means say “I don’t know,” not invent. Grounding ≠ omniscience.', 'صح — أقرب تطابق بعيد معناه يقول «ما أدري»، مو يختلق. التوثيق مو معناه إنه عارف كل شي.') },
-            { t: L('confidently make up an answer', 'يختلق إجابة بثقة'), why: L('That’s the hallucination we’re trying to stop.', 'هذا الاختلاق اللي نحاول نوقّفه.') },
-            { t: L('add the missing fact to your notes by itself', 'يضيف الحقيقة الناقصة لملاحظاتك من نفسه'), why: L('It can’t invent facts into your notes — that defeats the point.', 'ما يقدر يختلق حقائق ويحطّها في ملاحظاتك — هذا يناقض الغرض كله.') },
+            { t: L('Admit it has no relevant note', 'يعترف إنه ما عنده ملاحظة لها علاقة'), ok: true, why: L('Right — a far nearest match means say “I don’t know,” not invent. Having sources isn’t the same as knowing everything.', 'صح، أقرب تطابق بعيد معناه يقول «ما أدري»، مو يختلق. وجود مصادر مو معناه إنه عارف كل شي.') },
+            { t: L('Confidently make up an answer', 'يختلق إجابة بثقة'), why: L('That’s the made-up stuff we’re trying to stop.', 'هذا الاختلاق اللي نحاول نوقّفه.') },
+            { t: L('Add the missing fact to your notes by itself', 'يضيف الحقيقة الناقصة لملاحظاتك من نفسه'), why: L('It can’t invent facts into your notes — that defeats the point.', 'ما يقدر يختلق حقائق ويحطّها في ملاحظاتك، هذا يناقض الغرض كله.') },
           ],
         });
       },
@@ -388,7 +386,7 @@
   const rLab = {
     id: 'r-lab', icon: '📒',
     title: L('Your notes, your answers', 'ملاحظاتك، إجاباتك'),
-    done: L('🎓 Retrieve, then answer with sources — you now understand how AI reads your stuff.', '🎓 دوّر، وبعدين جاوب بالمصادر — إنت الحين فاهم كيف الذكاء الاصطناعي يقرا أشياءك.'),
+    done: L('🎓 Look it up, then answer with sources — you now understand how AI reads your stuff.', '🎓 دوّر، وبعدين جاوب بالمصادر، إنت الحين فاهم كيف الذكاء الاصطناعي يقرا أشياءك.'),
     steps: [
       (s) => {
         s.kicker(L('The whole loop', 'الحلقة كاملة'));
@@ -408,28 +406,28 @@
           ansHost.appendChild(h('div', { class: 'rag-answer' + (weak ? ' warn' : '') },
             h('div', { class: 'rag-a-txt', dir: 'auto' }, weak ? t(L('⚠️ No relevant note — I shouldn’t answer this.', '⚠️ ما فيه ملاحظة لها علاقة — المفروض ما أجاوب على هذا.')) : RAG.answer(top.card, lang())),
             weak ? '' : h('div', { class: 'rag-src' }, '📄 ' + t(L('from your notes', 'من ملاحظاتك')) + ' · ' + Math.round(top.sim * 100) + '%')));
-          s.gate(true); App.addXP && App.addXP(5);
+          s.gate(true);
         });
         s.widget(h('div', {}, row, map.wrap, list, ansHost));
-        s.note(L('Notice the last chip (Mona Lisa) lands far away and refuses to answer — grounding, working as intended.',
-          'لاحظ إن آخر شريحة (الموناليزا) تقع بعيد وترفض تجاوب — التوثيق شغّال زي ما المفروض.'));
+        s.note(L('Notice the last chip (Mona Lisa) lands far away and refuses to answer — grounding, working exactly as intended.',
+          'لاحظ إن آخر شريحة (الموناليزا) تقع بعيد وترفض تجاوب — الإسناد شغّال زي ما المفروض بالضبط.'));
       },
       (s) => {
         s.kicker(L('You did it', 'سوّيتها'));
         s.title(L('How AI reads your stuff', 'كيف الذكاء الاصطناعي يقرا أشياءك'));
-        s.lede(L('Embeddings turn meaning into places; retrieval grabs the nearest; the answer stays grounded in real notes.',
-          'التضمينات (البصمات) تحوّل المعنى لأماكن، والاسترجاع يلتقط الأقرب، والإجابة تظل موثَّقة بملاحظات حقيقية.'));
+        s.lede(L('Meaning becomes places on a map, the nearest get grabbed, and the answer stays tied to real notes.',
+          'المعنى يصير أماكن على خريطة، والأقرب يتلقط، والإجابة تظل مربوطة بملاحظات حقيقية.'));
         s.quiz({
-          question: L('In one line, what makes RAG trustworthy?', 'في سطر واحد، وش اللي يخلّي RAG جدير بالثقة؟'),
-          xp: 20,
+          question: L('In one line, what makes this trustworthy?', 'في سطر واحد، وش اللي يخلّيه جدير بالثقة؟'),
+          unlock: { term: L('RAG', 'RAG'), def: L('the whole trick you just learned: <b>look it up first, then answer</b> from what you found. (Search + answering — pros call it “RAG.”)', 'الحيلة كلها اللي تعلّمتها: <b>دوّر أول، وبعدين جاوب</b> من اللي لقيته. (بحث + إجابة، يسمّونها «RAG».)') },
           options: [
-            { t: L('It answers only from retrieved notes, so you can check the source', 'يجاوب بس من ملاحظات مُسترجَعة، فتقدر تتحقق من المصدر'), ok: true, why: L('That’s the whole arc: meaning→points→nearest→grounded answer. You now understand how AI reads your files — and why a source beats confidence.', 'هذي الرحلة كلها: معنى←نقاط←الأقرب←إجابة موثَّقة. إنت الحين فاهم كيف الذكاء الاصطناعي يقرا ملفّاتك، وليش المصدر أهمّ من الثقة.') },
-            { t: L('It uses a much bigger model', 'يستخدم نموذج أكبر بكثير'), why: L('Size isn’t the point — grounding in sources is.', 'الحجم مو المقصد، المقصد التوثيق بالمصادر.') },
-            { t: L('It never needs any notes', 'ما يحتاج أي ملاحظات أبدًا'), why: L('The opposite — notes are exactly what make it trustworthy.', 'العكس — الملاحظات هي بالضبط اللي تخلّيه جدير بالثقة.') },
+            { t: L('It answers only from notes it found, so you can check the source', 'يجاوب بس من ملاحظات لقاها، فتقدر تتحقق من المصدر'), ok: true, why: L('That’s the whole arc: meaning → points → nearest → answer with a source. You now get how AI reads your files — and why a source beats confidence.', 'هذي الرحلة كلها: معنى ← نقاط ← الأقرب ← إجابة بمصدر. إنت الحين فاهم كيف الذكاء الاصطناعي يقرا ملفّاتك، وليش المصدر أهمّ من الثقة.') },
+            { t: L('It uses a much bigger machine', 'يستخدم آلة أكبر بكثير'), why: L('Size isn’t the point — tying answers to sources is.', 'الحجم مو المقصد، المقصد ربط الإجابات بالمصادر.') },
+            { t: L('It never needs any notes', 'ما يحتاج أي ملاحظات أبدًا'), why: L('The opposite — notes are exactly what make it trustworthy.', 'العكس، الملاحظات هي بالضبط اللي تخلّيه جدير بالثقة.') },
           ],
         });
-        s.note(L('🎓 From pixels, to words, to grounded answers — three courses, one idea: turn things into numbers, then compare. Finish to claim your badge.',
-          '🎓 من البكسلات، للكلمات، للإجابات الموثَّقة — ثلاث مسارات، فكرة واحدة: حوّل الأشياء لأرقام، وبعدين قارن. خلّص عشان تاخذ وسامك.'));
+        s.note(L('🎓 From dots, to words, to answers you can trust — three courses, one idea: turn things into numbers, then compare. Finish to claim your badge.',
+          '🎓 من النقاط، للكلمات، لإجابات تثق فيها — ثلاث مسارات، فكرة واحدة: حوّل الأشياء لأرقام، وبعدين قارن. خلّص عشان تاخذ وسامك.'));
       },
     ],
   };

@@ -82,7 +82,6 @@
           'في المسار الأول علّمت آلة <b>تقرا</b> رقم. الحين بتكتب، ونفس الفكرة بس موجّهة للكلمات.'));
         s.quiz({
           question: L('How does a chatbot write a whole sentence?', 'كيف روبوت الدردشة يكتب جملة كاملة؟'),
-          xp: 12,
           options: [
             { t: L('By guessing the next word, over and over', 'بإنه يخمّن الكلمة اللي بعدها، مرة ورا مرة'), ok: true, why: L('That’s the whole engine. Everything in this course is a deeper look at that one loop.', 'هذا المحرّك كله. كل اللي في المسار هذا مجرد نظرة أعمق للحلقة الواحدة هذي.') },
             { t: L('It copies a sentence from a giant list', 'ينسخ جملة من قائمة عملاقة'), why: L('No list — it builds each sentence fresh, one predicted word at a time.', 'ما فيه قائمة، هو يبني كل جملة من الأول، كلمة متوقَّعة في كل مرة.') },
@@ -128,16 +127,16 @@
       },
       (s) => {
         s.kicker(L('Sound familiar?', 'شكله مألوف؟'));
-        s.title(L('Those bars are softmax', 'الأشرطة هذي هي softmax'));
-        s.lede(L('Turning scores into a set of percentages that add up to 100% — that’s the exact same <b>softmax</b> that read your drawn digit.',
-          'تحويل الدرجات لنسب مئوية مجموعها 100% هو نفسه <b>softmax</b> اللي قرا الرقم اللي رسمته.'));
+        s.title(L('You’ve seen this move before', 'شفت الحركة هذي من قبل'));
+        s.lede(L('Score every option, then pick — it’s the <b>exact same move</b> your handwriting-reader made in Course 1, just with words instead of numbers.',
+          'يعطي درجة لكل خيار، وبعدين يختار، <b>نفس الحركة بالضبط</b> اللي سوّاها قارئ خط اليد في المسار الأول، بس بكلمات بدل أرقام.'));
         s.quiz({
-          question: L('To choose the next word, the model…', 'عشان يختار الكلمة اللي بعدها، النموذج…'),
-          xp: 12,
+          question: L('To choose the next word, what does it do?', 'عشان يختار الكلمة اللي بعدها، وش يسوّي؟'),
+          unlock: { term: L('language model', 'النموذج اللغوي'), def: L('a machine that predicts the next word, over and over. A big one is what powers ChatGPT — pros call it an <b>“LLM.”</b>', 'آلة تتوقّع الكلمة اللي بعدها، مرة ورا مرة. والكبير منها هو اللي يشغّل ChatGPT، ويسمّونه <b>«LLM».</b>') },
           options: [
-            { t: L('scores all candidate words, then picks a likely one', 'يعطي درجة لكل الكلمات المرشّحة، وبعدين يختار الأرجح'), ok: true, why: L('Exactly — score → softmax → pick. The same machine as the digit classifier, new output.', 'بالضبط: درجة ← softmax ← اختيار. نفس آلة مصنّف الأرقام، بس بناتج جديد.') },
-            { t: L('always picks the single rarest word', 'يختار دايمًا أندر كلمة'), why: L('The opposite — it leans toward <em>likely</em> words, not rare ones.', 'بالعكس، هو يميل للكلمات <em>المرجّحة</em>، مو النادرة.') },
-            { t: L('asks a human which word to use', 'يسأل واحد بني آدم أي كلمة يستخدم'), why: L('No human in the loop — it’s the model’s own scores.', 'ما فيه أحد في الموضوع، هذي درجات النموذج هو نفسه.') },
+            { t: L('Scores all the possible next words, then picks a likely one', 'يعطي درجة لكل الكلمات الممكنة، وبعدين يختار الأرجح'), ok: true, why: L('Exactly — score, then pick. Same machine as your digit reader, brand-new job.', 'بالضبط، يعطي درجة ثم يختار. نفس آلة قارئ الأرقام، بشغلة جديدة.') },
+            { t: L('Always picks the single rarest word', 'يختار دايمًا أندر كلمة'), why: L('The opposite — it leans toward <em>likely</em> words, not rare ones.', 'بالعكس، يميل للكلمات <em>المرجّحة</em>، مو النادرة.') },
+            { t: L('Asks a person which word to use', 'يسأل واحد أي كلمة يستخدم'), why: L('Nobody’s in the loop — these are the machine’s own scores.', 'ما فيه أحد في الموضوع، هذي درجات الآلة نفسها.') },
           ],
         });
       },
@@ -150,15 +149,15 @@
   const wTokens = {
     id: 'w-tokens', icon: '🔤',
     title: L('Words become numbers', 'الكلمات تصير أرقام'),
-    done: L('Text became tokens — numbered cards — exactly like pixels became 784 numbers.', 'النص صار توكنات، يعني كروت مرقّمة، بالضبط زي ما البكسلات صارت 784 رقم.'),
+    done: L('Text became numbered cards — exactly like a picture became a row of numbers.', 'النص صار كروت مرقّمة، بالضبط زي ما الصورة صارت صف أرقام.'),
     steps: [
       (s) => {
         s.kicker(L('First step, always', 'الخطوة الأولى، دايمًا'));
         s.title(L('A machine can’t read letters — only numbers', 'الآلة ما تقرا الحروف، تقرا الأرقام بس'));
-        s.lede(L('Just like a picture became 784 numbers, a sentence becomes a row of numbered pieces called <b>tokens</b>.',
-          'زي ما الصورة صارت 784 رقم، الجملة تصير صفّ من القطع المرقّمة اسمها <b>التوكنات (tokens)</b>، يعني المقاطع أو الكلمات.'));
-        s.p(L('Each word gets an ID — its seat number in the model’s vocabulary.',
-          'كل كلمة تاخذ رقم تعريفي، يعني رقم كرسيها في قاموس النموذج.'));
+        s.lede(L('Just like a picture became a row of numbers, a sentence becomes a row of <b>numbered pieces</b> — one per word.',
+          'زي ما الصورة صارت صف أرقام، الجملة تصير صف من <b>القطع المرقّمة</b>، وحدة لكل كلمة.'));
+        s.p(L('Each word gets its own number — its seat number in the machine’s vocabulary.',
+          'كل كلمة تاخذ رقمها، يعني رقم كرسيها في قاموس الآلة.'));
         const phrase = t(L('the cat sat on the mat', 'القطة قعدت على الحصيرة'));
         const toks = LM.tokenize(phrase);
         const ids = {};
@@ -168,22 +167,22 @@
           grid.appendChild(h('div', { class: 'tok' }, h('div', { class: 'tok-w' }, w), h('div', { class: 'tok-id' }, '#' + ids[w])));
         });
         s.widget(h('div', {}, h('div', { class: 'lm-sentence', dir: 'auto' }, phrase),
-          h('div', { class: 'lm-cap' }, t(L('↓ split into tokens, each with an ID', '↓ تتقسّم لتوكنات، كل واحد له رقمه'))), grid));
-        s.note(L('Notice the two “the”s share one ID — same word, same number. The model only ever sees the <b>numbers</b>.',
-          'شوف بتلاقي الكلمة المتكرّرة تاخذ نفس الرقم: نفس الكلمة، نفس الرقم. والنموذج ما يشوف غير <b>الأرقام</b>.'));
+          h('div', { class: 'lm-cap' }, t(L('↓ split into numbered pieces, each with its number', '↓ تتقسّم لقطع مرقّمة، كل وحدة لها رقمها'))), grid));
+        s.note(L('Notice the two “the”s share one number — same word, same number. The machine only ever sees the <b>numbers</b>.',
+          'شوف الكلمة المتكرّرة تاخذ نفس الرقم، نفس الكلمة نفس الرقم. والآلة ما تشوف غير <b>الأرقام</b>.'));
       },
       (s) => {
         s.kicker(L('Why bother', 'ليش نسوّي كذا'));
         s.title(L('Numbers in, numbers out', 'أرقام داخلة، أرقام طالعة'));
-        s.lede(L('Tokens let the model do math on language — add, weigh, score — the only thing it knows how to do.',
-          'التوكنات تخلّي النموذج يسوّي حساب على اللغة، من جمع ووزن ودرجات، وهذا كل اللي يعرف يسوّيه.'));
+        s.lede(L('Numbers let the machine do math on language — add, weigh, score — the only thing it knows how to do.',
+          'الأرقام تخلّي الآلة تسوّي حساب على اللغة، من جمع ووزن ودرجات، وهذا كل اللي تعرف تسوّيه.'));
         s.quiz({
-          question: L('Before a model can use a sentence, it must first…', 'قبل ما النموذج يقدر يستخدم الجملة، لازم الأول…'),
-          xp: 12,
+          question: L('Before a machine can use a sentence, it must first…', 'قبل ما الآلة تقدر تستخدم الجملة، لازم الأول…'),
+          unlock: { term: L('token', 'التوكن'), def: L('a word turned into a numbered piece. Machines only do numbers, so text gets chopped into <b>tokens</b> first.', 'كلمة تحوّلت لقطعة مرقّمة. الآلة ما تعرف غير الأرقام، فالنص يتقطّع لـ<b>توكنات</b> الأول.') },
           options: [
-            { t: L('turn each word into a number (a token)', 'يحوّل كل كلمة لرقم (توكن)'), ok: true, why: L('Always step one — pixels or words, you turn the thing into numbers first.', 'هذي الخطوة الأولى دايمًا: بكسلات أو كلمات، تحوّل الشي لأرقام الأول.') },
-            { t: L('check the spelling against a dictionary', 'يراجع الإملاء في القاموس'), why: L('It doesn’t spell-check — it just needs numbers to compute on.', 'هو ما يراجع الإملاء، هو بس محتاج أرقام يحسب عليها.') },
-            { t: L('translate it into English first', 'يترجمها للإنجليزي الأول'), why: L('No translation needed — tokens work in any language.', 'ما فيه ترجمة، التوكنات تشتغل بأي لغة.') },
+            { t: L('Turn each word into a number', 'يحوّل كل كلمة لرقم'), ok: true, why: L('Always step one — pictures or words, you turn the thing into numbers first.', 'هذي الخطوة الأولى دايمًا، صور أو كلمات، تحوّل الشي لأرقام الأول.') },
+            { t: L('Check the spelling against a dictionary', 'يراجع الإملاء في القاموس'), why: L('No spell-check — it just needs numbers to compute on.', 'ما فيه مراجعة إملاء، بس محتاجة أرقام تحسب عليها.') },
+            { t: L('Translate it into English first', 'يترجمها للإنجليزي الأول'), why: L('No translation — numbering words works in any language.', 'ما فيه ترجمة، ترقيم الكلمات يشتغل بأي لغة.') },
           ],
         });
       },
@@ -201,10 +200,10 @@
       (s) => {
         s.kicker(L('Context is everything', 'السياق هو كل شي'));
         s.title(L('The words before steer the next one', 'الكلام اللي قبل يوجّه اللي بعده'));
-        s.lede(L('Give the model almost nothing and its guess is broad. Add a word of context and the guess snaps into focus.',
-          'اعطِ النموذج شي قليل مرة يصير تخمينه واسع. ضيف كلمة سياق، يتركّز التخمين على طول.'));
-        s.p(L('Toggle the context word and watch the bars change.',
-          'بدّل كلمة السياق وشوف على الأشرطة وهي تتغيّر.'));
+        s.lede(L('Give it almost nothing and its guess is broad. Add a word or two before it, and the guess snaps into focus.',
+          'اعطها شي قليل يصير تخمينها واسع. ضيف كلمة أو كلمتين قبلها، يتركّز التخمين على طول.'));
+        s.p(L('Toggle the words before the blank and watch the bars change.',
+          'بدّل الكلمات اللي قبل الفراغ وشوف الأشرطة تتغيّر.'));
         const broad = t(L('is', 'أنا أحب'));
         const rich = t(L('today is', 'أنا أحب أقرأ'));
         let on = true;
@@ -219,12 +218,12 @@
           bars.innerHTML = ''; bars.appendChild(wordBars(distFor(p, 0.7), 6));
         }
         const toggle = h('button', { class: 'btn' }, '');
-        function syncLabel() { toggle.textContent = t(on ? L('remove context', 'شيل السياق') : L('add context', 'ضيف السياق')); }
+        function syncLabel() { toggle.textContent = t(on ? L('remove a word', 'شيل كلمة') : L('add a word', 'ضيف كلمة')); }
         toggle.addEventListener('click', () => { on = !on; syncLabel(); refresh(); });
         syncLabel(); refresh();
         s.widget(h('div', {}, promptEl, bars, h('div', { class: 'lm-controls' }, toggle)));
-        s.note(L('More context = fewer, better guesses. It’s the same as Course 1: <b>change the inputs, change the output.</b>',
-          'سياق أكثر = تخمينات أقل وأحسن. نفس حكاية المسار الأول: <b>غيّر المدخلات، يتغيّر الناتج.</b>'));
+        s.note(L('More to go on = fewer, sharper guesses. Same as Course 1: <b>change what goes in, change what comes out.</b>',
+          'كلام أكثر = تخمينات أقل وأدقّ. نفس حكاية المسار الأول: <b>غيّر اللي يدخل، يتغيّر اللي يطلع.</b>'));
       },
       (s) => {
         s.kicker(L('The big idea', 'الفكرة الكبيرة'));
@@ -232,12 +231,12 @@
         s.lede(L('“is” alone could go anywhere. “today is” leans hard toward weather words.',
           '«أنا أحب» ممكن تكمّل بأي شي. بس «أنا أحب أقرأ» تروح على طول ناحية «كتاب».'));
         s.quiz({
-          question: L('Why does the model guess differently after adding a word?', 'ليش النموذج يخمّن بشكل مختلف بعد ما تضيف كلمة؟'),
-          xp: 12,
+          question: L('Why does it guess differently after you add a word?', 'ليش تخمّن بشكل مختلف بعد ما تضيف كلمة؟'),
+          unlock: { term: L('context', 'السياق'), def: L('the words so far. They steer the next guess — more context, sharper guess.', 'الكلام اللي انكتب لين الحين. يوجّه التخمين الجاي، وكل ما زاد السياق صار التخمين أدقّ.') },
           options: [
-            { t: L('the words before it change the prediction', 'الكلام اللي قبلها يغيّر التخمين'), ok: true, why: L('Yes — the model always reads the context first. New context, new scores.', 'إي، النموذج يقرا السياق الأول دايمًا. سياق جديد، درجات جديدة.') },
-            { t: L('it forgets the old word', 'ينسى الكلمة القديمة'), why: L('Opposite — it <em>uses</em> every word it can see.', 'بالعكس، هو <em>يستخدم</em> كل كلمة شايفها.') },
-            { t: L('it picks at random each time', 'يختار بالعشوائي كل مرة'), why: L('Not random — the context tilts the odds.', 'مو عشوائي، السياق يميل بالاحتمالات.') },
+            { t: L('The words before it change the guess', 'الكلام اللي قبلها يغيّر التخمين'), ok: true, why: L('Yes — it always reads what came before first. New words before, new scores.', 'إي، تقرا اللي قبل أول دايمًا. كلام جديد قبل، درجات جديدة.') },
+            { t: L('It forgets the old word', 'تنسى الكلمة القديمة'), why: L('Opposite — it <em>uses</em> every word it can see.', 'بالعكس، <em>تستخدم</em> كل كلمة شايفتها.') },
+            { t: L('It picks at random each time', 'تختار بالعشوائي كل مرة'), why: L('Not random — the words before tilt the odds.', 'مو عشوائي، الكلام اللي قبل يميل الاحتمالات.') },
           ],
         });
       },
@@ -249,14 +248,14 @@
   // =========================================================================
   const wReading = {
     id: 'w-reading', icon: '📚',
-    title: L('Reading is training', 'القراءة هي التدريب'),
+    title: L('It learns by reading', 'يتعلّم بالقراءة'),
     done: L('You watched reading become counts. The text is its own answer key — no teacher needed.', 'شفت القراءة تتحوّل لعدّ. النص نفسه هو مفتاح إجاباته، من غير مدرّس.'),
     steps: [
       (s) => {
         s.kicker(L('Where the skill comes from', 'المهارة هذي جاية من وين'));
         s.title(L('It learns by reading — and counting', 'يتعلّم بالقراءة والعدّ'));
-        s.lede(L('To learn what word comes next, the model reads piles of text and <b>tallies</b> what actually followed what.',
-          'عشان يتعلّم الكلمة اللي بعدها، النموذج يقرا كومة نصوص و<b>يعدّ</b> وش اللي جا بعد وش فعلًا.'));
+        s.lede(L('To learn what word comes next, it reads piles of text and <b>tallies</b> what actually followed what.',
+          'عشان تتعلّم الكلمة اللي بعدها، تقرا كومة نصوص و<b>تعدّ</b> وش اللي جا بعد وش فعلًا.'));
         s.p(L('Press <b>read</b> and watch it count what comes after “<span dir="ltr">on the</span>”.',
           'دوس <b>اقرأ</b> وشوفه وهو يعدّ اللي يجي بعد «على».'));
         const corpus = lang() === 'ar'
@@ -300,15 +299,15 @@
       (s) => {
         s.kicker(L('The training loop, again', 'حلقة التدريب، مرة ثانية'));
         s.title(L('No teacher required', 'ما فيه داعي لمدرّس'));
-        s.lede(L('Every sentence already contains its own answers: the next word is the label. Guess it, check, adjust — the loop from Course 1.',
-          'كل جملة فيها إجاباتها أصلًا: الكلمة اللي بعدها هي التسمية. خمّنها، تأكّد، عدّل، نفس حلقة المسار الأول.'));
+        s.lede(L('Every sentence already holds its own answers: the next word <b>is</b> the answer. Guess, check, fix — the loop from Course 1.',
+          'كل جملة فيها إجاباتها أصلًا: الكلمة اللي بعدها <b>هي</b> الجواب. خمّن، تأكّد، عدّل، نفس حلقة المسار الأول.'));
         s.quiz({
-          question: L('How does the model learn which word comes next?', 'كيف النموذج يتعلّم أي كلمة تجي بعدين؟'),
-          xp: 12,
+          question: L('How does it learn which word comes next?', 'كيف تتعلّم أي كلمة تجي بعدين؟'),
+          unlock: { term: L('training data', 'بيانات التدريب'), def: L('the mountains of text it learns from. Each sentence quietly grades itself — the next word is the answer.', 'جبال النصوص اللي تتعلّم منها. كل جملة تصحّح نفسها بهدوء، والكلمة اللي بعدها هي الجواب.') },
           options: [
-            { t: L('by reading lots of text, where the next word is already there', 'بإنه يقرا نصوص كثير، واللي بعدها موجودة فيها أصلًا'), ok: true, why: L('Right — the text grades itself. That’s why models can train on the whole internet without humans labeling it.', 'صح، النص يصحّح نفسه. عشان كذا النماذج تقدر تتدرّب على الإنترنت كله من غير ما حد يوسمه.') },
-            { t: L('people hand-write every answer for it', 'ناس تكتب له كل إجابة بيدها'), why: L('Far too slow — the trick is the text labels itself.', 'هذا بطيء جدًا، الحيلة إن النص يوسم نفسه.') },
-            { t: L('it guesses once and never changes', 'يخمّن مرة وما يتغيّر أبد'), why: L('It adjusts over and over — guess, check, nudge.', 'هو يعدّل مرة ورا مرة: خمّن، تأكّد، ظبّط.') },
+            { t: L('By reading lots of text, where the next word is already there', 'بإنها تقرا نصوص كثير، واللي بعدها موجودة فيها أصلًا'), ok: true, why: L('Right — the text grades itself. That’s why it can learn from the whole internet without people labeling it.', 'صح، النص يصحّح نفسه. عشان كذا تقدر تتعلّم من الإنترنت كله من غير ما حد يوسمه.') },
+            { t: L('People hand-write every answer for it', 'ناس تكتب له كل إجابة بيدها'), why: L('Far too slow — the trick is the text answers itself.', 'هذا بطيء جدًا، الحيلة إن النص يجاوب نفسه.') },
+            { t: L('It guesses once and never changes', 'تخمّن مرة وما تتغيّر أبد'), why: L('It adjusts over and over — guess, check, nudge.', 'تعدّل مرة ورا مرة، خمّن، تأكّد، ظبّط.') },
           ],
         });
       },
@@ -321,13 +320,13 @@
   const wTemp = {
     id: 'w-temp', icon: '🎛️',
     title: L('The creativity knob', 'مقبض الإبداع'),
-    done: L('You turned the temperature: low is safe and repetitive, high is wild and surprising.', 'لفّيت الحرارة: المنخفضة آمنة ومكرّرة، والعالية جامحة ومفاجئة.'),
+    done: L('You turned the risk dial: low is safe and repetitive, high is wild and surprising.', 'لفّيت مقبض المجازفة: المنخفض آمن ومكرّر، والعالي جامح ومفاجئ.'),
     steps: [
       (s) => {
         s.kicker(L('One knob, big effect', 'مقبض واحد، أثر كبير'));
         s.title(L('Safe… or wild?', 'آمن… ولّا جامح؟'));
-        s.lede(L('A dial called <b>temperature</b> decides how risky the model plays. Low = always the safest word. High = it gambles.',
-          'فيه مقبض اسمه <b>الحرارة</b> يحدّد النموذج يجازف قد وش. منخفض = أأمن كلمة دايمًا. مرتفع = يقامر.'));
+        s.lede(L('One dial decides how <b>risky</b> it plays. Low = always the safest word. High = it gambles.',
+          'فيه مقبض يحدّد قد وش <b>تجازف</b>. منخفض = أأمن كلمة دايمًا. مرتفع = تقامر.'));
         s.p(L('Slide it and watch the bars. Then hit <b>write</b> a few times at each end.',
           'حرّكه وشوف الأشرطة. وبعدين دوس <b>اكتب</b> كذا مرة عند كل طرف.'));
         let temp = 0.7;
@@ -343,10 +342,10 @@
         refresh();
         s.widget(h('div', {}, out,
           h('div', { class: 'slider-row', style: { gridTemplateColumns: 'auto 1fr 46px', marginBlock: '10px' } },
-            h('label', {}, t(L('temperature', 'الحرارة'))), slider, valLab),
+            h('label', {}, t(L('risk', 'المجازفة'))), slider, valLab),
           bars, h('div', { class: 'lm-controls' }, write)));
-        s.note(L('Low temperature plays it safe and can sound repetitive. High temperature is creative — but can wander into nonsense. It’s a behavior knob, just like the <b>learning-rate</b> slider.',
-          'الحرارة المنخفضة تلعب بأمان وممكن تطلع مكرّرة. والعالية مبدِعة، بس ممكن تشرد لكلام ما له معنى. هذا مقبض سلوك، بالضبط زي مقبض <b>معدّل التعلّم</b>.'));
+        s.note(L('Low plays it safe and can sound repetitive. High gets creative — but can wander into nonsense. It’s a behavior dial, like the step-size dial back in Course 1.',
+          'المنخفض يلعب بأمان وممكن يطلع مكرّر. والعالي يصير مبدِع، بس ممكن يشرد لكلام ما له معنى. هذا مقبض سلوك، زي مقبض حجم الخطوة في المسار الأول.'));
       },
       (s) => {
         s.kicker(L('Mind the dial', 'خلّي بالك من المقبض'));
@@ -354,12 +353,12 @@
         s.lede(L('Same model, same prompt — the knob alone changes the personality of the writing.',
           'نفس النموذج، ونفس المدخل، المقبض لوحده يغيّر شخصية الكتابة.'));
         s.quiz({
-          question: L('You crank the creativity knob way up. What happens?', 'ترفع مقبض الإبداع لأقصاه. وش يصير؟'),
-          xp: 12,
+          question: L('You crank the creativity dial way up. What happens?', 'ترفع مقبض الإبداع لأقصاه. وش يصير؟'),
+          unlock: { term: L('temperature', 'الحرارة'), def: L('the real name for that risk dial. Low = safe and predictable; high = wild and creative.', 'الاسم الحقيقي لمقبض المجازفة. منخفض = آمن ومتوقّع، مرتفع = جامح ومبدِع.') },
           options: [
-            { t: L('it takes more risks — surprising, sometimes nonsense', 'يجازف أكثر: مفاجئ، وأحيانًا ما له معنى'), ok: true, why: L('Right — high temperature flattens the odds, so rare words sneak in. Great for ideas, risky for facts.', 'صح، الحرارة العالية تسطّح الاحتمالات، فالكلمات النادرة تتسلّل. ممتازة للأفكار، خطيرة للحقائق.') },
-            { t: L('it becomes more accurate and factual', 'يصير أدقّ وأقرب للحقيقة'), why: L('Usually the opposite — more risk means more mistakes.', 'بالعكس غالبًا، مجازفة أكثر معناها غلط أكثر.') },
-            { t: L('nothing changes at all', 'ما فيه شي يتغيّر أبد'), why: L('Watch the bars flatten as you raise it — the choices spread out.', 'شوف الأشرطة وهي تتسطّح كل ما ترفعه، الخيارات تتوزّع.') },
+            { t: L('It takes more risks — surprising, sometimes nonsense', 'تجازف أكثر، مفاجئ وأحيانًا ما له معنى'), ok: true, why: L('Right — turning it up flattens the odds, so rare words sneak in. Great for ideas, risky for facts.', 'صح، رفعه يسطّح الاحتمالات، فالكلمات النادرة تتسلّل. ممتاز للأفكار، خطير للحقائق.') },
+            { t: L('It becomes more accurate and factual', 'تصير أدقّ وأقرب للحقيقة'), why: L('Usually the opposite — more risk means more mistakes.', 'بالعكس غالبًا، مجازفة أكثر معناها غلط أكثر.') },
+            { t: L('Nothing changes at all', 'ما فيه شي يتغيّر أبد'), why: L('Watch the bars flatten as you raise it — the choices spread out.', 'شوف الأشرطة تتسطّح كل ما ترفعه، الخيارات تتوزّع.') },
           ],
         });
       },
@@ -400,7 +399,6 @@
             if (!w || w === '</s>') { clearInterval(timer); s.gate(true); return; }
             prompt += ' ' + w; out.textContent = prompt;
           }, 520);
-          App.addXP && App.addXP(10);
         });
         s.widget(h('div', {}, chips, out, bars, h('div', { class: 'lm-controls' }, write)));
         s.note(L('It sounds fluent — but it only picks <b>likely</b> words, never <b>true</b> ones. That gap is why chatbots can confidently make things up.',
@@ -412,12 +410,12 @@
         s.lede(L('Your writer always sounds sure of itself. Confidence comes from <b>likelihood</b>, not from knowing facts.',
           'كاتبك يبان واثق دايمًا. الثقة جاية من <b>الأرجحية</b>، مو من إنه عارف الحقائق.'));
         s.quiz({
-          question: L('Your tiny writer sounds fluent but states something false. Why?', 'كاتبك الصغير كلامه فصيح بس يقول شي غلط. ليش؟'),
-          xp: 20,
+          question: L('Your tiny writer sounds fluent but says something false. Why?', 'كاتبك الصغير كلامه فصيح بس يقول شي غلط. ليش؟'),
+          unlock: { term: L('hallucination', 'الهلوسة'), def: L('when AI says something false but fluent. It picks <b>likely</b> words, not <b>true</b> ones — so it can be confidently wrong.', 'لما الذكاء الاصطناعي يقول شي غلط بس بطلاقة. يختار الكلمات <b>المرجّحة</b>، مو <b>الصحيحة</b>، فيغلط وهو واثق.') },
           options: [
-            { t: L('it predicts likely-sounding words, not checked facts', 'يتوقّع كلمات شكلها مرجّح، مو حقائق متأكّد منها'), ok: true, why: L('That’s the big lesson: an LLM is a <b>next-word predictor</b>. Fluency comes from patterns, not truth — so always verify what it says. You now understand the heart of ChatGPT.', 'هذا الدرس الأكبر: النموذج اللغوي <b>متنبّئ بالكلمة اللي بعدها</b>. الفصاحة جاية من الأنماط، مو من الحقيقة، فتأكّد دايمًا من اللي يقوله. إنت الحين فاهم قلب ChatGPT.') },
-            { t: L('someone typed the wrong answer into it', 'حد كتب له الإجابة الغلط داخله'), why: L('No one types answers in — it generates them from patterns.', 'ما فيه حد يكتب الإجابات، هو يولّدها من الأنماط.') },
-            { t: L('its temperature is broken', 'حرارته خربانة'), why: L('Even at low temperature it can be fluent and wrong — likelihood isn’t truth.', 'حتى لو الحرارة منخفضة ممكن يطلع فصيح وغلط، الأرجحية مو حقيقة.') },
+            { t: L('It picks likely-sounding words, not checked facts', 'يختار كلمات شكلها مرجّح، مو حقائق متأكّد منها'), ok: true, why: L('That’s the big one: it predicts the next word from patterns — fluent ≠ true. So always double-check it. You now get the heart of ChatGPT.', 'هذا الأكبر: تتوقّع الكلمة الجاية من الأنماط، والطلاقة مو معناها صح. فتأكّد دايمًا. إنت الحين فاهم قلب ChatGPT.') },
+            { t: L('Someone typed the wrong answer into it', 'حد كتب له الإجابة الغلط داخله'), why: L('No one types answers in — it builds them from patterns.', 'ما فيه حد يكتب الإجابات، تبنيها من الأنماط.') },
+            { t: L('Its risk dial is broken', 'مقبض المجازفة خربان'), why: L('Even at the safest setting it can be fluent and wrong — likely isn’t true.', 'حتى على أأمن ضبط ممكن يطلع فصيح وغلط، المرجّح مو صحيح.') },
           ],
         });
         s.note(L('🎓 You just built the beating heart of a chatbot: <b>predict the next word, pick one, repeat.</b> Finish to claim your badge.',

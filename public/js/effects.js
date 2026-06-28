@@ -106,6 +106,8 @@ window.Effects = (function () {
     pop() { tone(520, 0.07, 'triangle', 0.04); },
     tick() { tone(420, 0.04, 'square', 0.02); },
     win() { [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.3, 'sine', 0.05, i * 0.11)); },
+    // a bright little "treasure unlocked" arpeggio — distinct from a plain correct chime
+    unlock() { [659, 988, 1319].forEach((f, i) => tone(f, 0.18, 'sine', 0.045, i * 0.07)); tone(1760, 0.14, 'sine', 0.03, 0.21); },
     mute(v) { muted = v; },
   };
 

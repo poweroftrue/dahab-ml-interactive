@@ -227,11 +227,11 @@
     steps: [
       (s) => {
         s.kicker(L('The goal', 'الهدف'));
-        s.title(L('Teach a computer to read a number', 'علّم الكمبيوتر يقرا رقم'));
-        s.lede(L("Every example here is a tiny <b>28×28 photo</b> of a handwritten digit — like the scribbles on an envelope.",
-          "كل مثال هنا صورة صغيرة <b>28×28</b> لرقم مكتوب بخط اليد، زي الخربشة اللي على ظرف الرسالة."));
-        s.p(L("Your mission: build something that looks at one and knows which digit it is. By the final lesson, it’ll read a digit <b>you</b> draw.",
-          "مهمتك: تبني شي يشوف وحدة ويعرف رقمها. وفي آخر درس بتقرا رقم <b>إنت</b> اللي ترسمه."));
+        s.title(L('Teach a machine to read a number', 'علّم آلة تقرا رقم'));
+        s.lede(L("You can read a scribbled number in a blink. We’re going to teach a machine to do the very same thing.",
+          "إنت تقرا رقم مخربش في غمضة عين. وبنعلّم آلة تسوّي نفس الشي بالضبط."));
+        s.p(L("By the end, it reads a number <b>you</b> draw with your own hand. These messy little pictures are what it learns from:",
+          "وبالنهاية بتقرا رقم <b>إنت</b> ترسمه بيدك. والصور الصغيرة المتوحّشة هذي هي اللي تتعلّم منها:"));
         const picks = [7, 2, 0, 5, 9, 3];
         const row = h('div', { style: { display: 'flex', gap: '10px', flexWrap: 'wrap', justifyContent: 'center' } });
         const labels = [];
@@ -244,54 +244,54 @@
           row.appendChild(h('div', {}, cv, lab));
         });
         let revealed = false;
-        const btn = h('button', { class: 'btn', style: { margin: '14px auto 0', display: 'flex' }, onclick: () => { revealed = !revealed; labels.forEach(l => l.style.opacity = revealed ? '1' : '0'); btn.textContent = t(revealed ? L('Hide the answers', 'إخفِ الإجابات') : L('What are these?', 'وش هذي الأرقام؟')); Effects.sound.pop(); } }, t(L('What are these?', 'وش هذي الأرقام؟')));
+        const btn = h('button', { class: 'btn', style: { margin: '14px auto 0', display: 'flex' }, onclick: () => { revealed = !revealed; labels.forEach(l => l.style.opacity = revealed ? '1' : '0'); btn.textContent = t(revealed ? L('Hide the answers', 'خبِّ الإجابات') : L('Read them for me', 'اقراها لي')); Effects.sound.pop(); } }, t(L('Read them for me', 'اقراها لي')));
         s.widget(h('div', {}, row, btn));
-        s.note(L("You read those instantly — no effort, no rulebook. That effortless recognition is exactly the <b>superpower we’re going to build</b>, step by step.",
-          "قريتها على طول، من غير أي مجهود ولا كتاب قواعد. هذا التعرّف التلقائي بالضبط هو <b>القوة الخارقة اللي بنبنيها</b>، خطوة بخطوة."));
+        s.note(L("You read those in a snap — no effort, no rulebook in your head. That effortless knack is exactly the <b>superpower we’re going to build</b>.",
+          "قريتها على طول، بدون أي مجهود ولا كتاب قواعد في راسك. هذي الموهبة التلقائية بالضبط هي <b>القوة الخارقة اللي بنبنيها</b>."));
       },
       (s) => {
         s.kicker(L('The big idea', 'الفكرة الكبرى'));
-        s.title(L('Computers learn the way you did', 'الكمبيوتر يتعلّم زي ما إنت تعلّمت'));
-        s.lede(L("Nobody handed you a rulebook for the shape of a “7”. You just saw thousands of them growing up until your brain simply <b>got it</b>.",
-          "محّد عطاك كتاب قواعد لشكل الرقم «7». إنت بس شفت آلاف منها وإنت تكبر لين دماغك <b>فهمها</b> ببساطة."));
-        s.p(L("We do the exact same thing to a computer — show it tens of thousands of <b>labeled examples</b> (each digit paired with its answer, like flashcards):",
-          "ونسوّي نفس الشي بالضبط مع الكمبيوتر، نوريه عشرات الآلاف من <b>الأمثلة الموسومة</b> (كل رقم ومعاه إجابته، زي بطاقات المذاكرة):"));
+        s.title(L('A machine learns the way you did', 'الآلة تتعلّم زي ما إنت تعلّمت'));
+        s.lede(L("Nobody handed you a rulebook for the shape of a “7.” You just saw thousands of them growing up — until it clicked.",
+          "محّد عطاك كتاب قواعد لشكل الـ«7». إنت بس شفت آلاف منها وإنت تكبر، لين ما الفكرة ثبتت."));
+        s.p(L("We do the very same thing to a machine — show it example after example, each one with the answer attached, like flashcards:",
+          "ونسوّي نفس الشي بالضبط مع الآلة، نوريها مثال ورا مثال، كل واحد معاه إجابته، زي بطاقات المذاكرة:"));
         s.list([
-          L('Show it an example', 'وريه مثال'),
-          L('Let it guess', 'خلّه يخمّن'),
-          L('Correct it', 'صحّح له'),
+          L('Show it one', 'وريها وحدة'),
+          L('Let it guess', 'خلّيها تخمّن'),
+          L('Tell it the answer', 'قول لها الجواب'),
           L('Repeat — thousands of times', 'كرّر، آلاف المرات'),
         ]);
-        s.p(L("Learning from <b>examples</b> instead of rules — that’s all “machine learning” really is.",
-          "التعلّم من <b>الأمثلة</b> بدل القواعد، هذا كل اللي يعنيه «تعلّم الآلة» فعلًا."));
+        s.p(L("Learning from <b>examples</b> instead of rules — that’s the whole trick. It even has a name, and you’re about to earn it.",
+          "التعلّم من <b>الأمثلة</b> بدل القواعد، هذي الحيلة كلها. وحتى لها اسم، وإنت على وشك تكسبه."));
         s.quiz({
-          question: L('So how will our computer learn to recognize digits?', 'طيب كيف كمبيوترنا بيتعلّم يعرف الأرقام؟'),
-          xp: 10,
+          question: L('So how will our machine learn to know its numbers?', 'طيب كيف آلتنا بتتعلّم تعرف أرقامها؟'),
+          unlock: { term: L('machine learning', 'تعلّم الآلة'), def: L('teaching a computer by <b>showing it examples</b> — instead of writing out the rules yourself.', 'تعليم الكمبيوتر عن طريق <b>عرض أمثلة عليه</b>، بدل ما تكتب القواعد بنفسك.') },
           options: [
-            { t: L('By memorizing a strict rulebook for every shape', 'يحفظ كتاب قواعد صارم لكل شكل'), why: L('Handwriting varies endlessly — no rulebook could cover every messy 7. That’s exactly why rules fail here.', 'خط اليد يختلف من غير نهاية، وما فيه كتاب قواعد يغطّي كل «7» متوحّشة. عشان كذا القواعد تفشل هنا بالضبط.') },
-            { t: L('By seeing many labeled examples and finding the pattern itself', 'يشوف أمثلة كثيرة موسومة ويكتشف النمط بنفسه'), ok: true, why: L('Exactly. Show it enough labeled digits and it discovers the pattern on its own — no rules required.', 'بالضبط. وريه أرقام موسومة كفاية، بيكتشف النمط لحاله، من غير أي قواعد.') },
-            { t: L('By asking a person every single time', 'يسأل أحد في كل مرة'), why: L('Then the computer isn’t really doing anything. The whole point is for it to decide on its own.', 'كذا الكمبيوتر ما يسوّي شي أصلًا. الهدف كله إنه يقرّر بنفسه.') },
-            { t: L('It simply can’t be done', 'مو ممكن ببساطة'), why: L('It absolutely can — and you’ll watch it happen for real in lesson 4.', 'لا هذا ممكن طبعًا، وبتشوفه يصير فعلًا في الدرس الرابع.') },
+            { t: L('By memorizing a strict rulebook for every shape', 'تحفظ كتاب قواعد صارم لكل شكل'), why: L('Handwriting is endlessly messy — no rulebook could cover every wonky 7. That’s exactly why rules fail here.', 'خط اليد متوحّش بلا نهاية، وما فيه كتاب قواعد يغطّي كل «7» معوجّة. عشان كذا القواعد تفشل هنا.') },
+            { t: L('By seeing lots of examples and spotting the pattern itself', 'تشوف أمثلة كثيرة وتلقط النمط بنفسها'), ok: true, why: L('Exactly. Show it enough examples and it works out the pattern on its own — no rules needed.', 'بالضبط. وريها أمثلة كفاية، تكتشف النمط لحالها، بدون أي قواعد.') },
+            { t: L('By asking a person every single time', 'تسأل واحد في كل مرة'), why: L('Then the machine isn’t really doing anything. The whole point is for it to figure it out alone.', 'كذا الآلة ما تسوّي شي. الهدف كله إنها تكتشفها بنفسها.') },
+            { t: L('It just can’t be done', 'ما تنعمل ببساطة'), why: L('Oh, it can — and you’ll watch it happen for real, on your own drawing.', 'تنعمل وأكيد، وبتشوفها تصير قدامك، وعلى رسمتك إنت.') },
           ],
         });
       },
       (s) => {
         s.kicker(L('The plan', 'الخطة'));
-        s.title(L('Our path: five small steps', 'طريقنا: خمس خطوات صغيرة'));
-        s.lede(L("We’ll take one idea at a time. Here are the five stops ahead:",
-          "بناخذ فكرة واحدة كل مرة. وهذي الخمس محطات اللي قدامك:"));
+        s.title(L('Five tiny steps', 'خمس خطوات صغيرة'));
+        s.lede(L("One idea at a time. Here’s the whole path ahead:",
+          "فكرة وحدة كل مرة. وهذا الطريق كله اللي قدامك:"));
         const stops = [
-          ['🔢', L('Turn a picture into numbers', 'حوّل الصورة لأرقام'), L('so a computer can work with it', 'عشان الكمبيوتر يقدر يشتغل عليها')],
-          ['⚡', L('Meet the neuron', 'تعرّف على الخلية العصبية'), L('the tiny decision-maker', 'صاحبة القرار الصغيرة')],
-          ['🕸️', L('Wire them into a network', 'اربطها في شبكة'), L('the “brain” that spots patterns', 'الـ«دماغ» اللي يلتقط الأنماط')],
-          ['📉', L('Train it on examples', 'درّبها على الأمثلة'), L('until the guesses turn right', 'لين ما التخمينات تصير صح')],
-          ['✏️', L('Read your handwriting', 'اقرا خط يدك'), L('draw a digit, watch it work', 'ارسم رقم وشوفها تشتغل')],
+          ['🔢', L('Turn a picture into numbers', 'حوّل الصورة لأرقام'), L('the only thing a machine understands', 'الشي الوحيد اللي تفهمه الآلة')],
+          ['⚡', L('Meet the tiny decider', 'تعرّف على المُقرِّر الصغير'), L('it weighs things up, then chooses', 'يوزن الأمور، وبعدين يختار')],
+          ['🕸️', L('Team them up', 'جمّعها فريق'), L('thousands of deciders, together', 'آلاف المقرّرين، مع بعض')],
+          ['📉', L('Let it practice', 'خلّها تتمرّن'), L('until the guesses turn right', 'لين ما التخمينات تصير صح')],
+          ['✏️', L('Read your handwriting', 'تقرا خط يدك'), L('draw a number, watch it work', 'ارسم رقم وشوفها تشتغل')],
         ];
         const grid = h('div', { class: 'recap-grid' });
         stops.forEach((st, i) => grid.appendChild(h('div', { class: 'recap-step' }, h('div', { class: 'n' }, String(i + 1)), h('div', {}, h('h4', {}, t(st[1])), h('p', {}, t(st[2]))))));
         s.widget(grid);
-        s.note(L("Each step builds on the one before. If a piece ever feels fast, that’s normal — it clicks once you <b>play</b> with it.",
-          "كل خطوة تبني على اللي قبلها. ولو أي جزء حسّيته سريع، هذا طبيعي، يتّضح أول ما <b>تلعب</b> فيه بنفسك."));
+        s.note(L("Each step builds on the last. If a piece feels quick, that’s fine — it clicks the moment you <b>play</b> with it.",
+          "كل خطوة تبني على اللي قبلها. ولو حسّيت جزء سريع، عادي، يثبت أول ما <b>تلعب</b> فيه."));
       },
     ],
   };
@@ -301,10 +301,10 @@
   // ===========================================================
   const lesson1 = {
     id: 'pixels', icon: '🔢',
-    title: L('1 · Pixels are just numbers', '1 · البكسلات مجرّد أرقام'),
-    subtitle: L('Turn a handwritten image into something a model can read.', 'حوّل صورة مكتوبة بخط اليد لشي النموذج يقدر يقراه.'),
-    tag: 'src/convert.py',
-    done: L('You turned a picture into a row of numbers — exactly what convert.py does.', 'حوّلت صورة لصف من الأرقام، وهذا بالضبط اللي يسوّيه convert.py.'),
+    title: L('1 · A picture is just numbers', '1 · الصورة مجرّد أرقام'),
+    subtitle: L('Turn a scribble into something a machine can work with.', 'حوّل خربشة لشي الآلة تقدر تشتغل عليه.'),
+    tag: L('picture → numbers', 'صورة ← أرقام'),
+    done: L('You turned a picture into a row of numbers — the only language a machine speaks.', 'حوّلت صورة لصف من الأرقام، اللغة الوحيدة اللي تفهمها الآلة.'),
     steps: [
       (s) => {
         s.kicker(L('Start simple', 'نبدأ ببساطة'));
@@ -317,35 +317,33 @@
           'وخبر حلو: الصورة <b>أصلًا</b> أرقام متخفّية:'));
         s.list([
           L('Zoom in far enough', 'كبّرها كفاية'),
-          L('Every pixel = one brightness value', 'كل بكسل = قيمة سطوع وحدة'),
-          L('<code>0</code> = black … <code>255</code> = white', '<code>0</code> = أسود … <code>255</code> = أبيض'),
+          L('Every tiny dot = one brightness number', 'كل نقطة صغيرة = رقم سطوع واحد'),
+          L('<code>0</code> = pure black … <code>255</code> = pure white', '<code>0</code> = أسود غامق … <code>255</code> = أبيض ناصع'),
         ]);
         const vec = sampleVec(3);
-        s.widget(loupe(vec, { raw: true, caption: L('Move across the digit — every pixel is just one brightness number.', 'حرّك فوق الرقم — كل بكسل مجرّد رقم سطوع واحد.') }));
-        s.note(L("That’s the whole trick of step 1: a picture <b>is</b> a grid of numbers. Next we’ll lay all 784 of them out so the network can read them.",
-          "هذي حيلة الخطوة الأولى كلها: الصورة <b>هي</b> شبكة أرقام. وبعدها بنصُفّ الـ784 كلها عشان الشبكة تقدر تقراها."));
+        s.widget(loupe(vec, { raw: true, caption: L('Drag across the number — each dot is just one brightness number.', 'سحّب فوق الرقم — كل نقطة مجرّد رقم سطوع واحد.') }));
+        s.note(L("That’s the whole trick: a picture <b>is</b> a grid of numbers. Next we line them all up so the machine can read them.",
+          "هذي الحيلة كلها: الصورة <b>هي</b> شبكة أرقام. وبعدها نصُفّها كلها عشان الآلة تقدر تقراها."));
       },
       (s) => {
         s.kicker(L('The data', 'البيانات'));
         s.title(L('A picture a machine can read', 'صورة الآلة تقدر تقراها'));
-        s.lede(L('Computers don’t see a “3.” They see a grid of <b>28×28 = 784</b> brightness numbers.',
-          'الكمبيوتر ما يشوف الرقم «3». هو يشوف شبكة من <b>28×28 = 784</b> قيمة سطوع.'));
-        s.p(L('Each runs from 0 (black) to 255 (white). Hover the image to inspect a pixel.',
-          'كل وحدة من 0 (أسود) لـ 255 (أبيض). مرّر المؤشر على الصورة عشان تفحص أي بكسل.'));
+        s.lede(L('A machine doesn’t see a “3.” It sees a grid of brightness numbers — 28 across, 28 down.',
+          'الآلة ما تشوف الرقم «3». هي تشوف شبكة أرقام سطوع، 28 بالعرض و28 بالطول.'));
+        s.p(L('Each one runs from 0 (black) to 255 (white). Hover the picture to inspect any dot.',
+          'كل واحد من 0 (أسود) لـ255 (أبيض). مرّر فوق الصورة عشان تفحص أي نقطة.'));
         const vec = sampleVec(3);
         let numbers = false;
         const readout = h('div', { class: 'pixel-read' },
-          h('div', { class: 'row' }, h('span', {}, t(L('pixel index', 'رقم البكسل'))), h('b', { id: 'r-idx' }, '—')),
-          h('div', { class: 'row' }, h('span', {}, t(L('raw value (0–255)', 'القيمة الخام (0–255)'))), h('b', { id: 'r-raw' }, '—')),
-          h('div', { class: 'row' }, h('span', {}, t(L('normalized (÷255)', 'بعد التطبيع (÷255)'))), h('b', { id: 'r-norm' }, '—')),
-          h('div', { style: { marginTop: '8px', color: 'var(--txt-faint)', fontSize: '12px' } }, t(L('convert.py divides every pixel by 255 so values land in [0, 1].', 'يقسم convert.py كل بكسل على 255 عشان القيم تقع في [0، 1].'))),
+          h('div', { class: 'row' }, h('span', {}, t(L('which dot', 'أي نقطة'))), h('b', { id: 'r-idx' }, '—')),
+          h('div', { class: 'row' }, h('span', {}, t(L('brightness (0–255)', 'السطوع (0–255)'))), h('b', { id: 'r-raw' }, '—')),
+          h('div', { style: { marginTop: '8px', color: 'var(--txt-faint)', fontSize: '12px' } }, t(L('Dark dots are low numbers, bright dots are high. That’s all a picture is.', 'النقاط الغامقة أرقام صغيرة، والفاتحة كبيرة. وهذا كل اللي في الصورة.'))),
         );
         const onHover = (idx, v, px) => {
           host._grid && host._grid._cells.forEach(c => c.classList.remove('hot'));
           px.classList.add('hot');
           readout.querySelector('#r-idx').textContent = idx;
           readout.querySelector('#r-raw').textContent = Math.round(v * 255);
-          readout.querySelector('#r-norm').textContent = v.toFixed(3);
         };
         const host = h('div');
         function build() { const grid = pixelGrid(vec, { numbers, onHover }); host._grid = grid; return grid; }
@@ -357,62 +355,31 @@
         tb[0].onclick = () => { numbers = false; tb[0].classList.add('on'); tb[1].classList.remove('on'); gridHolder.innerHTML=''; gridHolder.appendChild(build()); };
         tb[1].onclick = () => { numbers = true; tb[1].classList.add('on'); tb[0].classList.remove('on'); gridHolder.innerHTML=''; gridHolder.appendChild(build()); Effects.sound.tick(); };
         s.widget(h('div', {}, toggle, h('div', { class: 'pixel-wrap' }, gridHolder, h('div', { class: 'pixel-side' }, readout))));
-        s.setHint(L('Tip: switch to “Numbers” to see the raw values', 'نصيحة: بدّل لـ«أرقام» عشان تشوف القيم الخام'));
+        s.setHint(L('Tip: tap “Numbers” to see the actual numbers behind the picture', 'نصيحة: دوس «أرقام» عشان تشوف الأرقام اللي وراء الصورة'));
       },
       (s) => {
-        s.kicker(L('Flatten', 'التسطيح'));
-        s.title(L('From a grid to a single row', 'من شبكة لصف واحد'));
-        s.lede(L('A neural network takes a flat list of numbers, not a 2D grid.',
-          'الشبكة العصبية تاخذ قائمة مسطّحة من الأرقام، مو شبكة ثنائية الأبعاد.'));
-        s.p(L('So we lay the 28 rows end-to-end into one long <b>vector</b> — just a single row of <b>784 numbers</b>.',
-          'فنصُفّ الـ28 صف ورا بعض في <b>متجه</b> طويل واحد، مجرّد صف من <b>784 رقم</b>.'));
+        s.kicker(L('Line them up', 'صُفّها'));
+        s.title(L('From a grid to one long row', 'من شبكة لصف طويل واحد'));
+        s.lede(L('A machine likes its numbers in one long row, not a square grid.',
+          'الآلة تحب أرقامها في صف واحد طويل، مو شبكة مربّعة.'));
+        s.p(L('So we take the rows and lay them end to end — one long line of numbers.',
+          'فناخذ الصفوف ونحطّها ورا بعض، خط واحد طويل من الأرقام.'));
         const vec = sampleVec(7);
         const strip = h('div', { class: 'flatten-strip' });
         for (let i = 0; i < 784; i++) { const g = Math.round(vec[i] * 255); strip.appendChild(h('div', { class: 'fp', style: { background: `rgb(${g},${g},${g})` } })); }
         s.widget(h('div', { class: 'pixel-wrap' }, pixelGrid(vec), h('div', { style: { fontSize: '40px', color: 'var(--txt-faint)' } }, lang() === 'ar' ? '←' : '→')));
-        s.add(h('div', { class: 'code-cap' }, t(L('# the same 28×28 image, flattened to shape (784,)', '# نفس الصورة 28×28 بعد تسطيحها للشكل (784,)'))));
+        s.add(h('div', { class: 'code-cap' }, t(L('the same little picture, unrolled into one row', 'نفس الصورة الصغيرة، منشورة في صف واحد'))));
         s.widget(strip);
         s.quiz({
-          question: L('How many numbers describe one 28×28 image after flattening?', 'كم رقم يوصف صورة 28×28 وحدة بعد التسطيح؟'),
-          xp: 10,
+          question: L('Lay a 28-by-28 grid out in one long row. How many numbers is that?', 'صُفّ شبكة 28 في 28 في صف واحد طويل. كم رقم يطلع؟'),
+          unlock: { term: L('pixel', 'بكسل'), def: L('one of those tiny dots of brightness. A picture is just a grid of them — here, 28 × 28 = <b>784</b>.', 'وحدة من نقاط السطوع الصغيرة. والصورة مجرّد شبكة منها، هنا 28 × 28 = <b>784</b>.') },
           options: [
-            { t: L('28', '28'), why: L('That’s just one side of the grid.', 'هذا طول ضلع واحد من الشبكة بس.') },
-            { t: L('784', '784'), ok: true, why: L('28 × 28 = 784 — and that’s exactly the size of the network’s input layer.', '28 × 28 = 784، وهذا بالضبط حجم طبقة الإدخال في الشبكة.') },
-            { t: L('256', '256'), why: L('That’s the first hidden layer’s size, not the input.', 'هذا حجم الطبقة المخفية الأولى، مو الإدخال.') },
-            { t: L('60,000', '60,000'), why: L('That’s how many images are in the training set, not one image.', 'هذا عدد الصور في مجموعة التدريب، مو صورة واحدة.') },
+            { t: L('28', '28'), why: L('That’s just one side of the grid.', 'هذا طول ضلع واحد بس.') },
+            { t: L('784', '784'), ok: true, why: L('28 × 28 = 784. That whole row is what the machine reads.', '28 × 28 = 784. الصف هذا كله هو اللي تقراه الآلة.') },
+            { t: L('100', '100'), why: L('More than that — it’s 28 times 28.', 'أكثر، هو 28 في 28.') },
+            { t: L('60,000', '60,000'), why: L('That’s how many practice pictures it learns from — not the size of one picture.', 'هذا عدد صور التمرين اللي تتعلّم منها، مو حجم صورة وحدة.') },
           ],
         });
-      },
-      (s) => {
-        s.kicker(L('Normalize', 'التطبيع'));
-        s.title(L('Squeeze every value into [0, 1]', 'اضغط كل قيمة في المجال [0، 1]'));
-        s.lede(L('Big input numbers make the learning <b>lurch around</b> instead of settling.',
-          'الأرقام الكبيرة في المدخلات تخلّي التعلّم <b>يتأرجح</b> بدل ما يستقر.'));
-        s.p(L('So <code>convert.py</code> divides each pixel by 255:',
-          'فيقسم <code>convert.py</code> كل بكسل على 255:'));
-        s.list([
-          L('Pure black → <b>0.0</b>', 'الأسود الخالص ← <b>0.0</b>'),
-          L('Pure white → <b>1.0</b>', 'الأبيض الخالص ← <b>1.0</b>'),
-          L('Everything else lands in between', 'وأي شي ثاني يقع بينهم'),
-        ]);
-        s.p(L('Like turning every test score into a percentage: the scale changes, the meaning doesn’t.',
-          'زي ما تحوّل كل درجة امتحان لنسبة مئوية: المقياس يتغيّر، والمعنى لا.'));
-        s.add(h('div', { class: 'code', dir: 'ltr', html:
-          '<span class="c-com"># convert.py — the bridge from picture to numbers</span>\n' +
-          'pixels = np.array(img, dtype=np.float32)   <span class="c-com"># 0–255</span>\n' +
-          'flattened = pixels.flatten() <span class="c-key">/</span> <span class="c-num">255.0</span>     <span class="c-com"># → 784 values in [0,1]</span>' }));
-        s.quiz({
-          question: L('A bright white pixel has value 255. After normalizing, what does it become?', 'بكسل أبيض ساطع قيمته 255. بعد التطبيع يصير كم؟'),
-          xp: 10,
-          options: [
-            { t: L('255', '255'), why: L('That’s the value before normalizing.', 'هذي قيمته قبل التطبيع.') },
-            { t: L('1.0', '1.0'), ok: true, why: L('255 ÷ 255 = 1.0. Black (0) stays 0.0, and everything else lands in between.', '255 ÷ 255 = 1.0. الأسود (0) يضل 0.0، وأي شي بينهم يقع في النص.') },
-            { t: L('0.0', '0.0'), why: L('That would be pure black (0 ÷ 255).', 'هذا يصير الأسود الخالص (0 ÷ 255).') },
-            { t: L('25.5', '25.5'), why: L('Dividing by 255 makes it smaller, not 25.5.', 'القسمة على 255 تصغّرها، مو 25.5.') },
-          ],
-        });
-        s.note(L('You’ve completed the real job of <b>convert.py</b>: image → flatten → normalize → a clean row of 784 numbers, ready for the network.',
-          'كذا خلّصت شغل <b>convert.py</b> الحقيقي: صورة ← تسطيح ← تطبيع ← صف نظيف من 784 رقم، جاهز للشبكة.'));
       },
     ],
   };
@@ -422,16 +389,16 @@
   // ===========================================================
   const lesson2 = {
     id: 'neuron', icon: '⚡',
-    title: L('2 · The neuron', '2 · الخلية العصبية'),
-    subtitle: L('The tiny unit that does all the thinking.', 'الوحدة الصغيرة اللي تسوّي كل التفكير.'),
-    tag: L('weighted sum + ReLU', 'مجموع موزون + ReLU'),
-    done: L('You’ve mastered the single neuron — the Lego brick of every network.', 'صرت فاهم الخلية العصبية الوحدة، وهي لبنة الليجو في أي شبكة.'),
+    title: L('2 · The tiny decider', '2 · المُقرِّر الصغير'),
+    subtitle: L('The little thing that weighs stuff up and makes a call.', 'الشي الصغير اللي يوزن الأمور ويقرّر.'),
+    tag: L('weigh it up, decide', 'وزِنها، وقرّر'),
+    done: L('You’ve mastered the tiny decider — the Lego brick of every AI brain.', 'صرت فاهم المُقرِّر الصغير، لبنة الليجو في أي دماغ ذكاء اصطناعي.'),
     steps: [
       (s) => {
         s.kicker(L('Intuition first', 'الحدس الأول'));
-        s.title(L('What a neuron really is', 'الخلية العصبية وش هي فعلًا'));
-        s.lede(L("Forget the math for a moment. A neuron is just a <b>tiny decision-maker that weighs evidence</b>.",
-          "انسَ الرياضيات شوي. الخلية العصبية مجرّد <b>صاحبة قرار صغيرة توزن الأدلّة</b>."));
+        s.title(L('What’s a tiny decider?', 'وش هو المُقرِّر الصغير؟'));
+        s.lede(L("Forget math for a second. It’s just a <b>tiny thing that weighs stuff up and makes a call</b>.",
+          "انسَ الرياضيات لحظة. هو مجرّد <b>شي صغير يوزن الأمور ويطلع بقرار</b>."));
         s.p(L("Should you go for a walk? You weigh up the factors:",
           "بتطلع تتمشّى؟ توزن العوامل:"));
         s.list([
@@ -465,32 +432,30 @@
           list.appendChild(chip);
         });
         s.widget(h('div', { class: 'neuron-lab' }, list, out)); recompute();
-        s.note(L("That’s a neuron — no math degree required. The next step is the <em>exact</em> same thing, now with numbers instead of weather: each factor was an <b>input</b>, its importance a <b>weight</b>, summed into a score that a threshold turned into a call.",
-          "هذي خلية عصبية، من غير شهادة في الرياضيات. الخطوة الجاية هي <em>نفس الشي بالضبط</em>، بس بالأرقام بدل الطقس: كل عامل كان <b>مدخل</b>، وأهميته <b>وزن</b>، تجمّعوا في نتيجة، وعتبة معينة حوّلتها لقرار."));
+        s.note(L("That’s the whole idea — no math degree needed. A machine does the exact same, just with <b>dials</b> instead of weather. Let’s go turn them.",
+          "هذي الفكرة كلها، بدون شهادة رياضيات. والآلة تسوّي نفس الشي بالضبط، بس بـ<b>مقابض</b> بدل الطقس. يلا نلفّها."));
       },
       (s) => {
-        s.kicker(L('Now with numbers', 'الحين بالأرقام'));
-        s.title(L('One neuron, live', 'خلية عصبية وحدة، مباشر'));
-        s.lede(L('A neuron does the same thing in <b>three little moves</b>:',
-          'الخلية تسوّي نفس الشي في <b>ثلاث حركات صغيرة</b>:'));
+        s.kicker(L('Now with dials', 'الحين بالمقابض'));
+        s.title(L('The same idea, with dials', 'نفس الفكرة، بمقابض'));
+        s.lede(L('Real machines don’t use weather. They use <b>dials</b> — one per clue — to set how much each one counts.',
+          'الآلات الحقيقية ما تستخدم الطقس. تستخدم <b>مقابض</b>، واحد لكل إشارة، تحدّد كم تحسب كل وحدة.'));
         s.list([
-          L('Multiply each input by a <b>weight</b> (how much it matters)', 'تضرب كل مدخل في <b>وزن</b> (كم هو مهم)'),
-          L('Add a <b>bias</b> — a built-in lean toward yes or no, before any evidence (like a friend who already wants to say yes)', 'تضيف <b>انحياز</b>، وهو ميلها المسبق لـ«نعم» أو «لا» قبل أي دليل (زي صاحبك اللي أصلًا مايل يوافق)'),
-          L('Pass the total through an <b>activation</b> — the rule for what finally leaves the neuron', 'تمرّر المجموع على <b>دالة تنشيط</b>، وهي القاعدة اللي تحدّد اللي يطلع من الخلية في الآخر'),
+          L('Each clue comes in as a number', 'كل إشارة تجي كرقم'),
+          L('Its dial sets how much it counts — turn it below zero and it counts <em>against</em>', 'مقبضها يحدّد كم تحسب، ولفّه تحت الصفر تصير <em>ضدّها</em>'),
+          L('Add it all up → if the total’s big enough, it speaks up', 'اجمع الكل ← لو المجموع كبير كفاية، يرفع صوته'),
         ]);
-        s.p(L('Drag the sliders and watch the output react.',
-          'حرّك المنزلقات وشوف الناتج كيف يتغيّر.'));
-        const inputs = [0.7, 0.3, 0.9], weights = [0.6, -0.8, 0.5]; let bias = -0.1;
+        s.p(L('Drag the dials and watch the call flip.',
+          'حرّك المقابض وشوف القرار ينقلب.'));
+        const inputs = [0.7, 0.3, 0.9], weights = [0.6, -0.8, 0.5];
         const out = h('div', { class: 'neuron-out' });
         function recompute() {
-          let z = bias; for (let i = 0; i < 3; i++) z += inputs[i] * weights[i];
-          const a = Math.max(0, z);
-          const terms = inputs.map((x, i) => `${x.toFixed(2)}·${weights[i].toFixed(2)}`).join(' + ');
+          let z = 0; for (let i = 0; i < 3; i++) z += inputs[i] * weights[i];
+          const fires = z > 0.3;
           out.innerHTML = '';
-          out.appendChild(h('div', { class: 'eq', dir: 'ltr' }, `z = ${terms} + (${bias.toFixed(2)}) = ${z.toFixed(2)}`));
-          out.appendChild(h('div', { class: 'eq', dir: 'ltr', style:{marginTop:'4px'} }, `a = ReLU(z) = max(0, ${z.toFixed(2)})`));
-          out.appendChild(h('div', { class: 'res ' + (a > 0 ? 'fire' : 'dead') }, a.toFixed(2)));
-          out.appendChild(h('div', { style:{fontSize:'12px',color:'var(--txt-faint)',marginTop:'2px'} }, a > 0 ? t(L('the neuron fires ⚡', 'الخلية تطلق ⚡')) : t(L('silent (ReLU zeroed it out)', 'ساكتة (ReLU صفّرتها)'))));
+          out.appendChild(h('div', { style: { fontSize: '12px', color: 'var(--app-muted)' } }, t(L('total', 'المجموع'))));
+          out.appendChild(h('div', { class: 'res ' + (fires ? 'fire' : 'dead'), dir: 'ltr' }, z.toFixed(2)));
+          out.appendChild(h('div', { style: { fontWeight: '700', marginTop: '2px', fontSize: '16px', color: fires ? 'var(--app-success)' : 'var(--app-muted)' } }, fires ? t(L('speaks up ⚡', 'يرفع صوته ⚡')) : t(L('stays quiet 💤', 'يسكت 💤'))));
         }
         function slider(label, val, min, max, set, color) {
           const v = h('span', { class: 'val' }, (+val).toFixed(2));
@@ -500,77 +465,44 @@
           return h('div', { class: 'slider-row' }, h('label', {}, label), r, v);
         }
         const lab = h('div', { class: 'neuron-lab' });
-        const box1 = h('div', { class: 'neuron-viz' }, h('div',{style:{fontSize:'12px',color:'var(--cyan)',fontWeight:'600',marginBottom:'6px'}}, t(L('INPUTS × WEIGHTS', 'المدخلات × الأوزان'))));
-        const inWord = lang() === 'ar' ? 'مدخل' : 'input', wWord = lang() === 'ar' ? 'وزن' : 'weight';
+        const box1 = h('div', { class: 'neuron-viz' }, h('div',{style:{fontSize:'12px',color:'var(--cyan)',fontWeight:'600',marginBottom:'6px'}}, t(L('CLUES × DIALS', 'الإشارات × المقابض'))));
+        const inWord = lang() === 'ar' ? 'إشارة' : 'clue', wWord = lang() === 'ar' ? 'مقبض' : 'dial';
         for (let i = 0; i < 3; i++) {
           box1.appendChild(slider(`${inWord} ${i+1}`, inputs[i], 0, 1, v => inputs[i] = v, 'var(--cyan)'));
           box1.appendChild(slider(`${wWord} ${i+1}`, weights[i], -1, 1, v => weights[i] = v, 'var(--violet)'));
         }
-        box1.appendChild(slider(t(L('bias', 'انحياز')), bias, -1, 1, v => bias = v, 'var(--pink)'));
         lab.appendChild(box1); lab.appendChild(out);
         s.widget(lab); recompute();
-        s.note(L('This network has <b>235,146</b> of these weights and biases. Training is just finding good numbers for all of them.',
-          'هذي الشبكة فيها <b>235,146</b> من هذي الأوزان والانحيازات. والتدريب هو ببساطة إيجاد قيم زينة لكلها.'));
-      },
-      (s) => {
-        s.kicker(L('Activation', 'دالة التنشيط'));
-        s.title(L('ReLU: the on/off switch', 'ReLU: مفتاح التشغيل والقفل'));
-        s.lede(L('ReLU is brutally simple: <b>keep positives, zero out negatives</b>. Think of it as a one-way gate — helpful signals pass, the rest stop at the door.',
-          'دالة ReLU بسيطة مرة: <b>خلّ الموجب، وصفّر السالب</b>. تخيّلها بوابة في اتجاه واحد، الإشارات المفيدة تعدّي والباقي يوقف عند الباب.'));
-        s.p(L('That little kink is what lets a network bend and learn <b>shapes</b>, not only straight lines. Drag the input.',
-          'هذي الكسرة الصغيرة هي اللي تخلّي الشبكة تنثني وتتعلّم <b>الأشكال</b>، مو بس الخطوط المستقيمة. حرّك المدخل.'));
-        const cv = h('canvas', { width: 520, height: 220, dir: 'ltr', style: { width: '100%', maxWidth:'520px', display:'block', margin:'0 auto' } });
-        let xval = 1.4;
-        function draw() {
-          const ctx = cv.getContext('2d'), W = 520, H = 220, ox = 60, oy = 120, sx = 34, sy = 26;
-          ctx.clearRect(0,0,W,H);
-          ctx.strokeStyle = 'rgba(255,255,255,.06)'; ctx.lineWidth = 1;
-          for (let gx=-6; gx<=6; gx++){ctx.beginPath();ctx.moveTo(ox+gx*sx,10);ctx.lineTo(ox+gx*sx,H-10);ctx.stroke();}
-          ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.beginPath(); ctx.moveTo(20,oy); ctx.lineTo(W-10,oy); ctx.stroke();
-          ctx.beginPath(); ctx.moveTo(ox,10); ctx.lineTo(ox,H-10); ctx.stroke();
-          ctx.strokeStyle = '#4493f8'; ctx.lineWidth = 3; ctx.beginPath();
-          for (let px=-6; px<=6; px+=0.1){ const y=Math.max(0,px); const cx=ox+px*sx, cy=oy-y*sy; if(px===-6)ctx.moveTo(cx,cy); else ctx.lineTo(cx,cy);} ctx.stroke();
-          const yv = Math.max(0, xval);
-          const cx = ox + xval*sx, cy = oy - yv*sy;
-          ctx.strokeStyle='rgba(68,147,248,.5)';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(cx,oy);ctx.lineTo(cx,cy);ctx.lineTo(ox,cy);ctx.stroke();ctx.setLineDash([]);
-          ctx.fillStyle = yv>0 ? '#3fb950' : '#6e7681'; ctx.shadowBlur=14; ctx.shadowColor=ctx.fillStyle;
-          ctx.beginPath();ctx.arc(cx,cy,7,0,7);ctx.fill();ctx.shadowBlur=0;
-          ctx.fillStyle='#f0f6fc';ctx.font='600 15px "Inter"';ctx.textAlign='left';
-          ctx.fillText(`ReLU(${xval.toFixed(1)}) = ${yv.toFixed(1)}`, ox+8, 28);
-        }
-        const r = h('input', { type:'range', min:-6, max:6, step:0.1, value:xval, style:{width:'100%',maxWidth:'520px',display:'block',margin:'10px auto 0'} });
-        r.addEventListener('input', ()=>{xval=+r.value; draw(); Effects.sound.tick();});
-        s.widget(h('div',{}, cv, r)); draw();
         s.quiz({
-          question: L('What is ReLU(−3)?', 'قيمة ReLU(−3) كم؟'),
-          xp: 10,
+          question: L('Turn one clue’s dial all the way down to zero. How much does that clue matter now?', 'لفّ مقبض إشارة وحدة للصفر تمامًا. كم تأثيرها الحين؟'),
+          unlock: { term: L('weight', 'الوزن'), def: L('the <b>importance dial</b> on each clue. Turning these dials up and down is exactly how a machine learns.', '<b>مقبض الأهمية</b> على كل إشارة. ولفّ هذي المقابض فوق وتحت هو بالضبط كيف الآلة تتعلّم.') },
           options: [
-            { t: L('−3', '−3'), why: L('ReLU never lets negatives through.', 'دالة ReLU عمرها ما تمرّر السالب.') },
-            { t: L('0', '0'), ok: true, why: L('max(0, −3) = 0. Any negative input becomes a flat zero.', 'max(0, −3) = 0. أي مدخل سالب يصير صفر مسطّح.') },
-            { t: L('3', '3'), why: L('ReLU doesn’t flip the sign — it just clips at zero.', 'ReLU ما تقلب الإشارة، هي بس تقص عند الصفر.') },
-            { t: L('0.05', '0.05'), why: L('That would be a different activation (like leaky-ReLU). Plain ReLU gives exactly 0.', 'هذي دالة تنشيط ثانية (زي leaky-ReLU). أما ReLU العادية فتطلّع 0 بالضبط.') },
+            { t: L('Not at all — a dial at zero cancels it out', 'أبدًا، المقبض على الصفر يلغيها'), ok: true, why: L('Right. A dial at zero means “ignore this clue.” The dials decide what the decider cares about.', 'صح. المقبض على الصفر معناه «تجاهل هذي الإشارة». المقابض تقرّر وش يهتم له المُقرِّر.') },
+            { t: L('It matters more than ever', 'تأثيرها يزيد أكثر من أي وقت'), why: L('The opposite — zero switches it off entirely.', 'بالعكس، الصفر يطفّيها تمامًا.') },
+            { t: L('Nothing changes', 'ما يتغيّر شي'), why: L('Watch the total move as you drag — that clue stops counting.', 'شوف المجموع يتحرّك وإنت تسحب، الإشارة هذي تبطّل تحسب.') },
           ],
         });
+        s.note(L('A real AI brain has <b>hundreds of thousands</b> of these dials. Learning just means finding good settings for all of them.',
+          'دماغ الذكاء الاصطناعي الحقيقي فيه <b>مئات الآلاف</b> من هذي المقابض. والتعلّم هو ببساطة إيجاد ضبط زين لكلها.'));
       },
       (s) => {
-        s.kicker(L('Why nonlinearity', 'ليش اللاخطّية'));
-        s.title(L('Why bother with ReLU at all?', 'ليش نستعمل ReLU من الأساس؟'));
-        s.lede(L('Lay one straight ruler on another, then another. The edge you get is still just one straight line.',
-          'حُط مسطرة مستقيمة فوق وحدة، وبعدين ثانية. الحافة اللي بتطلع تضل مجرّد خط مستقيم واحد.'));
-        s.p(L('Plain layers work the same way: stack a hundred and they collapse into the work of one. To trace a <b>curve</b>, something has to <b>bend</b> — and that bend is ReLU.',
-          'الطبقات الخطّية مثلها بالضبط: كدّس مية منها ينهارون لعمل طبقة واحدة. وعشان ترسم <b>منحنى</b>، لازم شي <b>ينحني</b>، وهذا الانحناء هو ReLU.'));
+        s.kicker(L('Name it', 'سمّها'));
+        s.title(L('So… what did you just build?', 'طيب… وش اللي بنيته؟'));
+        s.lede(L('That little gadget takes in clues, weighs each on a dial, adds them up, and speaks up when the total’s big enough.',
+          'الأداة الصغيرة هذي تاخذ إشارات، توزن كل وحدة بمقبض، تجمعها، وترفع صوتها لو المجموع كبير كفاية.'));
+        s.p(L('Simple on its own. But it’s the building block of <em>everything</em> ahead.',
+          'بسيطة لحالها. بس هي اللبنة الأساسية لكل اللي جاي.'));
         s.quiz({
-          question: L('Stack 100 plain layers with no ReLU between them. How much can they do?', 'كدّس 100 طبقة خطّية من غير ReLU بينها. تقدر تسوّي قد وش؟'),
-          xp: 12,
+          question: L('In one line, what does this tiny decider do?', 'في سطر واحد، وش يسوّي المُقرِّر الصغير هذا؟'),
+          unlock: { term: L('neuron', 'الخلية العصبية'), def: L('the proper name for the tiny decider you just built. A whole AI brain is <b>millions</b> of these, wired together.', 'الاسم الرسمي للمُقرِّر الصغير اللي بنيته. ودماغ الذكاء الاصطناعي كله <b>ملايين</b> منها، مربوطة مع بعض.') },
           options: [
-            { t: L('Exactly as much as one single layer', 'بالضبط قد طبقة واحدة'), ok: true, why: L('Right — straight stacked on straight is still straight, so 100 plain layers do the work of just one. ReLU’s bend is what makes depth pay off.', 'صح — مستقيم فوق مستقيم يضل مستقيم، فالـ100 طبقة خطّية تسوّي شغل طبقة واحدة بس. انحناء ReLU هو اللي يخلّي العمق يجيب نتيجة.') },
-            { t: L('A hundred times more', 'أضعاف، مية مرة'), why: L('The trap — straight on straight is still one straight line. Without a bend, the depth collapses and you gain nothing.', 'هذا الفخّ، مستقيم فوق مستقيم يضل خط مستقيم واحد. من غير انحناء العمق ينهار وما تكسب شي.') },
-            { t: L('Anything — even curves', 'أي شي، حتى المنحنيات'), why: L('That power comes only after you add ReLU’s bend, not from plain layers alone.', 'هذي القوة تجي بس بعد ما تضيف انحناء ReLU، مو من الطبقات الخطّية لحالها.') },
-            { t: L('Nothing at all', 'ولا شي نهائيًا'), why: L('They still compute something — just nothing more than a single layer could.', 'هي تضل تحسب شي، بس مو أكثر من اللي طبقة واحدة تقدر عليه.') },
+            { t: L('Weighs its clues, adds them up, speaks up if the total’s big enough', 'يوزن إشاراته، يجمعها، ويرفع صوته لو المجموع كبير كفاية'), ok: true, why: L('That’s the whole thing — and it has a name you’ve just earned.', 'هذا كل القصة، ولها اسم كسبته الحين.') },
+            { t: L('It memorizes the right answer ahead of time', 'يحفظ الإجابة الصح من قبل'), why: L('No memorizing — it just weighs clues and adds them up, live.', 'ما فيه حفظ، هو بس يوزن الإشارات ويجمعها، مباشر.') },
+            { t: L('It draws a picture', 'يرسم صورة'), why: L('It makes a yes/no-ish call from numbers — it doesn’t draw.', 'هو يطلع قرار شبه نعم/لا من الأرقام، ما يرسم.') },
           ],
         });
-        s.note(L('That’s why the model is <b>784 → 256 → ReLU → 128 → ReLU → 10</b> — the ReLUs between the layers are what let it bend into the shape of a digit, instead of staying one fancy straight line.',
-          'عشان كذا النموذج هو <b>784 → 256 → ReLU → 128 → ReLU → 10</b>، فدوال ReLU اللي بين الطبقات هي اللي تخلّيه ينحني لشكل الرقم، بدل ما يضل خط مستقيم أنيق واحد.'));
+        s.note(L('One decider is cute but weak. The real magic is wiring <b>thousands</b> of them together — that’s next.',
+          'مُقرِّر واحد لطيف بس ضعيف. والسحر الحقيقي ربط <b>آلاف</b> منها مع بعض، وهذا اللي جاي.'));
       },
     ],
   };
@@ -580,25 +512,25 @@
   // ===========================================================
   const lesson3 = {
     id: 'network', icon: '🕸️',
-    title: L('3 · Stack them into a brain', '3 · اجمعها في «دماغ»'),
-    subtitle: L('Watch real data flow through all 784 → 256 → 128 → 10.', 'شوف بيانات حقيقية تتدفّق في 784 → 256 → 128 → 10.'),
-    tag: L('the MLP', 'شبكة MLP'),
-    done: L('You’ve seen the whole network fire end-to-end on a real digit.', 'شفت الشبكة كلها تشتغل من الأول للآخر على رقم حقيقي.'),
+    title: L('3 · Team them up', '3 · جمّعها فريق'),
+    subtitle: L('Watch real numbers flow through a whole team of deciders.', 'شوف أرقام حقيقية تتدفّق في فريق كامل من المقرّرين.'),
+    tag: L('a team of deciders', 'فريق من المقرّرين'),
+    done: L('You watched a whole team light up and read a real number.', 'شفت فريق كامل يضيء ويقرا رقم حقيقي.'),
     steps: [
       (s) => {
         s.kicker(L('Why so many?', 'ليش هذا العدد الكبير؟'));
-        s.title(L('One neuron is weak. A team is mighty.', 'خلية واحدة ضعيفة. الفريق جبّار.'));
-        s.lede(L("A single neuron spots only the simplest thing — like “is there ink in this corner?”.",
-          "الخلية الوحدة تلتقط أبسط شي بس، زي «فيه حبر في هذا الركن؟»."));
-        s.p(L("The power comes from <b>stacking</b> them in layers, each building on the last:",
-          "القوة تجي من <b>تكديسها</b> في طبقات، كل وحدة تبني على اللي قبلها:"));
+        s.title(L('One decider is weak. A team is mighty.', 'مُقرِّر واحد ضعيف. الفريق جبّار.'));
+        s.lede(L("On its own, a decider spots only the simplest thing — like “is there ink in this corner?”",
+          "لحاله، المُقرِّر يلتقط أبسط شي بس، زي «فيه حبر في هذا الركن؟»."));
+        s.p(L("The power comes from <b>stacking</b> them in groups, each building on the last:",
+          "القوة تجي من <b>تكديسها</b> في مجموعات، كل وحدة تبني على اللي قبلها:"));
         s.list([
-          L('<b>Early</b> neurons find tiny features', 'الخلايا <b>الأولى</b> تلقى سمات صغيرة'),
-          L('The <b>next</b> layer combines them into bigger ones', 'الطبقة <b>اللي بعدها</b> تجمعها في أكبر منها'),
-          L('The <b>last</b> layer assembles it into “that’s a 3”', 'الطبقة <b>الأخيرة</b> تركّبها وتقول «هذا 3»'),
+          L('The <b>first</b> deciders find tiny bits — edges, dots', 'المقرّرون <b>الأوائل</b> يلقون أجزاء صغيرة، حواف ونقاط'),
+          L('The <b>next</b> ones combine those into curves and loops', 'اللي <b>بعدهم</b> يجمعونها في منحنيات وحلقات'),
+          L('The <b>last</b> ones put it together: “that’s a 3”', 'و<b>الأخيرون</b> يركّبونها: «هذا 3»'),
         ]);
-        s.p(L("Just like reading, built up in stages: <b>pixels → strokes → letters → meaning</b>.",
-          "بالضبط زي القراءة، تتبنى على مراحل: <b>بكسلات ← خطوط ← حروف ← معنى</b>."));
+        s.p(L("Just like reading builds up in stages: <b>dots → strokes → letters → meaning</b>.",
+          "بالضبط زي القراءة تتبنى على مراحل: <b>نقاط ← خطوط ← حروف ← معنى</b>."));
         const stages = [
           ['◹', L('tiny features', 'سمات صغيرة'), L('edges, dots', 'حواف ونقاط')],
           ['◗', L('combinations', 'تركيبات'), L('curves, loops', 'منحنيات وحلقات')],
@@ -615,22 +547,21 @@
         });
         s.widget(flow);
         s.quiz({
-          question: L('Who decides which features (edges, loops…) each layer looks for?', 'مين يقرّر السمات (الحواف، الحلقات…) اللي كل طبقة تدوّر عليها؟'),
-          xp: 12,
+          question: L('Who decides which little bits (edges, loops…) each group hunts for?', 'مين يقرّر الأجزاء الصغيرة (الحواف، الحلقات…) اللي كل مجموعة تدوّر عليها؟'),
           options: [
-            { t: L('The network discovers them itself, during training', 'الشبكة تكتشفها بنفسها، أثناء التدريب'), ok: true, why: L('Right — nobody hand-designs the features. The network invents whatever helps it get the answer right.', 'صح، محّد يصمّم السمات بيده. الشبكة تبتكر اللي يساعدها توصل للإجابة الصح.') },
-            { t: L('A human programs each feature by hand', 'إنسان يبرمج كل سمة بيده'), why: L('That was the old way before deep learning — slow and brittle. Modern networks learn the features themselves.', 'هذي كانت الطريقة القديمة قبل التعلّم العميق، بطيئة وهشّة. الشبكات الحديثة تتعلّم السمات بنفسها.') },
-            { t: L('They’re fixed and never change', 'ثابتة وما تتغيّر أبدًا'), why: L('They start out random and get reshaped on every single training step.', 'تبدأ عشوائية وتتعاد صياغتها في كل خطوة تدريب.') },
+            { t: L('The team works it out itself, while it practices', 'الفريق يكتشفها بنفسه وهو يتمرّن'), ok: true, why: L('Right — nobody picks the bits by hand. The team invents whatever helps it get the answer right.', 'صح، محّد يختار الأجزاء بيده. الفريق يبتكر اللي يساعده يوصل للإجابة الصح.') },
+            { t: L('A person sets each one by hand', 'واحد يحدّد كل وحدة بيده'), why: L('That was the slow old way. These days the team figures the bits out on its own.', 'هذي الطريقة القديمة البطيئة. الحين الفريق يكتشف الأجزاء بنفسه.') },
+            { t: L('They’re fixed and never change', 'ثابتة وما تتغيّر أبدًا'), why: L('They start random and get reshaped on every practice round.', 'تبدأ عشوائية وتتعاد صياغتها في كل جولة تمرين.') },
           ],
         });
       },
       (s) => {
-        s.kicker(L('The architecture', 'البنية'));
-        s.title(L('Signal flowing through the network', 'الإشارة تتدفّق في الشبكة'));
-        s.lede(L('Wire neurons into stacked layers and you get a <b>multilayer perceptron</b> (MLP) — a basic neural network.',
-          'اربط الخلايا في طبقات متراكمة، يطلع لك <b>مدرك متعدّد الطبقات (MLP)</b>، وهو شبكة عصبية أساسية.'));
-        s.p(L('Pick a digit and watch a <b>forward pass</b>: one trip from the input pixels to the final scores, the trained model lighting up as the image flows through.',
-          'اختر رقم وشوف <b>تمريرة أمامية</b>: رحلة واحدة من بكسلات الإدخال للدرجات النهائية، والنموذج المُدرَّب يضيء وهي تتدفّق فيه.'));
+        s.kicker(L('The whole team', 'الفريق كامل'));
+        s.title(L('Watch the signal flow through', 'شوف الإشارة تتدفّق'));
+        s.lede(L('Wire a pile of deciders into groups and you’ve got a <b>team</b> that reads numbers.',
+          'اربط كومة مقرّرين في مجموعات، يطلع لك <b>فريق</b> يقرا الأرقام.'));
+        s.p(L('Pick a number and watch the signal travel from the dots on one side to the answer on the other — the trained team lighting up as it goes.',
+          'اختر رقم وشوف الإشارة تسافر من النقاط في جهة للإجابة في الجهة الثانية، والفريق المُدرَّب يضيء وهي ماشية.'));
         const viz = NetViz();
         const stage = h('div', { class: 'net-stage' }, viz.el);
         const verdict = h('div', { style: { textAlign:'center', marginTop:'12px', minHeight:'26px', fontFamily:'var(--font-disp)', fontWeight:'700', fontSize:'18px' } }, t(L('Pick a digit to run it →', 'اختر رقم عشان تشغّله ←')));
@@ -654,39 +585,28 @@
         for (let d = 0; d < 10; d++) chips.appendChild(h('button', { class: 'chip', onclick: (e)=>{ chips.querySelectorAll('.chip').forEach(c=>c.classList.remove('on')); e.currentTarget.classList.add('on'); run(d); } }, String(d)));
         s.widget(h('div',{}, stage, verdict, h('div',{class:'net-controls'}, chips)));
         setTimeout(()=>{ viz._relayout(); }, 60);
-        s.setHint(L('Each glowing dot is a neuron firing on the real input', 'كل نقطة مضيئة هي خلية عصبية تطلق على المدخل الحقيقي'));
+        s.setHint(L('Each glowing dot is one decider lighting up on the real number', 'كل نقطة مضيئة هي مُقرِّر يضيء على الرقم الحقيقي'));
       },
       (s) => {
-        s.kicker(L('Input layer', 'طبقة الإدخال'));
-        s.title(L('Why exactly 784 inputs?', 'ليش 784 مدخل بالضبط؟'));
-        s.lede(L('The very first layer has one neuron per number we feed it.', 'الطبقة الأولى فيها خلية عصبية واحدة لكل رقم ندخّله لها.'));
+        s.kicker(L('In and out', 'داخل وخارج'));
+        s.title(L('Where it starts, where it ends', 'من وين يبدأ، ووين ينتهي'));
+        s.lede(L('The team has a first row and a last row, and both are easy to picture:',
+          'الفريق له صف أول وصف أخير، وكلاهما سهل تتخيّله:'));
+        s.list([
+          L('<b>First row:</b> one decider per dot in the picture (784 of them)', '<b>الصف الأول:</b> مُقرِّر واحد لكل نقطة في الصورة (784 منهم)'),
+          L('<b>Last row:</b> exactly ten — one for each possible digit, 0 to 9', '<b>الصف الأخير:</b> عشرة بالضبط، واحد لكل رقم محتمل، من 0 لـ9'),
+        ]);
+        s.p(L('Whichever of the final ten lights up brightest — that’s the team’s answer.',
+          'أي واحد من العشرة الأخيرة يضيء أكثر، هذا جواب الفريق.'));
         s.quiz({
-          question: L('The input layer has 784 neurons. Where does that number come from?', 'طبقة الإدخال فيها 784 خلية عصبية. هذا الرقم جاي منين؟'),
-          xp: 12,
+          question: L('The last row has exactly ten deciders. Why ten?', 'الصف الأخير فيه عشرة مقرّرين بالضبط. ليش عشرة؟'),
+          unlock: { term: L('neural network', 'الشبكة العصبية'), def: L('a big <b>team of deciders</b> wired in rows, each row building on the last. That’s the “brain” you just watched think.', 'فريق كبير من <b>المقرّرين</b> مربوط في صفوف، كل صف يبني على اللي قبله. هذا هو الـ«دماغ» اللي شفته يفكّر.') },
           options: [
-            { t: L('28 × 28 pixels in the image', '28 × 28 بكسل في الصورة'), ok: true, why: L('Right — one input neuron per pixel of the flattened 28×28 image.', 'صح، خلية إدخال واحدة لكل بكسل من الصورة المسطّحة 28×28.') },
-            { t: L('It’s the number of training images', 'هذا عدد صور التدريب'), why: L('There are 60,000 training images — unrelated to the input size.', 'فيه 60,000 صورة تدريب، ما لها علاقة بحجم الإدخال.') },
-            { t: L('It was tuned for best accuracy', 'تظبّط لأحسن دقة'), why: L('It’s fixed by the data shape, not tuned — 28×28 = 784.', 'هذا ثابت بحكم شكل البيانات، مو متظبط: 28×28 = 784.') },
-            { t: L('One per digit class', 'واحدة لكل فئة رقم'), why: L('There are only 10 digit classes; that’s the output layer.', 'فيه 10 فئات أرقام بس، وهذي طبقة الإخراج.') },
+            { t: L('One for each possible digit, 0 to 9', 'واحد لكل رقم محتمل، من 0 لـ9'), ok: true, why: L('Right — ten digits, ten final deciders, and the brightest one wins.', 'صح، عشرة أرقام، عشرة مقرّرين أخيرين، والأكثر إضاءة يفوز.') },
+            { t: L('Because the picture is ten dots wide', 'لأن الصورة عرضها عشر نقاط'), why: L('Nope — the ten is about the answers (0–9), not the picture size.', 'لا، العشرة عن الإجابات (0–9)، مو عن حجم الصورة.') },
+            { t: L('It’s a random number that happened to work', 'رقم عشوائي وصادف يشتغل'), why: L('Not random — there are exactly ten digits to choose between.', 'مو عشوائي، فيه عشرة أرقام بالضبط نختار بينها.') },
           ],
         });
-      },
-      (s) => {
-        s.kicker(L('Output layer', 'طبقة الإخراج'));
-        s.title(L('Ten neurons, ten answers', 'عشر خلايا، عشر إجابات'));
-        s.lede(L('The last layer shrinks everything down to 10 numbers.', 'الطبقة الأخيرة تقلّص كل شي لـ 10 أرقام.'));
-        s.quiz({
-          question: L('The final layer has 10 neurons. What does each one represent?', 'الطبقة الأخيرة فيها 10 خلايا عصبية. كل وحدة تمثّل وش؟'),
-          xp: 12,
-          options: [
-            { t: L('A score for one digit (0–9)', 'درجة لرقم واحد (0–9)'), ok: true, why: L('Exactly — each output is the model’s raw score (a “logit”) for one of the ten digit classes.', 'بالضبط، كل ناتج هو درجة النموذج الخام («لوجيت») لوحدة من فئات الأرقام العشر.') },
-            { t: L('A pixel of the output image', 'بكسل من صورة الناتج'), why: L('The model classifies, it doesn’t draw an image back out.', 'النموذج يصنّف، مو يرسم صورة من جديد.') },
-            { t: L('A hidden feature', 'سمة مخفية'), why: L('Hidden features live in the 256- and 128-neuron middle layers.', 'السمات المخفية تعيش في الطبقتين الوسطانيتين (256 و128 خلية).') },
-            { t: L('One of the 10 epochs', 'واحدة من الحِقب العشر'), why: L('Epochs are training passes — not neurons.', 'الحِقب تمريرات تدريب، مو خلايا عصبية.') },
-          ],
-        });
-        s.note(L('Those 10 raw scores get turned into clean percentages by <b>softmax</b> — which is exactly what the next two lessons are about.',
-          'هذي الدرجات الخام العشر تتحوّل لنسب نظيفة بـ<b>softmax</b>، وهذا بالضبط موضوع الدرسين الجايين.'));
       },
     ],
   };
@@ -697,42 +617,41 @@
   const lesson4 = {
     id: 'training', icon: '📉',
     title: L('4 · The aha moment', '4 · لحظة «آها»'),
-    subtitle: L('Same code, same image — but watch training change everything.', 'نفس الكود ونفس الصورة، بس شوف كيف التدريب يغيّر كل شي.'),
-    tag: 'src/train.py',
-    done: L('You watched random noise become a 98%-accurate classifier. That’s training.', 'شفت ضوضاء عشوائية تتحوّل لمصنّف بدقة 98%. هذا هو التدريب.'),
+    subtitle: L('Same machine, same number — watch practice change everything.', 'نفس الآلة ونفس الرقم، بس شوف كيف التمرين يغيّر كل شي.'),
+    tag: L('practice makes it sharp', 'التمرين يشحذها'),
+    done: L('You watched a clueless machine practice its way to reading almost perfectly.', 'شفت آلة ما تعرف شي تتمرّن لين صارت تقرا بإتقان تقريبًا.'),
     steps: [
       (s) => {
-        s.kicker(L('What is “training”?', '«التدريب» وش يعني؟'));
-        s.title(L('Learning = guess, check, adjust', 'التعلّم = خمّن، تأكّد، عدّل'));
+        s.kicker(L('What is “practice”?', 'وش يعني «التمرين»؟'));
+        s.title(L('Learning = guess, check, fix', 'التعلّم = خمّن، تأكّد، عدّل'));
         s.lede(L("How did you learn to toss a ball into a bin? Miss a little left, nudge the next throw right.",
           "كيف تعلّمت ترمي كرة في سلّة؟ مالت يسار شوي، فدفعت الرمية اللي بعدها يمين."));
-        s.p(L("<b>Training is exactly that loop:</b>",
-          "<b>التدريب هو هذي الحلقة بالضبط:</b>"));
+        s.p(L("It’s <b>exactly that loop</b>:",
+          "هي <b>نفس الحلقة بالضبط</b>:"));
         s.list([
-          L('The network <b>guesses</b> a digit', 'الشبكة <b>تخمّن</b> رقم'),
-          L('We measure how <b>wrong</b> it was', 'نقيس قد وش كانت <b>غلط</b>'),
-          L('It nudges its weights to be a little <b>less wrong</b>', 'تعدّل أوزانها عشان تصير <b>غلط أقل</b> شوي'),
+          L('The machine <b>guesses</b> a number', 'الآلة <b>تخمّن</b> رقم'),
+          L('We see how <b>wrong</b> it was', 'نشوف قد وش كانت <b>غلط</b>'),
+          L('It nudges its dials to be a little <b>less wrong</b>', 'تعدّل مقابضها عشان تصير <b>غلط أقل</b> شوي'),
         ]);
         s.p(L("Repeat that tens of thousands of times — until it nails it.",
           "كرّر هذا عشرات الآلاف من المرات، لين ما تظبطها."));
         s.quiz({
-          question: L('In one line, what does “training” actually do?', 'في جملة واحدة، «التدريب» وش يسوّي فعلًا؟'),
-          xp: 10,
+          question: L('In one line, what does all that practice actually do?', 'في جملة واحدة، كل هذا التمرين وش يسوّي فعلًا؟'),
           options: [
-            { t: L('Repeatedly nudges the weights to shrink the error', 'يعدّل الأوزان كل مرة عشان يقلّل الخطأ'), ok: true, why: L('Exactly — guess, measure the error, nudge the weights, repeat. That loop is the entire engine of learning.', 'بالضبط: خمّن، قِس الخطأ، عدّل الأوزان، كرّر. هذي الحلقة هي محرّك التعلّم كله.') },
-            { t: L('Adds more layers to the network', 'يضيف طبقات أكثر للشبكة'), why: L('The architecture stays fixed. Training only changes the <em>values</em> of the existing weights.', 'البنية تضل ثابتة. التدريب يغيّر <em>قيم</em> الأوزان الموجودة بس.') },
-            { t: L('Memorizes the test answers', 'يحفظ إجابات الامتحان'), why: L('It learns from the training set and is judged on unseen data — no peeking at the test.', 'يتعلّم من مجموعة التدريب ويتقيّم على بيانات ما شافها، من غير ما يشوف الامتحان.') },
+            { t: L('Nudges the dials, over and over, to shrink the mistakes', 'يعدّل المقابض، مرة ورا مرة، عشان يقلّل الأخطاء'), ok: true, why: L('Exactly — guess, see the mistake, nudge the dials, repeat. That loop is the whole engine of learning.', 'بالضبط: خمّن، شوف الغلط، عدّل المقابض، كرّر. هذي الحلقة هي محرّك التعلّم كله.') },
+            { t: L('Adds more deciders to the team', 'يضيف مقرّرين أكثر للفريق'), why: L('The team stays the same size. Practice only changes the <em>dial settings</em>.', 'الفريق يضل بنفس الحجم. التمرين يغيّر <em>ضبط المقابض</em> بس.') },
+            { t: L('Memorizes the answers to the test', 'يحفظ إجابات الاختبار'), why: L('It practices on one pile and is judged on numbers it’s never seen — no peeking.', 'يتمرّن على كومة ويتقيّم على أرقام ما شافها، من غير غش.') },
           ],
         });
-        s.note(L("Next: meet a network that hasn’t done this yet — and watch how lost it is.", "تاليًا: قابِل شبكة ما سوّت هذا للحين، وشوفها قد وش تايهة."));
+        s.note(L("Next: meet a machine that hasn’t practiced yet — and watch how lost it is.", "تاليًا: قابِل آلة ما تمرّنت للحين، وشوفها قد وش تايهة."));
       },
       (s) => {
-        s.kicker(L('Before training', 'قبل التدريب'));
-        s.title(L('An untrained network is useless', 'الشبكة غير المُدرَّبة ما لها فايدة'));
-        s.lede(L('Fresh out of the box, every weight is <b>random</b>.',
-          'في الأول، كل وزن <b>عشوائي</b>.'));
-        s.p(L('Here’s a real, clearly-written digit fed through a randomly-initialized network. Look how <b>confused and wishy-washy</b> it is.',
-          'هذا رقم حقيقي ومكتوب واضح، تمرّر على شبكة مُهيّأة عشوائي. شوف قد وش هي <b>مرتبكة ومتردّدة</b>.'));
+        s.kicker(L('Before practice', 'قبل التمرين'));
+        s.title(L('A machine that hasn’t practiced is useless', 'آلة ما تمرّنت ما لها فايدة'));
+        s.lede(L('Fresh out of the box, every dial is set <b>at random</b>.',
+          'في الأول، كل مقبض مضبوط <b>عشوائي</b>.'));
+        s.p(L('Here’s a clear, neatly-written number fed through a brand-new machine. Look how <b>confused and wishy-washy</b> it is.',
+          'هذا رقم واضح ومكتوب بنظافة، مرّرناه على آلة جديدة ما تمرّنت. شوف قد وش هي <b>مرتبكة ومتردّدة</b>.'));
         const input = sampleVec(7);
         const res = NN.forwardRandom(input, 12345);
         const bars = probBars();
@@ -741,20 +660,22 @@
           ? `تخمّن «${res.pred}» بنسبة ${(res.probs[res.pred]*100).toFixed(0)}% بس — يعني مجرّد رمية عملة`
           : `guessing “${res.pred}” at just ${(res.probs[res.pred]*100).toFixed(0)}% — basically a coin toss`;
         s.widget(h('div', { class:'draw-lab' },
-          h('div',{class:'draw-col'}, h('div',{class:'mini-prev'}, (()=>{cv.style.cssText='width:120px;height:120px;image-rendering:pixelated;border-radius:12px;border:1px solid var(--line)';return cv;})(), h('span',{}, t(L('the input: a “7”', 'المدخل: الرقم «7»'))))),
+          h('div',{class:'draw-col'}, h('div',{class:'mini-prev'}, (()=>{cv.style.cssText='width:120px;height:120px;image-rendering:pixelated;border-radius:12px;border:1px solid var(--line)';return cv;})(), h('span',{}, t(L('the number we gave it: a “7”', 'الرقم اللي عطيناها: «7»'))))),
           h('div',{}, h('div',{class:'verdict empty'}, h('div',{class:'big'}, String(res.pred)), h('div',{class:'sub'}, sub)), bars.el)));
         vecToCanvas(cv, input);
         bars.update(res.probs);
-        s.note(L('It’s a clear 7, but the model spreads its bets almost evenly. <b>Random weights ≈ random guesses</b> (~10% each).',
-          'هذا رقم 7 واضح، بس النموذج يوزّع رهاناته بالتساوي تقريبًا. <b>أوزان عشوائية ≈ تخمينات عشوائية</b> (≈10% لكل واحد).'));
+        s.note(L('It’s a clear 7, but it spreads its bets almost evenly. <b>Random dials ≈ random guesses</b> (~10% each).',
+          'هذا رقم 7 واضح، بس توزّع رهاناتها بالتساوي تقريبًا. <b>مقابض عشوائية ≈ تخمينات عشوائية</b> (≈10% لكل واحد).'));
       },
       (s) => {
-        s.kicker(L('Training', 'التدريب'));
-        s.title(L('Press the button. Watch it learn.', 'دوس الزر. شوفه يتعلّم.'));
-        s.lede(L('Training shows the network 60,000 examples, over and over. Each full pass is an <b>epoch</b> — and nudges all 235k weights to be a little less wrong.',
-          'التدريب يوري الشبكة 60,000 مثال، مرة ورا مرة. وكل تمريرة كاملة هي <b>حقبة</b>، تدفع الـ235 ألف وزن يصيرون غلط أقل شوي.'));
-        s.p(L('The <b>test accuracy</b> you’ll watch climb is scored on digits it has <em>never seen</em> — practice problems vs. the real exam, so memorizing can’t help. These are the <b>real numbers</b> from training this model.',
-          '<b>دقة الاختبار</b> اللي بتشوفها تعلى محسوبة على أرقام النموذج <em>عمره ما شافها</em>، زي أسئلة التمرين في مقابل الامتحان الحقيقي، فالحفظ ما ينفع. وهذي <b>الأرقام الحقيقية</b> من تدريب هذا النموذج.'));
+        s.kicker(L('The big moment', 'اللحظة الكبيرة'));
+        s.title(L('Press the button. Watch it learn.', 'دوس الزر. شوفها تتعلّم.'));
+        s.lede(L('Quick bet first: can a clueless machine really teach <b>itself</b> to read? Press the button and find out.',
+          'راهن بسرعة: تقدر آلة تايهة تعلّم <b>نفسها</b> تقرا فعلًا؟ دوس الزر وتأكّد.'));
+        s.p(L('Practice means showing it the examples over and over — each round, every dial gets a little less wrong.',
+          'التمرين يعني نوريها الأمثلة مرة ورا مرة، وكل جولة يصير كل مقبض غلط أقل شوي.'));
+        s.p(L('The climbing score is how often it’s right on numbers it has <em>never seen</em> — a real exam, so memorizing can’t help. These are the <b>real numbers</b> from a machine that actually practiced.',
+          'الدرجة اللي تعلى هي قد وش تطلع صح على أرقام <em>عمرها ما شافتها</em>، امتحان حقيقي فالحفظ ما ينفع. وهذي <b>أرقام حقيقية</b> من آلة تمرّنت فعلًا.'));
         const series = [
           [1,0.238,0.962],[2,0.093,0.972],[3,0.063,0.976],[4,0.046,0.975],[5,0.034,0.975],
           [6,0.027,0.977],[7,0.024,0.980],[8,0.019,0.977],[9,0.018,0.975],[10,0.015,0.981],[11,0.013,0.981],[12,0.011,0.981]
@@ -763,18 +684,18 @@
         const chart = h('canvas', { class:'chart', dir:'ltr', width: 560, height: 150 });
         const log = h('div', { class:'epoch-log', dir:'ltr' });
         const grid = h('div', { class:'train-grid' },
-          h('div',{class:'metric'}, h('div',{class:'lab'}, t(L('training loss ↓', 'خسارة التدريب ↓'))), mLoss),
-          h('div',{class:'metric'}, h('div',{class:'lab'}, t(L('test accuracy ↑', 'دقة الاختبار ↑'))), mAcc));
-        const btn = h('button', { class:'btn btn-primary', style:{margin:'4px auto 0',display:'flex'} }, t(L('▶  Train the network', '▶  درّب الشبكة')));
+          h('div',{class:'metric'}, h('div',{class:'lab'}, t(L('mistakes ↓', 'الأخطاء ↓'))), mLoss),
+          h('div',{class:'metric'}, h('div',{class:'lab'}, t(L('% right ↑', '٪ صح ↑'))), mAcc));
+        const btn = h('button', { class:'btn btn-primary', style:{margin:'4px auto 0',display:'flex'} }, t(L('▶  Let it practice', '▶  خلّها تتمرّن')));
         const input = sampleVec(7);
         const bars = probBars();
-        const verdict = h('div', { class:'verdict empty' }, h('div',{class:'big'},'?'), h('div',{class:'sub'}, t(L('the same “7”, after training', 'نفس الرقم «7»، بعد التدريب'))));
+        const verdict = h('div', { class:'verdict empty' }, h('div',{class:'big'},'?'), h('div',{class:'sub'}, t(L('the same “7”, after practice', 'نفس الرقم «7»، بعد التمرين'))));
         const predBox = h('div', { class:'draw-lab', style:{marginTop:'18px',opacity:.4,transition:'opacity .5s'} },
           h('div',{class:'draw-col'}, (()=>{const cv=h('canvas',{width:28,height:28});cv.style.cssText='width:120px;height:120px;image-rendering:pixelated;border-radius:12px;border:1px solid var(--line)';vecToCanvas(cv,input);return cv;})()),
           h('div',{}, verdict, bars.el));
         bars.update(NN.forwardRandom(input,12345).probs);
         s.widget(h('div',{}, grid, chart, log, btn, predBox));
-        s.gate(false); s.setHint(L('Run training to continue', 'شغّل التدريب عشان تكمّل'));
+        s.gate(false); s.setHint(L('Let it practice to continue', 'خلّها تتمرّن عشان تكمّل'));
 
         function drawChart(upTo) {
           const ctx = chart.getContext('2d'), W=560,H=150,pad=24;
@@ -787,8 +708,8 @@
           ctx.strokeStyle='#3fb950';ctx.lineWidth=2.5;ctx.beginPath();
           for(let k=0;k<=upTo;k++){const x=xat(k),a=(series[k][2]-0.9)/0.1,y=pad+(H-2*pad)*(1-a);k?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();
           for(let k=0;k<=upTo;k++){const x=xat(k);ctx.fillStyle='#d29922';ctx.beginPath();ctx.arc(x,pad+(H-2*pad)*(series[k][1]/maxL),3,0,7);ctx.fill();ctx.fillStyle='#3fb950';ctx.beginPath();ctx.arc(x,pad+(H-2*pad)*(1-(series[k][2]-0.9)/0.1),3,0,7);ctx.fill();}
-          ctx.fillStyle='rgba(210,153,34,.95)';ctx.font='600 11px "JetBrains Mono"';ctx.textAlign='left';ctx.fillText('loss',pad+4,pad+10);
-          ctx.fillStyle='rgba(63,185,80,.95)';ctx.fillText('accuracy',pad+4,H-pad-4);
+          ctx.fillStyle='rgba(210,153,34,.95)';ctx.font='600 11px "JetBrains Mono"';ctx.textAlign='left';ctx.fillText(lang()==='ar'?'أخطاء':'mistakes',pad+4,pad+10);
+          ctx.fillStyle='rgba(63,185,80,.95)';ctx.fillText(lang()==='ar'?'٪ صح':'% right',pad+4,H-pad-4);
         }
         drawChart(0);
         let running = false;
@@ -798,7 +719,8 @@
           const tick = () => {
             const [ep, loss, acc] = series[k];
             mLoss.textContent = loss.toFixed(3); mAcc.textContent = (acc*100).toFixed(1)+'%';
-            log.insertBefore(h('div',{dir:'ltr',html:`epoch <b>${ep}/12</b>  ·  loss=${loss.toFixed(3)}  ·  acc=${(acc*100).toFixed(1)}%`}), log.firstChild);
+            const lgline = lang()==='ar' ? `جولة <b>${ep}/12</b>  ·  أخطاء ${loss.toFixed(3)}  ·  صح ${(acc*100).toFixed(1)}%` : `round <b>${ep}/12</b>  ·  mistakes ${loss.toFixed(3)}  ·  right ${(acc*100).toFixed(1)}%`;
+            log.insertBefore(h('div',{dir:'ltr',html:lgline}), log.firstChild);
             drawChart(k);
             Effects.sound.tick();
             k++;
@@ -815,19 +737,19 @@
             ? `الحين متأكّد ${(res.probs[res.pred]*100).toFixed(1)}% إنه ${res.pred} — وهو صح`
             : `now ${(res.probs[res.pred]*100).toFixed(1)}% sure it’s a ${res.pred} — and it’s right`;
           bars.update(res.probs);
-          btn.textContent = t(L('✓ trained — 98% accurate', '✓ تدرّب — دقة 98%')); btn.classList.add('win');
+          btn.textContent = t(L('✓ done · 98% right', '✓ خلصت · 98% صح')); btn.classList.add('win');
           Effects.confetti(120); Effects.sound.win();
           s.gate(true); s.setHint('');
-          App.addXP(15);
+          s.unlock(L('training', 'التدريب'), L('showing a machine example after example, nudging its dials less-wrong each time — exactly what you just watched.', 'عرض مثال ورا مثال على الآلة، وتعديل مقابضها لتصير غلط أقل كل مرة، بالضبط اللي شفته للتو.'));
         }
       },
       (s) => {
-        s.kicker(L('How it learns', 'كيف يتعلّم'));
-        s.title(L('Rolling downhill: gradient descent', 'التدحرج لتحت: الانحدار التدرّجي'));
-        s.lede(L('“Less wrong” has a <b>direction</b>. The model measures its error (<b>loss</b>) and steps <b>downhill</b>.',
-          'لـ«غلط أقل» <b>اتجاه</b>. النموذج يقيس خطأه (<b>الخسارة</b>) ويخطو <b>لتحت</b>.'));
-        s.p(L('The <b>learning rate</b> sets the step size. Drag it and watch the ball search for the bottom.',
-          '<b>معدّل التعلّم</b> يحدّد حجم الخطوة. حرّكه وشوف الكرة تدوّر على القاع.'));
+        s.kicker(L('How it nudges', 'كيف تعدّل'));
+        s.title(L('Finding the bottom of the hill', 'كيف تلقى قاع التلّة'));
+        s.lede(L('“Less wrong” has a <b>direction</b> — downhill. Each round, it steps toward the bottom, where the mistakes are fewest.',
+          'لـ«غلط أقل» <b>اتجاه</b>، وهو لتحت. كل جولة، تخطو ناحية القاع، حيث الأخطاء أقل ما تكون.'));
+        s.p(L('How <b>big</b> each step is matters a lot. Drag it and watch the ball hunt for the bottom.',
+          'حجم كل خطوة <b>يفرق</b> كثير. حرّكه وشوف الكرة تدوّر على القاع.'));
         const cv = h('canvas', { width: 560, height: 200, dir:'ltr', style:{width:'100%',display:'block'} });
         let lr = 0.08, anim = null;
         // One smooth bowl with a single bottom at x=0. Low lr → rolls down and settles;
@@ -861,16 +783,15 @@
         const lrLabel = h('span',{class:'val'}, lr.toFixed(2));
         const r = h('input',{type:'range',min:0.01,max:0.55,step:0.01,value:lr,style:{flex:'1'}});
         r.addEventListener('input',()=>{lr=+r.value;lrLabel.textContent=lr.toFixed(2);startA();});
-        s.widget(h('div',{}, cv, h('div',{class:'slider-row',style:{gridTemplateColumns:'auto 1fr 46px',marginTop:'10px'}}, h('label',{}, t(L('learning rate', 'معدّل التعلّم'))), r, lrLabel)));
+        s.widget(h('div',{}, cv, h('div',{class:'slider-row',style:{gridTemplateColumns:'auto 1fr 46px',marginTop:'10px'}}, h('label',{}, t(L('step size', 'حجم الخطوة'))), r, lrLabel)));
         startA();
         s.quiz({
-          question: L('If the learning rate is cranked way too high, what happens?', 'لو معدّل التعلّم ارتفع أعلى من اللازم بكثير، وش يصير؟'),
-          xp: 12,
+          question: L('Make each step way too big. What happens?', 'خلّ كل خطوة كبيرة أكثر من اللازم بكثير. وش يصير؟'),
           options: [
-            { t: L('The steps overshoot and it never settles', 'الخطوات تعدّي الهدف وما تستقرّ أبدًا'), ok: true, why: L('Yes — huge steps bounce across the valley (too big is like leaping past the doorway; too small is shuffling there inch by inch). <b>Adam</b>, a popular auto-stepping method, at a learning rate of 0.001 is this model’s sweet spot.', 'إي، الخطوات الضخمة ترتدّ عبر الوادي (الكبيرة مرة زي القفز فوق الباب، والصغيرة مرة زي المشي شبر شبر). و<b>Adam</b>، وهي طريقة شائعة تظبط الخطوة لحالها، بمعدّل تعلّم 0.001 هي النقطة المثالية لهذا النموذج.') },
-            { t: L('It learns perfectly, just faster', 'يتعلّم تمام، بس أسرع'), why: L('Up to a point bigger is faster — but past it, the steps overshoot the minimum.', 'لين نقطة معينة الأكبر يصير أسرع، بس بعدها الخطوات تعدّي الحد الأدنى.') },
-            { t: L('Nothing — learning rate doesn’t matter', 'ولا شي، معدّل التعلّم مو مهم'), why: L('It’s one of the most important knobs in all of training.', 'هذا من أهم المفاتيح في التدريب كله.') },
-            { t: L('The network grows more layers', 'الشبكة تطلّع طبقات أكثر'), why: L('Learning rate only changes step size, never the architecture.', 'معدّل التعلّم يغيّر حجم الخطوة بس، مو البنية أبدًا.') },
+            { t: L('It overshoots the bottom and never settles', 'تعدّي القاع وما تستقرّ أبدًا'), ok: true, why: L('Yes — giant steps leap past the bottom and bounce around. Too big overshoots; too small crawls forever. A medium step is the sweet spot.', 'إي، الخطوات الضخمة تطفّر فوق القاع وترتدّ يمين وشمال. الكبيرة تعدّي، والصغيرة تزحف بلا نهاية. والخطوة المتوسطة هي الأمثل.') },
+            { t: L('It learns perfectly, just faster', 'تتعلّم تمام، بس أسرع'), why: L('Up to a point, bigger is faster — but past it, the steps leap over the bottom.', 'لين نقطة معينة الأكبر أسرع، بس بعدها الخطوات تطفّر فوق القاع.') },
+            { t: L('Nothing — step size doesn’t matter', 'ولا شي، حجم الخطوة مو مهم'), why: L('It’s one of the most important settings of all.', 'هذا من أهم الإعدادات كلها.') },
+            { t: L('The team grows more deciders', 'الفريق يطلّع مقرّرين أكثر'), why: L('Step size only changes how far it moves each round, never the team.', 'حجم الخطوة يغيّر بعد ما تتحرّك كل جولة بس، مو الفريق.') },
           ],
         });
       },
@@ -882,24 +803,24 @@
   // ===========================================================
   const lesson5 = {
     id: 'draw', icon: '✏️',
-    title: L('5 · Draw a digit', '5 · ارسم رقم'),
-    subtitle: L('The real trained model reads your handwriting, live.', 'النموذج الحقيقي المُدرَّب يقرا خط يدك، مباشر.'),
-    tag: 'src/predict.py',
-    done: L('You ran the full pipeline on your own handwriting — that’s predict.py, in your browser.', 'شغّلت خط المعالجة كله على خط يدك، هذا هو predict.py، في متصفّحك.'),
+    title: L('5 · Draw a number', '5 · ارسم رقم'),
+    subtitle: L('The machine you built reads your own handwriting, live.', 'الآلة اللي بنيتها تقرا خط يدك، مباشر.'),
+    tag: L('your handwriting, live', 'خط يدك، مباشر'),
+    done: L('You watched the machine you built read your very own handwriting.', 'شفت الآلة اللي بنيتها تقرا خط يدك إنت.'),
     steps: [
       (s) => {
-        s.kicker(L('Inference', 'الاستدلال'));
-        s.title(L('Now you try — draw a digit', 'الحين جرّب إنت — ارسم رقم'));
-        s.lede(L('Running a finished model on brand-new input has a name: <b>inference</b>.',
-          'تشغيل النموذج الجاهز على مدخل جديد تمامًا له اسم: <b>الاستدلال</b>.'));
-        s.p(L('This is the moment it all comes together — no new ideas, just the model you now understand, reading your own handwriting. It’s the real, trained <b>98%-accurate</b> classifier you just built, running right in your browser.',
-          'هذي اللحظة اللي يتجمّع فيها كل شي، ما فيه أفكار جديدة، بس النموذج اللي صرت فاهمه يقرا خط يدك. هذا المصنّف الحقيقي المُدرَّب <b>بدقة 98%</b> اللي بنيته للتوّ، شغّال في متصفّحك.'));
-        s.p(L('Draw any digit <b>0–9</b> big in the box, then watch it:',
-          'ارسم أي رقم <b>من 0 لـ 9</b> كبير في المربّع، وبعدين شوفه:'));
+        s.kicker(L('The big moment', 'اللحظة الكبيرة'));
+        s.title(L('Now you try — draw a number', 'الحين جرّب إنت — ارسم رقم'));
+        s.lede(L('This is it — everything you built, reading your <b>own</b> handwriting.',
+          'هذي هي — كل اللي بنيته، يقرا خط <b>يدك</b> إنت.'));
+        s.p(L('No new ideas here. Just the machine you now understand — the same one that practiced its way to <b>~98% right</b> — running right in your browser.',
+          'ما فيه أفكار جديدة. بس الآلة اللي صرت فاهمها، نفس اللي تمرّنت لين صارت <b>صح ~98%</b>، شغّالة في متصفّحك.'));
+        s.p(L('Draw any number <b>0–9</b> big in the box, then watch it:',
+          'ارسم أي رقم <b>من 0 لـ9</b> كبير في المربّع، وبعدين شوفها:'));
         s.list([
-          L('Shrink to 28×28', 'يتقلّص لـ 28×28'),
-          L('Get classified', 'يتصنّف'),
-          L('Show live confidence', 'يعرض ثقته الحيّة'),
+          L('Shrink to a tiny grid', 'تتقلّص لشبكة صغيرة'),
+          L('Read it', 'تقراه'),
+          L('Show how sure it is', 'تعرض قد وش هي متأكّدة'),
         ]);
 
         const pad = h('canvas', { class:'draw-pad', width:280, height:280 });
@@ -933,7 +854,7 @@
           verdict.querySelector('.sub').textContent = lang() === 'ar'
             ? `بثقة ${(res.probs[res.pred]*100).toFixed(1)}%`
             : `${(res.probs[res.pred]*100).toFixed(1)}% confident`;
-          if (!predicted) { predicted = true; s.gate(true); s.setHint(''); App.addXP(15); pad.classList.add('flash'); setTimeout(()=>pad.classList.remove('flash'),400); Effects.sound.correct(); }
+          if (!predicted) { predicted = true; s.gate(true); s.setHint(''); pad.classList.add('flash'); setTimeout(()=>pad.classList.remove('flash'),400); Effects.sound.correct(); s.unlock(L('inference', 'الاستدلال'), L('the fancy word for a finished machine making a guess on something brand-new — like your drawing, just now.', 'الكلمة الفخمة لآلة جاهزة تطلّع تخمين على شي جديد تمامًا، زي رسمتك، قبل شوي.')); }
         }
         function clear(){ ctx.fillStyle='#000'; ctx.fillRect(0,0,280,280); hasInk=false; const z=new Float32Array(784); vecToCanvas(prev,z); bars.update(z); verdict.className='verdict empty'; verdict.querySelector('.big').textContent='?'; verdict.querySelector('.sub').textContent= t(L('cleared — draw again', 'انمسح — ارسم من جديد')); }
 
@@ -947,40 +868,35 @@
           h('div',{class:'draw-col'}, pad, tools),
           h('div',{}, verdict, bars.el)));
         s.gate(false); s.setHint(L('Draw a digit to continue', 'ارسم رقم عشان تكمّل'));
-        s.p(L('Behind the scenes, your stroke is cleaned up the same way every training digit was:',
-          'خلف الكواليس، رسمتك تتنظّف بنفس الطريقة اللي تنظّفت بها كل رقم تدريب:'));
+        s.p(L('Behind the scenes, your scribble gets tidied up the same way every practice number was:',
+          'خلف الكواليس، خربشتك تتنظّف بنفس الطريقة اللي تنظّفت بها كل أرقام التمرين:'));
         s.list([
-          L('Trimmed', 'يتقصّ'),
-          L('Resized to a 20px box', 'يتحجّم لمربّع 20 بكسل'),
-          L('Re-centered', 'يترجّع للنص'),
+          L('Trimmed to the ink', 'تتقصّ على الحبر'),
+          L('Shrunk to a small box', 'تتصغّر لمربّع صغير'),
+          L('Nudged back to the center', 'ترجع للنص'),
         ]);
-        s.p(L('That’s the same recipe used on <b>MNIST</b> — the classic dataset of 70,000 handwritten digits this model trained on.',
-          'هذي نفس الوصفة المستخدمة في <b>MNIST</b>، مجموعة الـ70,000 رقم المكتوبة بخط اليد الشهيرة اللي تدرّب عليها هذا النموذج.'));
+        s.p(L('That’s the exact same tidy-up used on the <b>70,000 handwritten numbers</b> this machine practiced on.',
+          'هذي نفس التنظيفة المستخدمة على الـ<b>70,000 رقم</b> المكتوبة بخط اليد اللي تمرّنت عليها الآلة.'));
         s.note(L('Tip: draw <b>big and centered</b>, like the examples.',
           'نصيحة: ارسم <b>كبير وفي النص</b>، زي الأمثلة.'));
       },
       (s) => {
-        s.kicker(L('Softmax', 'Softmax'));
-        s.title(L('Why show all ten percentages?', 'ليش نعرض النسب العشر كلها؟'));
-        s.lede(L('The last layer outputs 10 raw scores — called <b>logits</b>, just unscaled numbers.',
-          'الطبقة الأخيرة تطلّع 10 درجات خام، اسمها <b>لوجيت</b>، مجرّد أرقام غير مقيسة.'));
-        s.p(L('<b>Softmax</b> turns them into percentages that add up to 100% — like turning ten raised hands into a vote share. Same winner, but now you can read how <em>sure</em> it is.',
-          'تحوّلها <b>softmax</b> لنسب مجموعها 100%، زي ما تحوّل عشر أيادي مرفوعة لحصص تصويت. نفس الفائز، بس الحين تقدر تقرا مدى <em>ثقته</em>.'));
-        s.add(h('div',{class:'code', dir:'ltr', html:
-          '<span class="c-com"># predict.py — see how confident, not just the pick</span>\n'+
-          'logits = model(x)\n'+
-          'probs  = F.<span class="c-fn">softmax</span>(logits, dim=<span class="c-num">1</span>)   <span class="c-com"># 10 scores → 10 percentages</span>\n'+
-          'predicted = probs.<span class="c-fn">argmax</span>()        <span class="c-com"># the most likely digit</span>'}));
+        s.kicker(L('How sure?', 'قد وش متأكّدة؟'));
+        s.title(L('Why show all ten, not just the winner?', 'ليش نعرض العشرة كلهم، مو الفائز بس؟'));
+        s.lede(L('The machine doesn’t just blurt one number. It gives every digit a <b>score</b>, shown as bars.',
+          'الآلة ما ترمي رقم واحد وخلاص. تعطي كل رقم <b>درجة</b>، وتعرضها كأشرطة.'));
+        s.p(L('Same winner either way — but now you can read how <em>sure</em> it is. “7 at 99%” says a lot more than just “7.”',
+          'نفس الفائز، بس الحين تقدر تقرا قد وش هي <em>متأكّدة</em>. «7 بنسبة 99%» تقول أكثر بكثير من «7» لحالها.'));
         s.quiz({
-          question: L('Why does predict.py report softmax probabilities instead of just the winning digit?', 'ليش predict.py يطلّع احتمالات softmax بدل الرقم الفائز بس؟'),
-          xp: 12,
+          question: L('Why show a bar for all ten numbers, instead of just the winner?', 'ليش نعرض شريط لكل الأرقام العشرة، بدل الفائز بس؟'),
           options: [
-            { t: L('So you can see how confident the model is', 'عشان تشوف مدى ثقة النموذج'), ok: true, why: L('Right — “7 at 99%” tells you far more than just “7”. Confidence reveals when the model is unsure.', 'صح، «7 بنسبة 99%» يقول لك أكثر بكثير من «7» لحالها. الثقة تكشف متى النموذج مو متأكّد.') },
-            { t: L('Because softmax is required to pick the max', 'لأن softmax ضرورية لاختيار الأكبر'), why: L('argmax of the raw logits already picks the winner — softmax is for readable confidence.', 'الـ argmax تختار الفائز من اللوجيت الخام أصلًا، أما softmax فلثقة مقروءة.') },
-            { t: L('To make training faster', 'عشان التدريب يصير أسرع'), why: L('This is inference (prediction), not training.', 'هذا استدلال (تنبّؤ)، مو تدريب.') },
-            { t: L('To turn the image back into pixels', 'عشان ترجّع الصورة لبكسلات'), why: L('Softmax outputs class probabilities, not pixels.', 'الـ softmax تطلّع احتمالات الفئات، مو بكسلات.') },
+            { t: L('So you can see how sure it is — and when it’s torn', 'عشان تشوف قد وش هي متأكّدة، ومتى تكون محتارة'), ok: true, why: L('Right — one tall bar means confident; two similar bars mean it’s torn. That’s honesty you’d miss with just the answer.', 'صح، شريط واحد طويل معناه واثقة، وشريطين متقاربين معناه محتارة. هذي صراحة كنت بتفوّتها لو شفت الإجابة بس.') },
+            { t: L('To make it run faster', 'عشان تشتغل أسرع'), why: L('Showing the bars doesn’t change the speed — it changes what you can see.', 'عرض الأشرطة ما يغيّر السرعة، يغيّر اللي تقدر تشوفه.') },
+            { t: L('To turn the answer back into a picture', 'عشان ترجّع الإجابة صورة'), why: L('The bars are just how-sure scores, not a picture.', 'الأشرطة مجرّد درجات تأكّد، مو صورة.') },
           ],
         });
+        s.note(L('Two close bars are the machine telling you “I’m not sure” — far more useful than a confident wrong guess.',
+          'شريطين متقاربين معناهم الآلة تقول لك «مو متأكّدة»، أنفع بكثير من تخمين غلط بثقة.'));
       },
     ],
   };
@@ -991,53 +907,44 @@
   const lesson6 = {
     id: 'recap', icon: '🏁',
     title: L('6 · You built it', '6 · إنت بنيته'),
-    subtitle: L('The whole pipeline, and the real code behind it.', 'خط المعالجة كله، والكود الحقيقي اللي وراه.'),
-    tag: L('the whole arc', 'الرحلة كاملة'),
+    subtitle: L('The whole journey, in plain words.', 'الرحلة كلها، بكلام بسيط.'),
+    tag: L('the whole journey', 'الرحلة كاملة'),
     done: '',
     steps: [
       (s) => {
-        s.kicker(L('The pipeline', 'خط المعالجة'));
-        s.title(L('Three small scripts, one big idea', 'ثلاث سكربتات صغيرة، فكرة واحدة كبيرة'));
-        s.lede(L('Everything you just played with is real code — it boils down to three tiny, readable steps:',
-          'كل اللي لعبت فيه للتوّ كود حقيقي، ويتلخّص في ثلاث خطوات صغيرة وسهلة القراءة:'));
+        s.kicker(L('The whole journey', 'الرحلة كاملة'));
+        s.title(L('Everything, in three moves', 'كل شي، في ثلاث حركات'));
+        s.lede(L('Look back at what you just pulled off. The whole thing boils down to three simple moves:',
+          'ارجع بصرك للي سويته. القصة كلها تتلخّص في ثلاث حركات بسيطة:'));
         s.widget(h('div',{class:'recap-grid'},
-          h('div',{class:'recap-step'}, h('div',{class:'n'},'1'), h('div',{}, h('h4',{dir:'ltr'},'convert.py — '+t(L('data','البيانات'))), h('p',{html: t(L('A 28×28 image → <code>flatten()</code> → <code>÷ 255</code> → 784 numbers in [0,1].', 'صورة 28×28 ← <code>flatten()</code> ← <code>÷ 255</code> ← 784 رقم في [0،1].'))}))),
-          h('div',{class:'recap-step'}, h('div',{class:'n'},'2'), h('div',{}, h('h4',{dir:'ltr'},'train.py — '+t(L('learning','التعلّم'))), h('p',{html: t(L('A <code>784→256→128→10</code> network (an <b>MLP</b>), trained with <b>Adam</b> to nudge 235k weights until the error is tiny.', 'شبكة <code>784→256→128→10</code> (اسمها <b>MLP</b>)، تدرّبت بـ<b>Adam</b> عشان تدفع 235 ألف وزن لين ما الخطأ يصير ضئيل.'))}))),
-          h('div',{class:'recap-step'}, h('div',{class:'n'},'3'), h('div',{}, h('h4',{dir:'ltr'},'predict.py — '+t(L('inference','الاستدلال'))), h('p',{html: t(L('Load the weights, run one forward pass, <code>softmax</code> → the answer with confidence.', 'حمّل الأوزان، شغّل تمريرة أمامية واحدة، <code>softmax</code> ← الإجابة مع الثقة.'))}))),
+          h('div',{class:'recap-step'}, h('div',{class:'n'},'1'), h('div',{}, h('h4',{}, t(L('Turn it into numbers','حوّله لأرقام'))), h('p',{html: t(L('A picture becomes a long row of brightness numbers.','الصورة تصير صف طويل من أرقام السطوع.'))}))),
+          h('div',{class:'recap-step'}, h('div',{class:'n'},'2'), h('div',{}, h('h4',{}, t(L('Practice until it’s right','تمرّن لين يصير صح'))), h('p',{html: t(L('A team of tiny deciders nudges its dials, less-wrong each round.','فريق من المقرّرين الصغار يعدّل مقابضه، غلط أقل كل جولة.'))}))),
+          h('div',{class:'recap-step'}, h('div',{class:'n'},'3'), h('div',{}, h('h4',{}, t(L('Read something new','اقرا شي جديد'))), h('p',{html: t(L('Hand it a fresh number, it reads it — with how-sure scores.','عطها رقم جديد، تقراه، مع درجات قد وش متأكّدة.'))}))),
         ));
-        s.add(h('div',{class:'code-cap'}, t(L('# train.py — the entire model, in five lines', '# train.py — النموذج كله، في خمس أسطر'))));
-        s.add(h('div',{class:'code', dir:'ltr', html:
-          '<span class="c-key">class</span> <span class="c-fn">DigitMLP</span>(nn.Module):\n'+
-          '    <span class="c-key">def</span> <span class="c-fn">__init__</span>(<span class="c-self">self</span>):\n'+
-          '        <span class="c-self">self</span>.fc1 = nn.<span class="c-fn">Linear</span>(<span class="c-num">784</span>, <span class="c-num">256</span>)\n'+
-          '        <span class="c-self">self</span>.fc2 = nn.<span class="c-fn">Linear</span>(<span class="c-num">256</span>, <span class="c-num">128</span>)\n'+
-          '        <span class="c-self">self</span>.fc3 = nn.<span class="c-fn">Linear</span>(<span class="c-num">128</span>, <span class="c-num">10</span>)\n'+
-          '    <span class="c-key">def</span> <span class="c-fn">forward</span>(<span class="c-self">self</span>, x):\n'+
-          '        x = <span class="c-self">self</span>.<span class="c-fn">relu</span>(<span class="c-self">self</span>.<span class="c-fn">fc1</span>(x))\n'+
-          '        x = <span class="c-self">self</span>.<span class="c-fn">relu</span>(<span class="c-self">self</span>.<span class="c-fn">fc2</span>(x))\n'+
-          '        <span class="c-key">return</span> <span class="c-self">self</span>.<span class="c-fn">fc3</span>(x)   <span class="c-com"># raw logits</span>'}));
+        s.note(L('That’s the same loop behind almost every AI — from reading numbers to recognizing faces. You truly get it now.',
+          'هذي نفس الحلقة وراء أغلب الذكاء الاصطناعي، من قراءة الأرقام لتمييز الوجوه. وإنت فاهمها صح الحين.'));
       },
       (s) => {
         s.kicker(L('The big picture', 'الصورة الكبرى'));
-        s.title(L('Why this is the “hello world” of ML', 'ليش هذا «hello world» حق تعلّم الآلة'));
-        s.lede(L('One last question to seal it in.', 'سؤال أخير عشان يرسّخ كل هذا.'));
+        s.title(L('You just learned how AI learns', 'تو ما تعلّمت كيف الذكاء الاصطناعي يتعلّم'));
+        s.lede(L('One last question to lock it all in.', 'سؤال أخير عشان يثبّت كل شي.'));
         s.quiz({
-          question: L('You ran predict (garbage) → train → predict (correct). Why is that loop the “hello world” of machine learning?', 'شغّلت predict (نتيجة عشوائية) ← train ← predict (نتيجة صح). ليش هذي الحلقة «hello world» حق تعلّم الآلة؟'),
-          xp: 20,
+          question: L('You watched it go: clueless guess → lots of practice → reads your handwriting. Why does that one loop matter so much?', 'شفتها تمشي: تخمين تايه ← تمرين كثير ← تقرا خط يدك. ليش الحلقة الوحدة هذي مهمة لهالدرجة؟'),
+          unlock: { term: L('deep learning', 'التعلّم العميق'), def: L('stacking lots of decider-rows <b>deep</b> and practicing them — the same loop you just ran, behind most modern AI.', 'تكديس صفوف كثيرة من المقرّرين <b>بعمق</b> وتمرينها، نفس الحلقة اللي شغّلتها، وراء أغلب الذكاء الاصطناعي الحديث.') },
           options: [
-            { t: L('It’s the smallest complete supervised-learning loop', 'هذي أصغر حلقة كاملة للتعلّم المُوجَّه'), ok: true, why: L('Exactly — this is <b>supervised learning</b>: learning from labeled examples (every training digit came with its answer). Data → model → mistake score → improve → predict is the core of nearly all deep learning — like the basic kitchen rhythm (prep, cook, taste, adjust) every fancier recipe builds on. Master this loop and the rest is variation.', 'بالضبط، هذا <b>التعلّم المُوجَّه</b>: التعلّم من أمثلة موسومة (كل رقم تدريب جاء ومعاه إجابته). بيانات ← نموذج ← درجة خطأ ← تحسين ← تنبّؤ هي جوهر معظم التعلّم العميق، زي إيقاع المطبخ الأساسي (تحضير، طبخ، تذوّق، تعديل) اللي تتبنى عليه أي وصفة أعقد. اتقن هذي الحلقة وأي شي ثاني تنويعات.') },
-            { t: L('Because MNIST is the only dataset that works', 'لأن MNIST هي مجموعة البيانات الوحيدة اللي تشتغل'), why: L('MNIST is just the classic starter — the same loop trains on anything.', 'MNIST مجرّد بداية كلاسيكية، ونفس الحلقة تتدرّب على أي شي.') },
-            { t: L('Because it needs a GPU', 'لأنها محتاجة GPU'), why: L('It trains in under 2 minutes on a CPU — no GPU required.', 'تتدرّب في أقل من دقيقتين على المعالج، من غير ما تحتاج GPU.') },
-            { t: L('Because it uses convolutions', 'لأنها تستخدم الالتفافات'), why: L('This model is a plain MLP — no convolutions at all. That’s a later lesson.', 'هذا النموذج مجرّد MLP، من غير أي التفافات. وهذا درس جاي.') },
+            { t: L('It’s the same loop behind almost all AI — just point it at new examples', 'هي نفس الحلقة وراء أغلب الذكاء الاصطناعي، بس وجّهها لأمثلة جديدة'), ok: true, why: L('Exactly. Swap the examples — faces, voices, spam — and the same “guess, check, fix” loop learns it. Master this, and the rest is variations.', 'بالضبط. بدّل الأمثلة، وجوه أو أصوات أو إزعاج، ونفس حلقة «خمّن، تأكّد، عدّل» تتعلّمها. اتقن هذي، والباقي تنويعات.') },
+            { t: L('Because it only ever works on numbers', 'لأنها تشتغل على الأرقام بس'), why: L('Everything becomes numbers first — pictures, words, sound. The loop isn’t limited to digits.', 'كل شي يصير أرقام أول، صور وكلمات وصوت. الحلقة مو محصورة بالأرقام.') },
+            { t: L('Because it needs a huge computer', 'لأنها تحتاج كمبيوتر ضخم'), why: L('This one practiced in under two minutes on an ordinary laptop. No supercomputer needed.', 'هذي تمرّنت في أقل من دقيقتين على لابتوب عادي. ما تحتاج كمبيوتر خارق.') },
+            { t: L('Because it can only read handwriting', 'لأنها تقرا خط اليد بس'), why: L('Handwriting was just the example. The same loop powers far bigger things.', 'خط اليد كان مجرّد مثال. نفس الحلقة تشغّل أشياء أكبر بكثير.') },
           ],
         });
-        s.note(L('🎓 From raw pixels to reading your handwriting — you now understand the entire arc. Finish to claim your badge.',
-          '🎓 من البكسلات الخام لقراءة خط يدك، إنت الحين فاهم الرحلة كلها. خلّص الدرس عشان تاخذ وسامك.'));
+        s.note(L('🎓 From a grid of dots to reading your own handwriting — you get the whole arc now. Finish to claim your badge.',
+          '🎓 من شبكة نقاط لقراءة خط يدك، إنت فاهم الرحلة كلها الحين. خلّص عشان تاخذ وسامك.'));
       },
     ],
   };
 
   [lesson0, lesson1, lesson2, lesson3, lesson4, lesson5, lesson6].forEach(l => l.course = 'ml-basics');
-  App.registerCourses([{ id: 'ml-basics', n: 1, title: L('Teach a machine to see', 'علّم آلة تشوف'), sub: L('From pixels to a real digit-reader.', 'من البكسلات لقارئ أرقام حقيقي.') }]);
+  App.registerCourses([{ id: 'ml-basics', n: 1, title: L('Teach a machine to see', 'علّم آلة تشوف'), sub: L('From a fuzzy picture to reading a number you draw.', 'من صورة ضبابية لقراءة رقم ترسمه إنت.') }]);
   App.registerLessons([lesson0, lesson1, lesson2, lesson3, lesson4, lesson5, lesson6]);
 })();
