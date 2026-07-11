@@ -17,7 +17,16 @@ window.App = (function () {
   // ---------- i18n ----------
   // A localizable value is either a plain string (same in both languages) or
   // an object { en, ar }. t() resolves it for the active language.
-  const L = (en, ar) => ({ en, ar });
+  function contentId(en, ar) {
+    const input = en + '\u0000' + ar;
+    let hash = 0x811c9dc5;
+    for (let i = 0; i < input.length; i++) { hash ^= input.charCodeAt(i); hash = Math.imul(hash, 0x01000193); }
+    return 'copy_' + (hash >>> 0).toString(16).padStart(8, '0');
+  }
+  const L = (en, ar) => {
+    const edited = (window.CONTENT_OVERRIDES || {})[contentId(en, ar)];
+    return edited ? { en: edited.en, ar: edited.ar } : { en, ar };
+  };
   function t(v) {
     if (v && typeof v === 'object' && !(v instanceof Node) && ('en' in v || 'ar' in v)) {
       return v[state.lang] != null ? v[state.lang] : (v.en != null ? v.en : v.ar);
@@ -53,11 +62,20 @@ window.App = (function () {
     const doc = document.documentElement;
     doc.lang = state.lang;
     doc.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
-    document.title = state.lang === 'ar'
-      ? 'أهلًا بعالم تعلّم الآلة، تعلّم بالتجربة'
-      : 'The Hello World of ML — Learn by Doing';
+    document.title = t(L('The Hello World of ML — Learn by Doing', 'أهلًا بعالم تعلّم الآلة، تعلّم بالتجربة'));
+    const description = document.querySelector('meta[name="description"]');
+    if (description) description.content = t(L('Learn how AI really works by playing — no code, no math, no jargon.', 'تعلّم كيف يشتغل الذكاء الاصطناعي باللعب، بدون برمجة ولا رياضيات ولا مصطلحات.'));
+    const brand = document.getElementById('brand');
+    if (brand) brand.setAttribute('aria-label', t(L('Home', 'الرئيسية')));
+    const brandCopy = [
+      ['brand-hello', L('hello', 'hello')], ['brand-world', L('world', 'world')], ['brand-suffix', L('.ml', '.ml')],
+      ['brand-by', L('by', 'من')], ['brand-author', L('Dahab', 'Dahab')],
+    ];
+    brandCopy.forEach(([id, copy]) => { const element = document.getElementById(id); if (element) element.textContent = t(copy); });
+    const words = document.getElementById('stat-words');
+    if (words) { const label = t(L("AI words you've collected", 'كلمات الذكاء الاصطناعي اللي جمعتها')); words.title = label; words.setAttribute('aria-label', label); }
     const tgl = document.getElementById('lang-toggle');
-    if (tgl) { tgl.textContent = state.lang === 'ar' ? 'EN' : 'عربي'; tgl.setAttribute('aria-label', state.lang === 'ar' ? 'Switch to English' : 'التبديل إلى العربية'); }
+    if (tgl) { tgl.textContent = t(L('عربي', 'EN')); tgl.setAttribute('aria-label', t(L('Switch to Arabic', 'التبديل إلى الإنجليزية'))); }
   }
   function setLang(lang) {
     if (lang === state.lang) return;
@@ -186,7 +204,7 @@ window.App = (function () {
         const res = NN.forward(vec);
         const pct = Math.round(res.probs[res.pred] * 100);
         big.textContent = res.pred;
-        sure.textContent = state.lang === 'ar' ? `متأكد ٪${pct}` : `${pct}% sure`;
+        sure.textContent = t(L('{percent}% sure', 'متأكد ٪{percent}')).replace('{percent}', pct);
         stage.classList.remove('flash'); void stage.offsetWidth; stage.classList.add('flash');
         k++;
       };
@@ -260,7 +278,7 @@ window.App = (function () {
     root.appendChild(hero);
     root.appendChild(buildCourses());
     if (state.words.length) root.appendChild(buildWordShelf());
-    root.appendChild(h('div', { class: 'credit' }, h('span', {}, t(L('Made by ', 'من صُنع ')), h('b', {}, 'Dahab'))));
+    root.appendChild(h('div', { class: 'credit' }, h('span', {}, t(L('Made by ', 'من صُنع ')), h('b', {}, t(L('Dahab', 'Dahab'))))));
     mount(root);
     updateCourseBar();
   }
@@ -385,10 +403,12 @@ window.App = (function () {
   }
 
   // ---------- lesson completion ----------
-  function finishLesson(les, quiet) {
+  function finishLesson(les, quiet, preview) {
     const firstTime = !state.completed.includes(les.id);
-    if (firstTime) { state.completed.push(les.id); }
-    save();
+    if (!preview) {
+      if (firstTime) { state.completed.push(les.id); }
+      save();
+    }
 
     const idx = LESSONS.findIndex(l => l.id === les.id);
     const isLast = idx === LESSONS.length - 1;
@@ -405,13 +425,13 @@ window.App = (function () {
           'أنت كذا خلّصت المسار الكامل للتعلّم المُوجَّه، من البكسلات الخام إلى شبكة تقرأ خطّ اليد. هذه هي الحلقة الأساسية كاملةً للتعلّم العميق.')
       : (les.done && t(les.done)) || L('Nice work. Another piece of the machine, understood.', 'أحسنت! فهمت جزء جديد من الآلة.'))));
     if (state.words.length) root.appendChild(h('div', { class: 'word-tally' },
-      '🎖️ ' + (state.lang === 'ar' ? state.words.length + ' كلمة ذكاء اصطناعي في جيبك' : state.words.length + ' AI words in your pocket')));
+      '🎖️ ' + t(L('{count} AI words in your pocket', '{count} كلمة ذكاء اصطناعي في جيبك')).replace('{count}', state.words.length)));
 
     const row = h('div', { class: 'btn-row', style: { justifyContent: 'center', marginTop: '8px' } });
     if (!isLast) row.appendChild(h('button', { class: 'btn btn-primary btn-large', onclick: () => openLesson(idx + 1) }, t(L('Next lesson →', 'الدرس التالي ←'))));
     row.appendChild(h('button', { class: 'btn' + (isLast ? ' btn-large' : ''), onclick: () => renderHome() }, t(L('Back to path', 'العودة إلى المسار'))));
     root.appendChild(row);
-    if (allDone && isLast) root.appendChild(h('div', { class: 'credit' }, h('span', {}, t(L('A learning experience by ', 'تجربة تعليمية بقلم ')), h('b', {}, 'Dahab'))));
+    if (allDone && isLast) root.appendChild(h('div', { class: 'credit' }, h('span', {}, t(L('A learning experience by ', 'تجربة تعليمية بقلم ')), h('b', {}, t(L('Dahab', 'Dahab'))))));
     mount(root);
 
     updateCourseBar();
@@ -429,7 +449,13 @@ window.App = (function () {
     if (tgl) tgl.addEventListener('click', () => setLang(state.lang === 'ar' ? 'en' : 'ar'));
     const wpill = document.getElementById('stat-words');
     if (wpill) wpill.addEventListener('click', () => { save(); renderHome(); setTimeout(() => { const sh = document.querySelector('.word-shelf'); if (sh) sh.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 80); });
-    renderHome();
+    const params = new URLSearchParams(window.location.search);
+    const previewLesson = params.get('lesson');
+    const previewComplete = params.get('complete');
+    const previewIndex = LESSONS.findIndex((lesson) => lesson.id === (previewLesson || previewComplete));
+    if (previewIndex >= 0 && previewComplete) finishLesson(LESSONS[previewIndex], true, true);
+    else if (previewIndex >= 0) openLesson(previewIndex, Math.max(0, Number(params.get('step')) || 0));
+    else renderHome();
   }
 
   return { start, registerLessons, registerCourses, openLesson, h, t, L, setLang, toast, renderHome, state, get lang() { return state.lang; }, get LESSONS() { return LESSONS; } };

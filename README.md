@@ -77,6 +77,26 @@ npm start                 # serves on http://0.0.0.0:8420
 PORT=9000 npm start       # custom port
 ```
 
+## Protected copy editor
+
+The server includes a private editor for every English/Arabic lesson block. It supports draft saves, an authenticated preview, one-click publishing, and automatic backups of previous published versions.
+
+Every entry shows its course, lesson, step, and page title. Use **Open page** to jump straight to that exact draft-preview screen; page filters make it easy to focus on one course.
+
+```bash
+npm start
+# Copy the private editor URL printed in the terminal.
+```
+
+Keep that URL private. Its random token is created once in `data/content-editor/token`; for production, set `CONTENT_EDITOR_TOKEN` to a long secret and persist `data/content-editor/` (or point `CONTENT_DIR` at persistent storage).
+
+Published copy is stored outside the public directory. Visitors can read the published copy through the app, but only a browser that opened the private URL can save drafts, preview them, or publish.
+
+```bash
+npm run content:check
+npm run content:pages
+```
+
 ### Rebuild the model from scratch (optional)
 
 ```bash

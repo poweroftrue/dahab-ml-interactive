@@ -28,11 +28,7 @@ window.RAG = (function () {
       .sort((a, b) => b.score - a.score);
     return k ? out.slice(0, k) : out;
   }
-  // a grounded answer: lead-in + the retrieved note text (honest — it quotes, doesn't invent)
-  function answer(card, lang) {
-    return (lang === 'ar' ? 'تقول ملاحظاتك: ' : 'Your notes say: ') + (lang === 'ar' ? card.ar : card.en);
-  }
   const WEAK = 0.25; // below this, retrieval found nothing relevant
 
-  return { cosine, retrieve, keywordScore, keywordRank, answer, WEAK, cards, queries, topics, ready: !!window.EMBED_DATA };
+  return { cosine, retrieve, keywordScore, keywordRank, WEAK, cards, queries, topics, ready: !!window.EMBED_DATA };
 })();

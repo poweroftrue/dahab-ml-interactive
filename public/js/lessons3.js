@@ -9,6 +9,9 @@
   const h = App.h, t = App.t, L = App.L;
   const lang = () => App.lang;
   const RAG = window.RAG;
+  function groundedAnswer(card, copy) {
+    return t(copy).replace('{note}', txt(card));
+  }
 
   const PAL = { pets: '#f78166', food: '#e3b341', drink: '#6cb6ff', plants: '#56d364', health: '#db61a2', sleep: '#a371f7', money: '#3fb950', study: '#ff7b72', tech: '#79c0ff', weather: '#d29922', home: '#ec8e2c', sport: '#2ea043', art: '#bc8cff', history: '#8b949e' };
   const txt = (c) => lang() === 'ar' ? c.ar : c.en;
@@ -309,7 +312,7 @@
           const top = RAG.retrieve(q.vec, 1)[0];
           ansHost.innerHTML = '';
           ansHost.appendChild(h('div', { class: 'rag-answer' },
-            h('div', { class: 'rag-a-txt', dir: 'auto' }, RAG.answer(top.card, lang())),
+            h('div', { class: 'rag-a-txt', dir: 'auto' }, groundedAnswer(top.card, L('Your notes say: {note}', 'تقول ملاحظاتك: {note}'))),
             h('div', { class: 'rag-src' }, '📄 ' + t(L('from your notes', 'من ملاحظاتك')) + ' · ' + Math.round(top.sim * 100) + '%')));
           s.gate(true);
         });
@@ -404,7 +407,7 @@
           ansHost.innerHTML = '';
           const weak = top.sim < RAG.WEAK;
           ansHost.appendChild(h('div', { class: 'rag-answer' + (weak ? ' warn' : '') },
-            h('div', { class: 'rag-a-txt', dir: 'auto' }, weak ? t(L('⚠️ No relevant note — I shouldn’t answer this.', '⚠️ ما فيه ملاحظة لها علاقة — المفروض ما أجاوب على هذا.')) : RAG.answer(top.card, lang())),
+            h('div', { class: 'rag-a-txt', dir: 'auto' }, weak ? t(L('⚠️ No relevant note — I shouldn’t answer this.', '⚠️ ما فيه ملاحظة لها علاقة — المفروض ما أجاوب على هذا.')) : groundedAnswer(top.card, L('Your notes say: {note}', 'تقول ملاحظاتك: {note}'))),
             weak ? '' : h('div', { class: 'rag-src' }, '📄 ' + t(L('from your notes', 'من ملاحظاتك')) + ' · ' + Math.round(top.sim * 100) + '%')));
           s.gate(true);
         });

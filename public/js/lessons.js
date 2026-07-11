@@ -466,7 +466,7 @@
         }
         const lab = h('div', { class: 'neuron-lab' });
         const box1 = h('div', { class: 'neuron-viz' }, h('div',{style:{fontSize:'12px',color:'var(--cyan)',fontWeight:'600',marginBottom:'6px'}}, t(L('CLUES × DIALS', 'الإشارات × المقابض'))));
-        const inWord = lang() === 'ar' ? 'إشارة' : 'clue', wWord = lang() === 'ar' ? 'مقبض' : 'dial';
+        const inWord = t(L('clue', 'إشارة')), wWord = t(L('dial', 'مقبض'));
         for (let i = 0; i < 3; i++) {
           box1.appendChild(slider(`${inWord} ${i+1}`, inputs[i], 0, 1, v => inputs[i] = v, 'var(--cyan)'));
           box1.appendChild(slider(`${wWord} ${i+1}`, weights[i], -1, 1, v => weights[i] = v, 'var(--violet)'));
@@ -576,9 +576,9 @@
           viz.animateForward(1300, () => {
             busy = false;
             const conf = (res.probs[res.pred]*100).toFixed(1);
-            verdict.innerHTML = lang() === 'ar'
-              ? `التوقّع: <span style="color:var(--mint)">${res.pred}</span> &nbsp;·&nbsp; <span style="color:var(--txt-dim);font-weight:600">بثقة ${conf}%</span>`
-              : `prediction: <span style="color:var(--mint)">${res.pred}</span> &nbsp;·&nbsp; <span style="color:var(--txt-dim);font-weight:600">${conf}% sure</span>`;
+            verdict.innerHTML = t(L('prediction: <span style="color:var(--mint)">{digit}</span> &nbsp;·&nbsp; <span style="color:var(--txt-dim);font-weight:600">{percent}% sure</span>',
+              'التوقّع: <span style="color:var(--mint)">{digit}</span> &nbsp;·&nbsp; <span style="color:var(--txt-dim);font-weight:600">بثقة {percent}%</span>'))
+              .replace('{digit}', res.pred).replace('{percent}', conf);
             Effects.sound.correct();
           });
         }
@@ -656,9 +656,9 @@
         const res = NN.forwardRandom(input, 12345);
         const bars = probBars();
         const cv = h('canvas', { width:28, height:28 });
-        const sub = lang() === 'ar'
-          ? `تخمّن «${res.pred}» بنسبة ${(res.probs[res.pred]*100).toFixed(0)}% بس — يعني مجرّد رمية عملة`
-          : `guessing “${res.pred}” at just ${(res.probs[res.pred]*100).toFixed(0)}% — basically a coin toss`;
+        const sub = t(L('guessing “{digit}” at just {percent}% — basically a coin toss',
+          'تخمّن «{digit}» بنسبة {percent}% بس، يعني مجرّد رمية عملة'))
+          .replace('{digit}', res.pred).replace('{percent}', (res.probs[res.pred]*100).toFixed(0));
         s.widget(h('div', { class:'draw-lab' },
           h('div',{class:'draw-col'}, h('div',{class:'mini-prev'}, (()=>{cv.style.cssText='width:120px;height:120px;image-rendering:pixelated;border-radius:12px;border:1px solid var(--line)';return cv;})(), h('span',{}, t(L('the number we gave it: a “7”', 'الرقم اللي عطيناها: «7»'))))),
           h('div',{}, h('div',{class:'verdict empty'}, h('div',{class:'big'}, String(res.pred)), h('div',{class:'sub'}, sub)), bars.el)));
@@ -733,9 +733,9 @@
           const res = NN.forward(input);
           predBox.style.opacity = '1';
           verdict.className = 'verdict'; verdict.querySelector('.big').textContent = res.pred;
-          verdict.querySelector('.sub').textContent = lang() === 'ar'
-            ? `الحين متأكّد ${(res.probs[res.pred]*100).toFixed(1)}% إنه ${res.pred} — وهو صح`
-            : `now ${(res.probs[res.pred]*100).toFixed(1)}% sure it’s a ${res.pred} — and it’s right`;
+          verdict.querySelector('.sub').textContent = t(L('now {percent}% sure it’s a {digit} — and it’s right',
+            'الحين متأكّد {percent}% إنه {digit}، وهو صح'))
+            .replace('{percent}', (res.probs[res.pred]*100).toFixed(1)).replace('{digit}', res.pred);
           bars.update(res.probs);
           btn.textContent = t(L('✓ done · 98% right', '✓ خلصت · 98% صح')); btn.classList.add('win');
           Effects.confetti(120); Effects.sound.win();
@@ -851,9 +851,8 @@
           bars.update(res.probs);
           verdict.className = 'verdict';
           verdict.querySelector('.big').textContent = res.pred;
-          verdict.querySelector('.sub').textContent = lang() === 'ar'
-            ? `بثقة ${(res.probs[res.pred]*100).toFixed(1)}%`
-            : `${(res.probs[res.pred]*100).toFixed(1)}% confident`;
+          verdict.querySelector('.sub').textContent = t(L('{percent}% confident', 'بثقة {percent}%'))
+            .replace('{percent}', (res.probs[res.pred]*100).toFixed(1));
           if (!predicted) { predicted = true; s.gate(true); s.setHint(''); pad.classList.add('flash'); setTimeout(()=>pad.classList.remove('flash'),400); Effects.sound.correct(); s.unlock(L('inference', 'الاستدلال'), L('the fancy word for a finished machine making a guess on something brand-new — like your drawing, just now.', 'الكلمة الفخمة لآلة جاهزة تطلّع تخمين على شي جديد تمامًا، زي رسمتك، قبل شوي.')); }
         }
         function clear(){ ctx.fillStyle='#000'; ctx.fillRect(0,0,280,280); hasInk=false; const z=new Float32Array(784); vecToCanvas(prev,z); bars.update(z); verdict.className='verdict empty'; verdict.querySelector('.big').textContent='?'; verdict.querySelector('.sub').textContent= t(L('cleared — draw again', 'انمسح — ارسم من جديد')); }

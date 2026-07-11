@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Course copy editor</title>
+  <link rel="stylesheet" href="/copy/assets/editor.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <span class="eyebrow">DAHAB · CONTENT</span>
+      <h1>Course copy editor</h1>
+    </div>
+    <div class="actions">
+      <span id="save-state" class="state">Loading…</span>
+      <button id="save" class="button">Save draft</button>
+      <button id="preview" class="button">Preview draft</button>
+      <button id="publish" class="button primary">Publish changes</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div>
+        <h2>Edit every English and Arabic copy block.</h2>
+        <p>Save anytime. Learners see nothing until you publish.</p>
+      </div>
+      <div class="meta" id="meta"></div>
+    </section>
+
+    <section class="toolbar">
+      <label class="search"><span>Search</span><input id="search" type="search" placeholder="Words, Arabic, or file…"></label>
+      <label><span>Show</span><select id="filter"><option value="all">All copy</option><option value="changed">Changed only</option></select></label>
+      <label><span>Page</span><select id="page-filter"><option value="all">Every page</option><option value="home">Home & shared UI</option><option value="1">Course 1</option><option value="2">Course 2</option><option value="3">Course 3</option></select></label>
+      <button id="reset-all" class="button danger">Discard unpublished edits</button>
+    </section>
+
+    <div id="summary" class="summary"></div>
+    <div id="entries" class="entries" aria-live="polite"></div>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+  <dialog id="confirm-dialog">
+    <form method="dialog">
+      <h2 id="confirm-title">Publish?</h2>
+      <p id="confirm-copy"></p>
+      <div class="dialog-actions">
+        <button value="cancel" class="button">Cancel</button>
+        <button value="confirm" class="button primary">Confirm</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="/copy/assets/editor.js"></script>
+</body>
+</html>

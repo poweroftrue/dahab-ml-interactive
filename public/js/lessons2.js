@@ -13,7 +13,6 @@
   // ---- shared bits ---------------------------------------------------------
   // hero prompts per language (chosen to align with the corpus so it feels alive)
   const SEED = () => t(L('the cat sat on the', 'القطة قعدت على'));
-  const LOVE = () => t(L('i love to', 'أنا أحب'));
 
   function distFor(prompt, temp) {
     return LM.dist(['<s>', '<s>', ...LM.tokenize(prompt)], lang(), temp);
@@ -258,10 +257,13 @@
           'عشان تتعلّم الكلمة اللي بعدها، تقرا كومة نصوص و<b>تعدّ</b> وش اللي جا بعد وش فعلًا.'));
         s.p(L('Press <b>read</b> and watch it count what comes after “<span dir="ltr">on the</span>”.',
           'دوس <b>اقرأ</b> وشوفه وهو يعدّ اللي يجي بعد «على».'));
-        const corpus = lang() === 'ar'
-          ? ['القطة قعدت على الحصيرة', 'الكلب قعد على الحصيرة', 'قطة قعدت على السجادة', 'القطة نامت على الحصيرة']
-          : ['the cat sat on the mat', 'the dog sat on the mat', 'a cat sat on the rug', 'the cat slept on the mat'];
-        const ctx = lang() === 'ar' ? 'على' : 'on the';
+        const corpus = [
+          t(L('the cat sat on the mat', 'القطة قعدت على الحصيرة')),
+          t(L('the dog sat on the mat', 'الكلب قعد على الحصيرة')),
+          t(L('a cat sat on the rug', 'قطة قعدت على السجادة')),
+          t(L('the cat slept on the mat', 'القطة نامت على الحصيرة')),
+        ];
+        const ctx = t(L('on the', 'على'));
         const lines = h('div', { class: 'read-lines' });
         const counts = {};
         const tally = h('div');
@@ -378,9 +380,12 @@
         s.title(L('Press write. Watch it think.', 'دوس اكتب. وشوفه وهو يفكّر.'));
         s.lede(L('Pick a start, hit <b>write</b>, and watch your model generate word by word — predicting, picking, repeating.',
           'اختار بداية، دوس <b>اكتب</b>، وشوف نموذجك وهو يولّد كلمة كلمة: يتوقّع، يختار، يكرّر.'));
-        const seeds = lang() === 'ar'
-          ? ['القطة قعدت على', 'كان يا ما كان', 'أنا أحب', 'الجو اليوم']
-          : ['the cat sat on the', 'once upon a', 'i love to', 'the weather today is'];
+        const seeds = [
+          t(L('the cat sat on the', 'القطة قعدت على')),
+          t(L('once upon a', 'كان يا ما كان')),
+          t(L('i love to', 'أنا أحب')),
+          t(L('the weather today is', 'الجو اليوم')),
+        ];
         let seed = seeds[0];
         const out = h('div', { class: 'lm-sentence big', dir: 'auto' }, seed);
         const bars = h('div');
