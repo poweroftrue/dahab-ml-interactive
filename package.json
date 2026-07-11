@@ -4,6 +4,7 @@
   "description": "A Brilliant.org-style, learn-by-doing course for the_hello_world_of_ml — a real MLP (784-256-128-10) trained on MNIST and running live in the browser.",
   "scripts": {
     "start": "node server.js",
+    "build": "node scripts/build-content-catalog.js",
     "content:check": "node scripts/content-editor-check.js",
     "content:pages": "node scripts/content-pages-check.js",
     "train": "node scripts/train.js",

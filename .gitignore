@@ -1,6 +1,7 @@
 # dependencies (only needed for optional headless tests)
 node_modules/
 package-lock.json
+.wrangler/
 
 # MNIST data — regenerate with `npm run data`
 data/

@@ -92,6 +92,10 @@ Keep that URL private. Its random token is created once in `data/content-editor/
 
 Published copy is stored outside the public directory. Visitors can read the published copy through the app, but only a browser that opened the private URL can save drafts, preview them, or publish.
 
+On Cloudflare, `wrangler.jsonc` deploys the same API as a Worker and stores content in a SQLite-backed Durable Object. The production access token is never committed: only its SHA-256 hash is stored in Worker configuration.
+
+After a Git deployment, the private URL is `https://<domain>/copy/access/<token>`. To rotate it, generate a new long random token, replace `CONTENT_EDITOR_TOKEN_HASH` in `wrangler.jsonc` with its SHA-256 hash, and deploy; share only the original token with the copywriter.
+
 ```bash
 npm run content:check
 npm run content:pages

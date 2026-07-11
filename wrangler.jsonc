@@ -1,0 +1,33 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "dahab-ml-interactive",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-07-11",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/content/*",
+      "/copy",
+      "/copy/*",
+      "/_copy-editor/*"
+    ]
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "CONTENT_STORE",
+        "class_name": "ContentStore"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["ContentStore"]
+    }
+  ],
+  "vars": {
+    "CONTENT_EDITOR_TOKEN_HASH": "841990053a37ad779c3e3dbf9245b1959cfa8d382e226bc2112a586c9e23b2fc"
+  }
+}

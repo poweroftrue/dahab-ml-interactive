@@ -9,6 +9,8 @@ const { createStore } = require('../content-editor/store');
 const root = path.join(__dirname, '..');
 const report = buildCatalogReport(root);
 const catalog = report.entries;
+const workerCatalog = JSON.parse(fs.readFileSync(path.join(root, 'cloudflare', 'catalog.json'), 'utf8'));
+assert.deepStrictEqual(workerCatalog, report, 'Run npm run build after changing course copy so Cloudflare receives the complete catalog');
 const uses = catalog.reduce((total, entry) => total + entry.uses.length, 0);
 assert.strictEqual(report.audit.literalCalls, report.audit.jsCalls - report.audit.dynamicCalls.length,
   'Every authored L() call must be a cataloged English/Arabic pair');
