@@ -182,7 +182,7 @@ async function handleEditor(request, env, url) {
     const name = url.pathname === '/copy' ? 'index.html' : url.pathname.slice('/copy/assets/'.length);
     if (!/^[A-Za-z0-9._-]+$/.test(name)) return response('Forbidden', 403);
     const result = await asset(env, request, `/_copy-editor/${name}`);
-    return securedAsset(result, "default-src 'self'; style-src 'self'; script-src 'self'; frame-src 'self'");
+    return securedAsset(result, "default-src 'self'; style-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; frame-src 'self'");
   }
 
   if (url.pathname.startsWith('/_copy-editor/')) return response('Not found', 404);

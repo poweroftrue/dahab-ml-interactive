@@ -138,7 +138,7 @@ async function handleEditor(req, res, pathname) {
     if (!file.startsWith(EDITOR_ROOT)) { send(res, 403, 'Forbidden'); return true; }
     try {
       const data = fs.readFileSync(file); const ext = path.extname(file).toLowerCase();
-      send(res, 200, data, MIME[ext] || 'application/octet-stream', { 'Content-Security-Policy': "default-src 'self'; style-src 'self'; script-src 'self'; frame-src 'self'" });
+      send(res, 200, data, MIME[ext] || 'application/octet-stream', { 'Content-Security-Policy': "default-src 'self'; style-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; frame-src 'self'" });
     } catch (_) { send(res, 404, 'Not found'); }
     return true;
   }
